@@ -870,6 +870,33 @@
           }
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "md": "12-25",
+      "emoji": "🎄",
+      "zh": {
+        "n": "圣诞",
+        "note": "全国公假，24 日夜里教堂礼拜，25 日中午家庭聚餐；12 月是返乡高峰，长途车票要早订。"
+      },
+      "en": {
+        "n": "Christmas",
+        "note": "A public holiday: church on the night of the 24th, a family meal at midday on the 25th. December is the travel peak home."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "长途车票提前订",
+            "d": "12 月中起城际巴士与火车满员，24–26 日最挤。",
+            "w": "圣诞与年末返乡叠在一起，路上时间要按两天算。"
+          },
+          "en": {
+            "t": "Book long-distance travel early",
+            "d": "Intercity buses and trains fill from mid-December; the 24th to the 26th is the worst.",
+            "w": "Christmas doubles as the trip home; allow two days of travel."
+          }
+        }
+      ]
     }
   ]
 }

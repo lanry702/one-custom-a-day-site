@@ -20,7 +20,7 @@ window.PACK_INDEX = {
       "zh": "西班牙",
       "en": "Spain",
       "items": 31,
-      "events": 8,
+      "events": 9,
       "kb": 25
     },
     {
@@ -65,7 +65,7 @@ window.PACK_INDEX = {
       "zh": "肯尼亚",
       "en": "Kenya",
       "items": 31,
-      "events": 8,
+      "events": 9,
       "kb": 25
     }
   ]

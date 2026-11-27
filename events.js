@@ -60,7 +60,10 @@ window.CULTURE_EVENTS = {
       en: { n: 'Autumn leaves', note: 'Peak colour in Kyoto and elsewhere; queues of an hour or more, so go early.' } },
     { date: '2026-12-31', emoji: '🔔', md: '12-31',
       zh: { n: '年末年始', note: '除夕撞钟 108 下，1 月 1 日初诣神社。多数店铺 1–3 日休息。' },
-      en: { n: 'Year-end and New Year', note: '108 temple bells on the 31st, first shrine visit on the 1st. Many shops close 1–3 Jan.' } }
+      en: { n: 'Year-end and New Year', note: '108 temple bells on the 31st, first shrine visit on the 1st. Many shops close 1–3 Jan.' } },
+    { date: '2026-12-25', emoji: '🎄', md: '12-25',
+      zh: { n: '圣诞（商业）', note: '不是法定假日，但 24 日晚上餐厅、蛋糕店与炸鸡店要提前订；街头灯饰从 11 月就亮。' },
+      en: { n: 'Christmas (commercial)', note: 'Not a public holiday, but restaurants, cake shops and fried-chicken counters are booked out on the 24th; illuminations start in November.' } }
   ],
 
   kr: [
@@ -114,7 +117,10 @@ window.CULTURE_EVENTS = {
       en: { n: 'First Advent', note: 'First candle lit, Christmas markets open, mulled wine and bratwurst appear.' } },
     { date: '2026-12-06', emoji: '👞', md: '12-06',
       zh: { n: '圣尼古拉日', note: '前一晚把鞋擦干净放在门口，第二天里面有糖果；不擦只有树枝。' },
-      en: { n: 'St Nicholas Day', note: 'Clean your shoes and leave them out; sweets appear overnight. Dirty shoes get a stick.' } }
+      en: { n: 'St Nicholas Day', note: 'Clean your shoes and leave them out; sweets appear overnight. Dirty shoes get a stick.' } },
+    { date: '2026-12-25', emoji: '🎄', md: '12-25',
+      zh: { n: '圣诞', note: '24 日晚上是家庭晚餐，25、26 两天商店几乎全关——26 日叫「第二圣诞日」，也是法定假日。' },
+      en: { n: 'Christmas', note: 'Family dinner on the evening of the 24th; almost everything shuts on the 25th and 26th — the 26th is a holiday in its own right.' } }
   ],
 
   br: [
@@ -141,7 +147,10 @@ window.CULTURE_EVENTS = {
       en: { n: 'Finados (All Souls)', note: 'The day for the dead — flowers and candles across the cemeteries. A quiet family occasion.' } },
     { date: '2026-12-31', emoji: '🎆', md: '12-31',
       zh: { n: '跨年 Réveillon', note: '穿白色、在海边跳七道浪、吃扁豆祈求好运；里约海滩有大型烟火。' },
-      en: { n: 'Réveillon', note: 'Wear white, jump seven waves, eat lentils for luck. Rio\'s beach fireworks are enormous.' } }
+      en: { n: 'Réveillon', note: 'Wear white, jump seven waves, eat lentils for luck. Rio\'s beach fireworks are enormous.' } },
+    { date: '2026-12-25', emoji: '🎄', md: '12-25',
+      zh: { n: '圣诞', note: '24 日夜里全家吃 Ceia de Natal，25 日中午多是接着吃；真正的狂欢是 31 日的 Réveillon。' },
+      en: { n: 'Christmas', note: 'The family meal is late on the 24th (Ceia de Natal) and the leftovers come out at midday on the 25th; the big party is New Year.' } }
   ],
 
   ae: [

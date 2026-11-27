@@ -79,6 +79,10 @@ window.CULTURE_EVENT_TIPS = {
     '2026-12-31': [{
       zh: { t: '1–3 日先把吃的买好', d: '年末年始多数店铺关门或缩短营业。', w: '这是全国性休息，不是个别商家偷懒。' },
       en: { t: 'Stock up before 1 January', d: 'Most shops close or shorten hours.', w: 'A nationwide break, not a few shops slacking.' }
+    }],
+    '2026-12-25': [{
+      zh: { t: '炸鸡和蛋糕要提前订', d: '24 日的蛋糕与炸鸡套餐常常提前一周售完。', w: '圣诞在日本是消费节日，热门店当天基本买不到。' },
+      en: { t: 'Book the chicken and the cake early', d: 'The 24th sells out a week ahead at popular shops.', w: 'Christmas here is a shopping season, not a day off.' }
     }]
   },
 
@@ -149,6 +153,10 @@ window.CULTURE_EVENT_TIPS = {
     '2026-04-05': [{
       zh: { t: '周五到周一商店关门', d: '周四前把食物买好。', w: 'Karfreitag 到 Ostermontag 是连续假日。' },
       en: { t: 'Shop before Good Friday', d: 'Most shops shut until Monday.', w: 'Four days of closure.' }
+    }],
+    '2026-12-25': [{
+      zh: { t: '采购提前到 24 日中午', d: '24 日下午起超市与面包房陆续关门，26 日多数仍关。', w: '这两天都是法定假日，连药店也只留值班窗口。' },
+      en: { t: 'Shop before midday on the 24th', d: 'Supermarkets and bakeries wind down on the afternoon of the 24th and stay shut on the 26th.', w: 'Both days are public holidays; even pharmacies keep a skeleton service.' }
     }]
   },
 
@@ -184,6 +192,10 @@ window.CULTURE_EVENT_TIPS = {
     '2026-12-31': [{
       zh: { t: '穿白色，跳七道浪', d: '海边人多，提前到并看好随身物。', w: '白色与七道浪是跨年的固定讲究。' },
       en: { t: 'Wear white and jump seven waves', d: 'Arrive early; watch your things.', w: 'White and seven waves are the standard ritual.' }
+    }],
+    '2026-12-25': [{
+      zh: { t: '聚餐在 24 日夜里，不在 25 日中午', d: '圣诞晚餐订在平安夜，25 日多是家里继续吃与去海边。', w: '巴西的圣诞重心在 24 日晚上，25 日更像收尾。' },
+      en: { t: 'The meal is on the night of the 24th', d: 'Christmas dinner belongs to Christmas Eve; the 25th is leftovers and the beach.', w: 'The weight of the holiday sits on the 24th, not the 25th.' }
     }]
   },
 

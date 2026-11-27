@@ -86,8 +86,8 @@ One day, one custom: on a festival day the custom belongs to that festival; on a
 
 | 层 | 内容 | 网络 | 体积 |
 |---|---|---|---|
-| **核心（内置）** | 7 个地区 · 217 条规矩 · 56 个节日 | 零请求即可运行 | 约 120 KB 全部文件 |
-| **地区包（按需）** | 7 个包，每个 31 条规矩 + 8 个节日，节日全部配了专属做法 | 下载一次，之后离线 | 每个约 40–60 KB |
+| **核心（内置）** | 7 个地区 · 217 条规矩 · 59 个节日 | 零请求即可运行 | 约 120 KB 全部文件 |
+| **地区包（按需）** | 7 个包，每个 31 条规矩 + 8–9 个节日，节日全部配了专属做法 | 下载一次，之后离线 | 每个约 40–60 KB |
 | **自己造的（自带 key）** | 你填的地区名 + 语言，AI 起草、你删选后保存 | 生成时要联网；存好后离线 | 存在 `localStorage` |
 
 - 地区包就是**静态 JSON**（`packs/fr.json` 等），清单在 `packs/index.json`，并实时烘焙进 `packs-index.js` 随页面加载——所以**列表永远可见**，与网络无关；只有在真正下载某个包时才需要 http(s)。下载后写进 `localStorage`（键名 `ec.packs.v1`），页面立刻多出这个地区。
@@ -103,7 +103,7 @@ The competition requires a directly openable link, but a hundred countries canno
 
 | Layer | Content | Network | Size |
 |---|---|---|---|
-| **Core (bundled)** | 7 regions · 217 rules · 56 festivals | runs with zero requests | ~120 KB of files |
+| **Core (bundled)** | 7 regions · 217 rules · 59 festivals | runs with zero requests | ~120 KB of files |
 | **Packs (on demand)** | 7 packs, 31 rules + 8 festivals each, every festival with its own practice | one download, then offline | ~40–60 KB each |
 | **Yours (bring a key)** | your place, your language; AI drafts, you cut | needs network to draft; offline once saved | in `localStorage` |
 
@@ -187,7 +187,7 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
 **中文**
 
 - 核心 7 个地区各 **31 条**日常规矩，**7 个地区包也是各 31 条**（共 217 + 217 条），因此**任何一个地区、任何一个月都不会重复**（抽取用种子化洗牌，前 31 天互不相同）。早期版本里地区包只有 9 条、一个月内会循环，那是因为内容还没写完，不是设计。
-- **核心 56 个节日、包内 56 个节日，全部配了专属做法**（128 个节日的做法都写完了；校验脚本会检查，缺一条就报错）。
+- **核心 59 个节日、包内 58 个节日，全部配了专属做法**（117 个节日的做法都写完了；校验脚本会检查，缺一条就报错）。
 - 节日与做法是**按日期显式对应**的（`event-tips.js`），不是按主题猜测匹配；校验会拒绝任何对不上节日的孤立日期键。
 - **默认只放 7 个地区，是一次有意的取舍**：默认集合按「谁会打开这个页面」来定（中大学生最可能查的是中国大陆、日本、韩国、德国、英国、巴西、中东），而不是按国家大小或已有内容多少。已经写好的 31 条印度内容完整保留在 `packs/in.json` 里，点一下就能装——**内容没删，只是移出了首屏**。
 - 卡片上不显示「第 N 条」，因为那是把内容库存量写在用户面前——读者需要的是这条规矩，不是我们的条目数。
@@ -287,14 +287,14 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
 | `index.html` | 页面结构、页脚与 About 中的统一署名 / structure and required attribution |
 | `styles.css` | 手写样式，深色模式与移动端 / hand-written CSS, dark mode, mobile |
 | `data.js` | 7 个核心地区 · 217 条双语规矩 / 7 bundled regions · 217 bilingual rules |
-| `events.js` | 56 个带日期的节日 / 56 dated festivals |
+| `events.js` | 59 个带日期的节日 / 59 dated festivals |
 | `event-tips.js` | 每个节日一条专属做法（按日期索引）/ one festival-specific practice per date |
 | `local-lines.js` | 40 条当地语言：语言名、节日当地叫法、当天真会说的一句话（含罗马字与中文对照）|
 | `app.js` | 日历、洗牌抽取、节日命中、地区包、自带 key 的草稿生成、已读进度、语言切换 |
 | `marks.js` | 6 个图标的手绘 SVG（与应用、预览页共用同一份）/ the six drawn marks, shared with the preview sheet |
 | `packs/index.json` | 地区包清单（唯一真源）/ pack manifest (single source of truth) |
 | `packs-index.js` | 由上一行生成、随页面加载的清单副本，保证列表离线可见 / generated copy so the list renders offline |
-| `packs/*.json` | 7 个可下载地区包，各 31 条 + 8 个节日（含做法）/ seven downloadable packs, 31 rules and 8 festivals each |
+| `packs/*.json` | 7 个可下载地区包，各 31 条 + 8–9 个节日（含做法）/ seven downloadable packs, 31 rules and 8–9 festivals each |
 | `packs/*.js` | 同一份数据的 `<script>` 副本，供 `file://` 下下载用（生成物）/ the same data as a script, so packs also install from `file://` |
 | `manifest.webmanifest` | 装到主屏用的清单（名称、图标、独立窗口）/ home-screen manifest |
 | `service-worker.js` | 只缓存核心文件，让装好的图标断网也能打开首页 / caches the core so the installed icon opens offline |

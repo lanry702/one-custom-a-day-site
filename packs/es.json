@@ -870,6 +870,33 @@
           }
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "md": "12-25",
+      "emoji": "🎄",
+      "zh": {
+        "n": "圣诞",
+        "note": "24 日晚上是家庭晚餐 Nochebuena，25 日中午再吃一顿；送礼高峰其实在 1 月 6 日三王节。"
+      },
+      "en": {
+        "n": "Christmas",
+        "note": "Family dinner on the night of the 24th and another big meal on the 25th; the real gift day is 6 January."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "礼物别急着 25 日送",
+            "d": "25 日以聚餐为主，交换礼物多在三王节。",
+            "w": "西班牙的礼物传统落在 1 月 6 日，圣诞更像团圆饭。"
+          },
+          "en": {
+            "t": "Do not expect presents on the 25th",
+            "d": "The 25th is for eating; gifts come on Epiphany.",
+            "w": "Spanish gift-giving belongs to 6 January."
+          }
+        }
+      ]
     }
   ]
 }

@@ -20,6 +20,13 @@ window.CULTURE_LOCAL_LINES = {
     '2026-08-13': { tag: '日本語', n: 'お盆', roman: 'Obon', say: 'ご先祖さまをお迎えする', sayRoman: 'gosenzo-sama o omukae suru', zh: '迎接祖先回家' },
     '2026-11-15': { tag: '日本語', n: '七五三', roman: 'Shichi-Go-San', say: 'おめでとうございます', sayRoman: 'omedetō gozaimasu', zh: '恭喜' },
     '2026-11-23': { tag: '日本語', n: '紅葉', roman: 'Kōyō', say: '紅葉が見ごろです', sayRoman: 'kōyō ga migoro desu', zh: '红叶正当季' },
+    '2026-12-25': {
+      romaji: 'Kurisumasu / Merii Kurisumasu',
+      tag: '日本語',
+      n: 'クリスマス',
+      say: 'メリークリスマス！',
+      zh: '圣诞快乐'
+    },
     '2026-12-31': { tag: '日本語', n: '年末年始', roman: 'Nenmatsu Nenshi', say: 'よいお年をお迎えください', sayRoman: 'yoi otoshi o omukae kudasai', zh: '祝你过个好年' }
   },
 
@@ -42,7 +49,13 @@ window.CULTURE_LOCAL_LINES = {
     '2026-09-19': { tag: 'Deutsch', n: 'Oktoberfest', say: 'Prost!', zh: '干杯' },
     '2026-10-03': { tag: 'Deutsch', n: 'Tag der Deutschen Einheit', say: 'Einigkeit und Recht und Freiheit', zh: '统一、正义与自由（国歌首句）' },
     '2026-11-29': { tag: 'Deutsch', n: 'erster Advent', say: 'Schönen ersten Advent!', zh: '祝第一个降临节' },
-    '2026-12-06': { tag: 'Deutsch', n: 'Nikolaustag', say: 'Frohen Nikolaustag!', zh: '圣尼古拉日快乐' }
+    '2026-12-06': { tag: 'Deutsch', n: 'Nikolaustag', say: 'Frohen Nikolaustag!', zh: '圣尼古拉日快乐' },
+    '2026-12-25': {
+      tag: 'Deutsch',
+      n: 'Weihnachten',
+      say: 'Frohe Weihnachten!',
+      zh: '圣诞快乐'
+    }
   },
 
   br: {
@@ -53,7 +66,13 @@ window.CULTURE_LOCAL_LINES = {
     '2026-09-07': { tag: 'Português', n: 'Independência', say: 'Ordem e progresso', zh: '秩序与进步（国旗上的话）' },
     '2026-10-12': { tag: 'Português', n: 'Dia das Crianças', say: 'Feliz Dia das Crianças!', zh: '儿童节快乐' },
     '2026-11-02': { tag: 'Português', n: 'Finados', say: 'Que descansem em paz', zh: '愿他们安息' },
-    '2026-12-31': { tag: 'Português', n: 'Réveillon', say: 'Feliz Ano Novo!', zh: '新年快乐' }
+    '2026-12-31': { tag: 'Português', n: 'Réveillon', say: 'Feliz Ano Novo!', zh: '新年快乐' },
+    '2026-12-25': {
+      tag: 'Português',
+      n: 'Natal',
+      say: 'Feliz Natal!',
+      zh: '圣诞快乐'
+    }
   },
 
   ae: {
