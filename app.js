@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d17';
+  var BUILD = '20261126d18';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -3451,20 +3451,16 @@
     aboutToolsH: ['\u5de5\u5177', 'Tools']
   };
 
-  /* Running text, one language at a time. Every block used to be shown twice,
-     Chinese stacked on English, which turned a short explanation into a wall and
-     read like two competing paragraphs. Same rule as the progress line: prose
-     does not get doubled; the language switch decides which one you get. */
-  function aboutLang() {
-    if (activeLangPack()) return '';
-    if (state.lang === 'zh' || state.lang === 'en') return state.lang;
-    return firstLang();
-  }
-
+  /* Three cases, one rule each:
+       - a language pack: one language, the pack's (English as the fallback);
+       - 语音 EN / 中文: that language only;
+       - 双语: both, Chinese first, English underneath in a smaller size so the
+         pair reads as original-plus-translation rather than two paragraphs.
+     Single-language is not forced in 双语 mode: a reader who chose 双语 asked
+     for both. */
   function renderAbout() {
     var host = $('aboutBody');
     if (!host) return;
-    var lang = aboutLang();
     var pack = activeLangPack();
     var title = $('aboutTitle');
     if (title) {
@@ -3474,9 +3470,19 @@
     }
     host.innerHTML = ABOUT_BLOCKS.map(function (b) {
       var head = ABOUT_HEADS[b.h];
-      var heading = pack ? (packStr(b.h) || head[1]) : head[lang === 'zh' ? 0 : 1];
-      var body = pack ? (packStr(b.key) || b.en) : (lang === 'zh' ? b.zh : b.en);
-      return '<h3>' + esc(heading) + '</h3><p>' + esc(body) + '</p>';
+      var heading, body;
+      if (pack) {
+        heading = esc(packStr(b.h) || head[1]);
+        body = esc(packStr(b.key) || b.en);
+      } else if (state.lang === 'both') {
+        heading = esc(head[0] + ' / ' + head[1]);
+        body = esc(b.zh) + '<span class="about-en">' + esc(b.en) + '</span>';
+      } else {
+        var zh = state.lang === 'zh';
+        heading = esc(zh ? head[0] : head[1]);
+        body = esc(zh ? b.zh : b.en);
+      }
+      return '<h3>' + heading + '</h3><p>' + body + '</p>';
     }).join('');
   }
 

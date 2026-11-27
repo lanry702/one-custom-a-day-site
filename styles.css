@@ -802,6 +802,15 @@ select[data-menu="1"] {
 }
 .modal-attr p { margin: 0; }
 
+/* the second language in the About dialog: same text, quieter, so the pair
+   reads as original-plus-translation instead of two competing paragraphs */
+.about-en {
+  display: block;
+  margin-top: 5px;
+  font-size: .92em;
+  color: var(--ink-faint);
+}
+
 /* ---------------- Events: day markers ---------------- */
 
 .day-num { line-height: 1.1; }
