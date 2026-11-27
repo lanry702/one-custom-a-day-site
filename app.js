@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d9';
+  var BUILD = '20261126d10';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -2674,17 +2674,27 @@
       .then(function () { done(); });
   }
 
-  /* Send only the missing keys. Cheap: usually one request, sometimes zero. */
+  /* Send only the missing keys. Cheap: usually one request, sometimes zero.
+     With opts.silent the same work happens without touching the language dialog:
+     a pack installed before a key existed (place names, say) catches up on its
+     own the next time the app starts, instead of waiting for someone to notice
+     a half-translated menu. */
   function fillMissingLang(name, done) {
+    return fillMissingCore(name, { silent: false, done: done });
+  }
+
+  function fillMissingCore(name, opts) {
+    var silent = !!(opts && opts.silent);
+    var done = opts && opts.done;
     var all = loadLangs();
     var pack = all[name];
     if (!pack) { if (done) done(); return; }
     var keys = missingStrings(pack);
     if (!keys.length) { if (done) done(); return; }
     var source = chromeSource();
-    var btn = $('lgFill');
+    var btn = silent ? null : $('lgFill');
     if (btn) btn.disabled = true;
-    setLangStatus(tu('langWorking', { n: keys.length }));
+    if (!silent) setLangStatus(tu('langWorking', { n: keys.length }));
 
     function step() {
       if (!keys.length) {
@@ -2692,9 +2702,11 @@
         var p2 = all[name];
         var still = p2 ? missingStrings(p2).length : 0;
         if (btn) btn.disabled = false;
-        updateLangNote();
+        if (!silent) {
+          updateLangNote();
+          setLangStatus(still ? tu('langPartial', { n: still }) : tu('langFilled'));
+        }
         if (state.uiLang === name) applyUiLang(name);
-        setLangStatus(still ? tu('langPartial', { n: still }) : tu('langFilled'));
         if (done) done();
         return;
       }
@@ -2719,10 +2731,28 @@
         })
         .catch(function (e) {
           if (btn) btn.disabled = false;
-          setLangStatus(makeErr(e));
+          if (!silent) setLangStatus(makeErr(e));
+          else if (done) done();
         });
     }
     step();
+  }
+
+  /* A pack that is missing strings is not an error the reader should have to
+     chase. If a key is configured, the gaps are filled in the background, once
+     per pack per session; if there is no key there is nothing to do, and the
+     "fill the missing ones" button stays available in the language dialog. */
+  var autoFilled = {};
+  function autoFillStrings() {
+    var pack = activeLangPack();
+    if (!pack || !pack.name || autoFilled[pack.name]) return;
+    var cfg = loadApi();
+    if (!cfg || !cfg.key) return;
+    var missing = missingStrings(pack);
+    if (!missing.length) return;
+    autoFilled[pack.name] = true;
+    if (window.console && console.log) console.log('[一日一讲究] filling', missing.length, 'missing strings for', pack.name);
+    fillMissingCore(pack.name, { silent: true });
   }
 
   /* "2 strings missing" belongs next to the button that produces them, not in the
@@ -2837,6 +2867,7 @@
     savePrefs();
     renderLangCustom();
     swapLanguages(function () { renderAll(); });
+    autoFillStrings();   // a pack can gain keys over time (place names did)
   }
 
   function renderLangCustom() {
@@ -3301,6 +3332,10 @@
   renderAll();
   if ($('aboutBuild')) $('aboutBuild').textContent = 'build ' + BUILD;
   if (window.console && console.log) console.log('[一日一讲究] build', BUILD);
+
+  /* Not on the first paint, and not while the reader is still deciding what to
+     look at: the interface catches up quietly a moment later. */
+  setTimeout(autoFillStrings, 1800);
 
   /* ---------------- Home screen install (PWA) ----------------
      A service worker only exists on http(s): over file:// there is nothing to
