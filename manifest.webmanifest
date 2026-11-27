@@ -1,0 +1,17 @@
+{
+  "name": "一日一讲究 · One Custom a Day",
+  "short_name": "一日一讲究",
+  "description": "一份按日子编排的日历：哪些天在过节，那些天有什么讲究。A calendar of festival days and local conventions, in Chinese and English.",
+  "lang": "zh-Hans",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eae5da",
+  "theme_color": "#eae5da",
+  "categories": ["education", "travel", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

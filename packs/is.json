@@ -1,0 +1,873 @@
+{
+  "id": "is",
+  "flag": "🇮🇸",
+  "zh": "冰岛",
+  "en": "Iceland",
+  "items": [
+    {
+      "emoji": "🧖",
+      "tag": {
+        "zh": "泳池",
+        "en": "Pools"
+      },
+      "scope": {
+        "zh": "公共泳池 / 温泉",
+        "en": "Public pools and hot springs"
+      },
+      "zh": {
+        "t": "入池前必须裸身冲净",
+        "d": "在更衣室的开放淋浴区脱光洗净全身，再穿泳衣入池。",
+        "w": "这是硬性规定，靠的是信任与自我检查；不冲洗会被直接提醒。"
+      },
+      "en": {
+        "t": "Wash naked before entering",
+        "d": "Full shower, no swimsuit, in the open stalls.",
+        "w": "It is a strict rule enforced socially; skipping it gets you told off."
+      }
+    },
+    {
+      "emoji": "♨️",
+      "tag": {
+        "zh": "社交",
+        "en": "Social"
+      },
+      "scope": {
+        "zh": "露天泳池",
+        "en": "Outdoor pools"
+      },
+      "zh": {
+        "t": "泳池就是社交场",
+        "d": "露天热池是聊天的地方，别指望安静泡汤。",
+        "w": "这里更像咖啡馆：见朋友、聊天气、慢慢泡一下午。"
+      },
+      "en": {
+        "t": "The pool is the social hub",
+        "d": "Expect conversation, not silence.",
+        "w": "It works like a café — friends, weather talk, an afternoon in the water."
+      }
+    },
+    {
+      "emoji": "🧦",
+      "tag": {
+        "zh": "居家",
+        "en": "At home"
+      },
+      "scope": {
+        "zh": "进门",
+        "en": "Entering"
+      },
+      "zh": {
+        "t": "进门脱鞋",
+        "d": "门口一排鞋，袜子要能见人。",
+        "w": "地暖与地毯让室内接近地板生活。"
+      },
+      "en": {
+        "t": "Shoes off indoors",
+        "d": "A row of shoes by the door; wear decent socks.",
+        "w": "Underfloor heating and carpets make the floor living space."
+      }
+    },
+    {
+      "emoji": "🍺",
+      "tag": {
+        "zh": "规则",
+        "en": "Rules"
+      },
+      "scope": {
+        "zh": "买酒",
+        "en": "Buying alcohol"
+      },
+      "zh": {
+        "t": "酒只能在国营店买",
+        "d": "Vínbúðin 是唯一卖高度酒的地方，超市只有低度啤酒；周日多半关门。",
+        "w": "这是全国统一的管制，不是店员为难你。"
+      },
+      "en": {
+        "t": "Alcohol only from the state shop",
+        "d": "Vínbúðin sells anything stronger; supermarkets only low-strength beer, and it shuts on Sundays.",
+        "w": "Nationwide regulation, not a shop being difficult."
+      }
+    },
+    {
+      "emoji": "🧚",
+      "tag": {
+        "zh": "文化",
+        "en": "Culture"
+      },
+      "scope": {
+        "zh": "闲聊",
+        "en": "Small talk"
+      },
+      "zh": {
+        "t": "别嘲笑精灵传说",
+        "d": "谈到 huldufólk（隐藏的人）时保持尊重，别当笑话。",
+        "w": "修路绕开「精灵石」在冰岛是真实发生过的公共讨论，玩笑容易踩到人。"
+      },
+      "en": {
+        "t": "Do not mock the elf stories",
+        "d": "Stay respectful about huldufólk.",
+        "w": "Roads have genuinely been rerouted around \"elf stones\" after public debate."
+      }
+    },
+    {
+      "emoji": "🕐",
+      "tag": {
+        "zh": "称呼",
+        "en": "Names"
+      },
+      "scope": {
+        "zh": "介绍",
+        "en": "Introductions"
+      },
+      "zh": {
+        "t": "用名，不用姓",
+        "d": "电话簿按名字排序，称呼一律用名；姓氏只是「某某之子/之女」。",
+        "w": "沿用父名的姓氏系统让「Mr Jónsson」听起来很奇怪。"
+      },
+      "en": {
+        "t": "First names only",
+        "d": "The phone book is sorted by first name; surnames are patronymics.",
+        "w": "\"Mr Jónsson\" sounds odd in a system built on \"son of Jón\"."
+      }
+    },
+    {
+      "emoji": "🚗",
+      "tag": {
+        "zh": "安全",
+        "en": "Safety"
+      },
+      "scope": {
+        "zh": "自驾",
+        "en": "Driving"
+      },
+      "zh": {
+        "t": "封路与警告要当真",
+        "d": "road.is 上的红色就是不能走；高地和 F 路要四驱。",
+        "w": "救援出车费用极高，天气与河流能在几分钟内变脸。"
+      },
+      "en": {
+        "t": "Take closures seriously",
+        "d": "Red on road.is means do not go; F-roads need 4WD.",
+        "w": "Rescues are expensive and conditions turn in minutes."
+      }
+    },
+    {
+      "emoji": "💰",
+      "tag": {
+        "zh": "钱",
+        "en": "Money"
+      },
+      "scope": {
+        "zh": "结账",
+        "en": "Paying"
+      },
+      "zh": {
+        "t": "没有小费传统",
+        "d": "服务费已含在价格里，不需要另给小费。",
+        "w": "给小费不会冒犯，但并不是这里的习惯。"
+      },
+      "en": {
+        "t": "No tipping culture",
+        "d": "Service is priced in.",
+        "w": "A tip is not offensive, just not the custom."
+      }
+    },
+    {
+      "emoji": "🌡️",
+      "tag": {
+        "zh": "天气",
+        "en": "Weather"
+      },
+      "scope": {
+        "zh": "出门",
+        "en": "Going out"
+      },
+      "zh": {
+        "t": "一天能过四季",
+        "d": "分层穿衣，永远带防水外套；别信早上的天气预报。",
+        "w": "天气在几小时内能反转，本地人靠叠穿而不是靠预报。"
+      },
+      "en": {
+        "t": "Four seasons in a day",
+        "d": "Layer up and always carry a waterproof shell.",
+        "w": "Conditions flip within hours; locals dress for change rather than forecasts."
+      }
+    },
+    {
+      "emoji": "💧",
+      "tag": {
+        "zh": "饮水",
+        "en": "Water"
+      },
+      "scope": {
+        "zh": "喝自来水",
+        "en": "Drinking tap water"
+      },
+      "zh": {
+        "t": "自来水直接喝",
+        "d": "水龙头的水是冰川水，冷水口可直接饮。",
+        "w": "瓶装水在这里是旅行习惯，不是必要开支。"
+      },
+      "en": {
+        "t": "Tap water is fine to drink",
+        "d": "Cold tap is glacial water.",
+        "w": "Bottled water is a tourist habit, not a necessity."
+      }
+    },
+    {
+      "emoji": "🌡️",
+      "tag": {
+        "zh": "居家",
+        "en": "Home"
+      },
+      "scope": {
+        "zh": "待在室内",
+        "en": "Indoors"
+      },
+      "zh": {
+        "t": "室内很暖，穿短袖",
+        "d": "地热供暖足，进门就脱外套。",
+        "w": "外面零下、里面二十多度，穿脱是日常。"
+      },
+      "en": {
+        "t": "Indoors is warm — dress for it",
+        "d": "Geothermal heating; coat off at the door.",
+        "w": "Minus five outside, twenty-plus inside."
+      }
+    },
+    {
+      "emoji": "🍲",
+      "tag": {
+        "zh": "饮食",
+        "en": "Food"
+      },
+      "scope": {
+        "zh": "被端上发酵鲨鱼",
+        "en": "Offered hákarl"
+      },
+      "zh": {
+        "t": "尝一口就行，不必多吃",
+        "d": "配 Brennivín 或水，一小块即止。",
+        "w": "这是给客人尝的猎奇菜，没人指望你吃完。"
+      },
+      "en": {
+        "t": "One bite is the whole point",
+        "d": "With Brennivín or water.",
+        "w": "It is a dare, not a meal — nobody expects you to finish it."
+      }
+    },
+    {
+      "emoji": "🥾",
+      "tag": {
+        "zh": "徒步",
+        "en": "Hiking"
+      },
+      "scope": {
+        "zh": "出门远足",
+        "en": "Heading out"
+      },
+      "zh": {
+        "t": "出发前查路况",
+        "d": "看 road.is 与 safetravel.is 再决定。",
+        "w": "封路与风暴来得快，网站比天气预报更准。"
+      },
+      "en": {
+        "t": "Check the road status first",
+        "d": "road.is and safetravel.is.",
+        "w": "Closures arrive fast; those sites beat the weather app."
+      }
+    },
+    {
+      "emoji": "🚙",
+      "tag": {
+        "zh": "自驾",
+        "en": "Driving"
+      },
+      "scope": {
+        "zh": "走 F 路",
+        "en": "F-roads"
+      },
+      "zh": {
+        "t": "F 开头的高地路要四驱",
+        "d": "普通轿车不允许也开不过去。",
+        "w": "涉水与碎石是常态，租车险种也按此区分。"
+      },
+      "en": {
+        "t": "F-roads need a 4x4",
+        "d": "Ordinary cars are neither allowed nor able.",
+        "w": "River crossings and gravel are the norm."
+      }
+    },
+    {
+      "emoji": "🧥",
+      "tag": {
+        "zh": "天气",
+        "en": "Weather"
+      },
+      "scope": {
+        "zh": "出门",
+        "en": "Going out"
+      },
+      "zh": {
+        "t": "防风比防雨重要",
+        "d": "带防水外套，不用带伞。",
+        "w": "风会把伞吹翻，本地人几乎不打伞。"
+      },
+      "en": {
+        "t": "Windproof beats waterproof",
+        "d": "A shell, no umbrella.",
+        "w": "The wind eats umbrellas; locals do not carry them."
+      }
+    },
+    {
+      "emoji": "🌋",
+      "tag": {
+        "zh": "地理",
+        "en": "Geography"
+      },
+      "scope": {
+        "zh": "遇到地震",
+        "en": "When the ground shakes"
+      },
+      "zh": {
+        "t": "小震不用跑",
+        "d": "每周都有小震，看官方信息再判断。",
+        "w": "这里的地震多数只有仪器才感觉得到。"
+      },
+      "en": {
+        "t": "Small quakes are routine",
+        "d": "Weekly, and usually felt only by instruments.",
+        "w": "Check the official feed rather than reacting."
+      }
+    },
+    {
+      "emoji": "🏊",
+      "tag": {
+        "zh": "泳池",
+        "en": "Pools"
+      },
+      "scope": {
+        "zh": "露天泳池",
+        "en": "Outdoor pools"
+      },
+      "zh": {
+        "t": "泳池全年开放",
+        "d": "冬天也泡露天温泉池，雪里泡是常态。",
+        "w": "地热水让这件事一年四季都成立。"
+      },
+      "en": {
+        "t": "Pools run all year",
+        "d": "Hot pots in the snow are normal.",
+        "w": "Geothermal water makes it possible."
+      }
+    },
+    {
+      "emoji": "🌊",
+      "tag": {
+        "zh": "行程",
+        "en": "Booking"
+      },
+      "scope": {
+        "zh": "订温泉",
+        "en": "Booking a lagoon"
+      },
+      "zh": {
+        "t": "热门温泉要提前订时段",
+        "d": "现场排队常常没位。",
+        "w": "限流是保护水质，不是饥饿营销。"
+      },
+      "en": {
+        "t": "Book the famous lagoons ahead",
+        "d": "Walk-ups often find no slot.",
+        "w": "Capacity limits protect the water."
+      }
+    },
+    {
+      "emoji": "🐋",
+      "tag": {
+        "zh": "行程",
+        "en": "Trips"
+      },
+      "scope": {
+        "zh": "出海观鲸",
+        "en": "Whale watching"
+      },
+      "zh": {
+        "t": "晕船药提前吃",
+        "d": "上船前半小时，不要等晕了再吃。",
+        "w": "北大西洋的浪不是近海级别。"
+      },
+      "en": {
+        "t": "Take the seasickness pill early",
+        "d": "Half an hour before boarding.",
+        "w": "The North Atlantic is not a bay."
+      }
+    },
+    {
+      "emoji": "☕",
+      "tag": {
+        "zh": "咖啡",
+        "en": "Coffee"
+      },
+      "scope": {
+        "zh": "雷克雅未克",
+        "en": "Reykjavík"
+      },
+      "zh": {
+        "t": "咖啡是日常社交",
+        "d": "下午在咖啡馆见面比晚上喝酒更常见。",
+        "w": "饮酒贵且受限，咖啡承担了社交功能。"
+      },
+      "en": {
+        "t": "Coffee carries the social life",
+        "d": "Afternoon cafés, more than evening bars.",
+        "w": "Drink is expensive and restricted; coffee is not."
+      }
+    },
+    {
+      "emoji": "🍺",
+      "tag": {
+        "zh": "买酒",
+        "en": "Buying drink"
+      },
+      "scope": {
+        "zh": "想买啤酒",
+        "en": "Wanting beer"
+      },
+      "zh": {
+        "t": "超市只有低度啤酒",
+        "d": "超过 2.25% 的只能在国营 Vínbúðin 买。",
+        "w": "酒类由国家专营，超市按规定只能卖低度的。"
+      },
+      "en": {
+        "t": "Supermarkets sell only weak beer",
+        "d": "Anything above 2.25% comes from the state Vínbúðin.",
+        "w": "Alcohol retail is a state monopoly by law."
+      }
+    },
+    {
+      "emoji": "🌭",
+      "tag": {
+        "zh": "饮食",
+        "en": "Food"
+      },
+      "scope": {
+        "zh": "路上饿了",
+        "en": "Hungry on the road"
+      },
+      "zh": {
+        "t": "加油站热狗是真日常",
+        "d": "羊肉热狗配脆洋葱，加油站就有。",
+        "w": "城镇之间没有别的东西，这也是本地人的午饭。"
+      },
+      "en": {
+        "t": "Petrol-station hot dogs are lunch",
+        "d": "Lamb, crispy onions, at any N1 station.",
+        "w": "Between towns there is nothing else — locals eat these too."
+      }
+    },
+    {
+      "emoji": "🐴",
+      "tag": {
+        "zh": "骑马",
+        "en": "Horse riding"
+      },
+      "scope": {
+        "zh": "参加骑马团",
+        "en": "A riding tour"
+      },
+      "zh": {
+        "t": "穿团里提供的衣服",
+        "d": "外来马具与衣物不能带入马场。",
+        "w": "冰岛马群与世隔绝，防疫规定非常严。"
+      },
+      "en": {
+        "t": "Wear the gear the farm gives you",
+        "d": "Outside tack and clothing stay outside.",
+        "w": "The herd is isolated; biosecurity rules are strict."
+      }
+    },
+    {
+      "emoji": "🤝",
+      "tag": {
+        "zh": "社交",
+        "en": "Socialising"
+      },
+      "scope": {
+        "zh": "约朋友",
+        "en": "Meeting friends"
+      },
+      "zh": {
+        "t": "先约，不临时上门",
+        "d": "当天问「今晚有空吗」通常已经太晚。",
+        "w": "日程提前排，突然出现会让人为难。"
+      },
+      "en": {
+        "t": "Plan ahead, do not drop in",
+        "d": "Same-day invitations usually come too late.",
+        "w": "Diaries fill early; surprises put people on the spot."
+      }
+    },
+    {
+      "emoji": "🕗",
+      "tag": {
+        "zh": "作息",
+        "en": "Rhythm"
+      },
+      "scope": {
+        "zh": "晚餐",
+        "en": "Dinner"
+      },
+      "zh": {
+        "t": "晚餐吃得早",
+        "d": "七点开饭是常态，八点后街上就静了。",
+        "w": "工作时间也早，一天整体前移。"
+      },
+      "en": {
+        "t": "Dinner is early",
+        "d": "Seven is normal; by nine the streets are quiet.",
+        "w": "The working day starts early too."
+      }
+    },
+    {
+      "emoji": "🌞",
+      "tag": {
+        "zh": "光照",
+        "en": "Light"
+      },
+      "scope": {
+        "zh": "六月 / 十二月",
+        "en": "June and December"
+      },
+      "zh": {
+        "t": "夏天不黑，冬天很黑",
+        "d": "六月几乎全天有光，十二月只有四小时。",
+        "w": "作息靠习惯和窗帘，不靠天色。"
+      },
+      "en": {
+        "t": "June never dark; December barely light",
+        "d": "Roughly four hours in December.",
+        "w": "Sleep runs on habit and curtains, not on the sky."
+      }
+    },
+    {
+      "emoji": "📚",
+      "tag": {
+        "zh": "礼物",
+        "en": "Gifts"
+      },
+      "scope": {
+        "zh": "送礼",
+        "en": "Giving a gift"
+      },
+      "zh": {
+        "t": "书是标准礼物",
+        "d": "十二月人人都买书送书。",
+        "w": "书的销量在圣诞季集中爆发，是国民习惯。"
+      },
+      "en": {
+        "t": "Books are the standard gift",
+        "d": "In December everyone buys and gives them.",
+        "w": "The Christmas book flood is a national ritual."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "做客",
+        "en": "Being hosted"
+      },
+      "scope": {
+        "zh": "被邀请吃饭",
+        "en": "A dinner invitation"
+      },
+      "zh": {
+        "t": "带酒或甜点，别带太贵的",
+        "d": "国营店买一瓶酒就够。",
+        "w": "礼物的价格不是重点，出现才是。"
+      },
+      "en": {
+        "t": "Wine or dessert, nothing extravagant",
+        "d": "A bottle from the state shop is plenty.",
+        "w": "Showing up matters more than the price."
+      }
+    },
+    {
+      "emoji": "🎶",
+      "tag": {
+        "zh": "文化",
+        "en": "Culture"
+      },
+      "scope": {
+        "zh": "聚会",
+        "en": "A gathering"
+      },
+      "zh": {
+        "t": "唱歌是集体活动",
+        "d": "合唱团、手风琴、一起唱很常见。",
+        "w": "唱歌在这里是社交技能，不是表演。"
+      },
+      "en": {
+        "t": "Singing is a group activity",
+        "d": "Choirs, accordions, everyone joining in.",
+        "w": "It is a social skill here, not a performance."
+      }
+    },
+    {
+      "emoji": "📏",
+      "tag": {
+        "zh": "规则",
+        "en": "Rules"
+      },
+      "scope": {
+        "zh": "任何场合",
+        "en": "Anywhere"
+      },
+      "zh": {
+        "t": "规则就是规则",
+        "d": "不系安全带、越线钓鱼都会被认真处理。",
+        "w": "这里不流行「通融一下」。"
+      },
+      "en": {
+        "t": "Rules are taken literally",
+        "d": "Seatbelts, fishing licences, speed limits.",
+        "w": "\"Can we let it slide\" is not a local move."
+      }
+    },
+    {
+      "emoji": "🏔️",
+      "tag": {
+        "zh": "风景",
+        "en": "Landscape"
+      },
+      "scope": {
+        "zh": "看到「禁止进入」",
+        "en": "Seeing a closed sign"
+      },
+      "zh": {
+        "t": "私地不要进",
+        "d": "围栏、牌子、锁都当真，别跟着别人跨过去。",
+        "w": "地热区与私人牧场的界线划得很清楚。"
+      },
+      "en": {
+        "t": "Do not cross into closed land",
+        "d": "Fences and signs mean it, even if others ignore them.",
+        "w": "Geothermal areas and farms are demarcated."
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-02-16",
+      "emoji": "🥞",
+      "zh": {
+        "n": "奶油面包日",
+        "note": "大斋期前的星期二，面包店排队买奶油泡芙；次日是「撑破肚皮日」吃咸肉。"
+      },
+      "en": {
+        "n": "Bolludagur",
+        "note": "Cream-bun day before Lent — queues at every bakery. The next day is salted-meat day."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "奶油面包日要早去",
+            "d": "面包店上午就卖完，孩子清晨拿木勺敲门的旧俗仍在。",
+            "w": "节日的核心是当天的面包，隔天就不是那个意思了。"
+          },
+          "en": {
+            "t": "Go early for the cream buns",
+            "d": "Bakeries sell out by midday.",
+            "w": "The bun only counts on the day."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "emoji": "☀️",
+      "zh": {
+        "n": "初夏第一天（约）",
+        "note": "四月的第一个周四之后；全国放假，雷克雅未克有游行与街头活动。"
+      },
+      "en": {
+        "n": "First Day of Summer (approx.)",
+        "note": "The first Thursday after 18 April; a public holiday with parades in Reykjavík."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "这一天送夏天的礼物",
+            "d": "传统上是给孩子的夏季用品或一点钱。",
+            "w": "节日的对象是孩子，成人之间不互送。"
+          },
+          "en": {
+            "t": "Summer gifts go to children",
+            "d": "Traditional summer things, or a little money.",
+            "w": "The custom is aimed at children only."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "md": "06-17",
+      "emoji": "🇮🇸",
+      "zh": {
+        "n": "国庆日",
+        "note": "雷克雅未克有游行、街头演出与免费活动，商店多半关门。"
+      },
+      "en": {
+        "n": "National Day",
+        "note": "Parades and street performances in Reykjavík; most shops shut."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "国庆日有游行与演讲",
+            "d": "雷克雅未克市中心封路，庆祝方式是上街。",
+            "w": "这是唯一的全国性户外节日。"
+          },
+          "en": {
+            "t": "National Day is a street day",
+            "d": "Parades and speeches downtown; roads close.",
+            "w": "It is the one nationwide outdoor holiday."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "md": "06-21",
+      "emoji": "☀️",
+      "zh": {
+        "n": "夏至",
+        "note": "一年中最长的白天，几乎不天黑，各地有篝火与庆祝。"
+      },
+      "en": {
+        "n": "Summer solstice",
+        "note": "The longest day; it barely gets dark and bonfires are lit around the country."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "夏至不必熬夜",
+            "d": "白天本来就很长，庆祝多在户外烧烤。",
+            "w": "这一天接近全天有光，节庆以聚会为主。"
+          },
+          "en": {
+            "t": "You do not need to stay up",
+            "d": "The day is long anyway; people grill outside.",
+            "w": "Light lasts nearly all night."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "emoji": "🎭",
+      "zh": {
+        "n": "雷克雅未克文化夜（约）",
+        "note": "八月的某个周六：博物馆免费、街头演出、商店开到深夜。"
+      },
+      "en": {
+        "n": "Reykjavík Culture Night (approx.)",
+        "note": "One Saturday in August: free museums, street performances, shops open late."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "免费的是博物馆，不是所有活动",
+            "d": "部分演出要预约，先看节目单。",
+            "w": "当天人很多，热门项目一早就满。"
+          },
+          "en": {
+            "t": "Museums are free, not everything",
+            "d": "Some shows need booking.",
+            "w": "The city fills up; popular slots go early."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-09-12",
+      "emoji": "🐑",
+      "zh": {
+        "n": "牧场周（约）",
+        "note": "九月把羊从高地赶回农场，部分农场开放参观。"
+      },
+      "en": {
+        "n": "Réttir",
+        "note": "(Approx.) September round-up of sheep from the highlands; some farms open to visitors."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "牧场周是农村节日",
+            "d": "城市的参与方式多为骑马活动与羊肉餐。",
+            "w": "这是把羊群从高地赶回来的季节性节点。"
+          },
+          "en": {
+            "t": "The round-up is a rural festival",
+            "d": "In town it shows up as riding events and lamb dinners.",
+            "w": "It marks the sheep coming down from the highlands."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "md": "12-23",
+      "emoji": "🐟",
+      "zh": {
+        "n": "Þorláksmessa",
+        "note": "圣诞前最后一个购物日；传统晚餐是发酵鳕鱼（skata），商店营业到很晚。"
+      },
+      "en": {
+        "n": "Þorláksmessa",
+        "note": "The last shopping day before Christmas; fermented skate for dinner, shops open late."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "这天的超市会挤爆",
+            "d": "圣诞前最后的采购机会，上午去。",
+            "w": "24 日下午起几乎全部关门，25 日也是。"
+          },
+          "en": {
+            "t": "The shops are jammed",
+            "d": "It is the last chance before Christmas; go in the morning.",
+            "w": "From the 24th afternoon almost everything shuts."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "md": "12-24",
+      "emoji": "📚",
+      "zh": {
+        "n": "平安夜与书潮",
+        "note": "冰岛人平安夜互赠书，然后整晚躺着看书；这段时间书店最忙。"
+      },
+      "en": {
+        "n": "Christmas Eve and the book flood",
+        "note": "Books are exchanged on the 24th and the evening is spent reading — Jólabókaflóð."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "礼物在 24 日晚上拆",
+            "d": "晚餐后拆礼物，25 日安静休息。",
+            "w": "节日的重心在前夜，与英美习惯不同。"
+          },
+          "en": {
+            "t": "Presents are opened on the evening of the 24th",
+            "d": "After dinner; the 25th is quiet.",
+            "w": "The evening carries the festival here."
+          }
+        }
+      ]
+    }
+  ]
+}

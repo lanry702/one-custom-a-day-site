@@ -1,0 +1,872 @@
+{
+  "id": "in",
+  "flag": "🇮🇳",
+  "zh": "印度",
+  "en": "India",
+  "items": [
+    {
+      "emoji": "🍛",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table"
+      },
+      "zh": {
+        "t": "右手吃饭、右手递物",
+        "d": "吃饭和递东西用右手。",
+        "w": "左手在传统生活里用于清洁，被视为不洁的手。"
+      },
+      "en": {
+        "t": "Right hand for food and gifts",
+        "d": "Eat and hand things over with the right hand.",
+        "w": "The left hand is traditionally considered unclean."
+      },
+      "scope": {
+        "zh": "餐桌场景",
+        "en": "at the table"
+      }
+    },
+    {
+      "emoji": "🚫",
+      "tag": {
+        "zh": "手势",
+        "en": "Gestures"
+      },
+      "zh": {
+        "t": "别用“OK”手势",
+        "d": "表示明白，点头或说一声 “achha”。",
+        "w": "圈指手势在印度带有侮辱意味。"
+      },
+      "en": {
+        "t": "Avoid the OK sign",
+        "d": "Nod or say “achha”.",
+        "w": "The circled-fingers sign is insulting in India."
+      },
+      "scope": {
+        "zh": "回应别人",
+        "en": "acknowledging someone"
+      }
+    },
+    {
+      "emoji": "👶",
+      "tag": {
+        "zh": "肢体",
+        "en": "Body language"
+      },
+      "zh": {
+        "t": "别摸小孩的头",
+        "d": "夸奖用语言，不要上手。",
+        "w": "头顶被视为身体最神圣的部位。"
+      },
+      "en": {
+        "t": "Do not pat a child’s head",
+        "d": "Praise with words, not touch.",
+        "w": "The head is considered the most sacred part of the body."
+      },
+      "scope": {
+        "zh": "与小孩相处",
+        "en": "with a child"
+      }
+    },
+    {
+      "emoji": "🦶",
+      "tag": {
+        "zh": "肢体",
+        "en": "Body language"
+      },
+      "zh": {
+        "t": "脚不要指向人或神像",
+        "d": "坐着时把脚收好，也别跨过别人的东西。",
+        "w": "脚是最低也最“不洁”的部位，指向人是失礼。"
+      },
+      "en": {
+        "t": "Never point your feet at people",
+        "d": "Keep feet tucked; do not step over belongings.",
+        "w": "Feet are the lowest part of the body; pointing them offends."
+      },
+      "scope": {
+        "zh": "坐着 / 参观",
+        "en": "sitting, or at a shrine"
+      }
+    },
+    {
+      "emoji": "🙏",
+      "tag": {
+        "zh": "问候",
+        "en": "Greetings"
+      },
+      "zh": {
+        "t": "Namaste 最安全",
+        "d": "双手合十说 Namaste，对任何性别、年龄都合适。",
+        "w": "它绕开了握手带来的性别顾虑，是万能的招呼。"
+      },
+      "en": {
+        "t": "Namaste works everywhere",
+        "d": "Palms together with “Namaste”.",
+        "w": "It sidesteps gender-related touching concerns."
+      },
+      "scope": {
+        "zh": "见面 / 道别",
+        "en": "meeting and parting"
+      }
+    },
+    {
+      "emoji": "🥗",
+      "tag": {
+        "zh": "饮食",
+        "en": "Diet"
+      },
+      "zh": {
+        "t": "点菜前先问饮食禁忌",
+        "d": "问清素食、清真、过敏，别默认“都能吃”。",
+        "w": "素食人口庞大，宗教饮食规定也严格，问一句是体贴。"
+      },
+      "en": {
+        "t": "Ask about diet first",
+        "d": "Check vegetarian, halal and allergy needs before ordering.",
+        "w": "A large vegetarian population and strict religious diets make asking polite."
+      },
+      "scope": {
+        "zh": "点菜 / 请客",
+        "en": "ordering or hosting"
+      }
+    },
+    {
+      "emoji": "🐄",
+      "tag": {
+        "zh": "宗教",
+        "en": "Religion"
+      },
+      "zh": {
+        "t": "别拿牛开玩笑",
+        "d": "不劝人吃牛肉，也别拿牛当段子。",
+        "w": "牛在印度教中神圣，多个邦立法限制屠牛。"
+      },
+      "en": {
+        "t": "Cows are not a joke topic",
+        "d": "Do not push beef or joke about it.",
+        "w": "Cows are sacred in Hinduism; many states restrict cattle slaughter."
+      },
+      "scope": {
+        "zh": "闲聊",
+        "en": "small talk"
+      }
+    },
+    {
+      "emoji": "🕉️",
+      "tag": {
+        "zh": "宗教",
+        "en": "Religion"
+      },
+      "scope": {
+        "zh": "寺庙",
+        "en": "Temples"
+      },
+      "zh": {
+        "t": "进寺庙脱鞋、衣着保守",
+        "d": "门口脱鞋，肩膀和膝盖遮住。",
+        "w": "寺庙是活着的礼拜场所而不是景点，规矩按宗教来。"
+      },
+      "en": {
+        "t": "Shoes off, shoulders covered",
+        "d": "Bare feet inside; modest clothing.",
+        "w": "Temples are working places of worship, not just sights."
+      }
+    },
+    {
+      "emoji": "🎁",
+      "tag": {
+        "zh": "礼金",
+        "en": "Cash gifts"
+      },
+      "scope": {
+        "zh": "婚礼 / 庆典",
+        "en": "Weddings and celebrations"
+      },
+      "zh": {
+        "t": "吉利金额常以 1 结尾",
+        "d": "101、501、1101 这类比整数更得体。",
+        "w": "以 1 结尾被看作“持续不断”，整数像到此为止。"
+      },
+      "en": {
+        "t": "Auspicious amounts end in 1",
+        "d": "101, 501, 1101 rather than round numbers.",
+        "w": "Ending in 1 suggests continuity."
+      }
+    },
+    {
+      "emoji": "💬",
+      "tag": {
+        "zh": "肢体",
+        "en": "Body language"
+      },
+      "scope": {
+        "zh": "交谈",
+        "en": "Conversation"
+      },
+      "zh": {
+        "t": "摇头可能是在同意",
+        "d": "那种左右轻晃的“摇头”常表示“知道了、可以”。",
+        "w": "这是南亚常见的头部摆动，和英语世界的摇头不是一回事，看表情比看动作准。"
+      },
+      "en": {
+        "t": "A head wobble is often a yes",
+        "d": "That sway usually means understood or okay.",
+        "w": "Read the face, not the movement."
+      }
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "tag": {
+        "zh": "称呼",
+        "en": "Address"
+      },
+      "scope": {
+        "zh": "邻里 / 长辈",
+        "en": "Neighbours and elders"
+      },
+      "zh": {
+        "t": "长辈叫 Aunty / Uncle",
+        "d": "邻居、朋友的父母这样叫比直呼名字更得体。",
+        "w": "这是把非亲属放进家庭称谓体系，比 Mr/Mrs 更亲切。"
+      },
+      "en": {
+        "t": "Call elders Aunty or Uncle",
+        "d": "For neighbours and friends parents.",
+        "w": "It folds non-relatives into the family vocabulary."
+      }
+    },
+    {
+      "emoji": "🍵",
+      "tag": {
+        "zh": "待客",
+        "en": "Hospitality"
+      },
+      "scope": {
+        "zh": "拜访",
+        "en": "Visiting"
+      },
+      "zh": {
+        "t": "递来的 chai 最好接下",
+        "d": "哪怕只喝一口。",
+        "w": "在一杯茶上花五分钟，是这里建立关系的方式。"
+      },
+      "en": {
+        "t": "Accept the chai",
+        "d": "Even one sip is enough.",
+        "w": "Five minutes over tea is how relationships start."
+      }
+    },
+    {
+      "emoji": "🟢",
+      "tag": {
+        "zh": "饮食",
+        "en": "Food"
+      },
+      "scope": {
+        "zh": "买包装食品",
+        "en": "Buying packaged food"
+      },
+      "zh": {
+        "t": "绿色圆点表示素食",
+        "d": "包装角落的绿点＝素食，棕色＝非素食。",
+        "w": "这是法定标识，比逐行看配料表快。"
+      },
+      "en": {
+        "t": "A green dot means vegetarian",
+        "d": "Green dot = veg, brown = non-veg.",
+        "w": "A regulated mark, faster than reading ingredients."
+      }
+    },
+    {
+      "emoji": "🚫",
+      "tag": {
+        "zh": "宗教",
+        "en": "Religion"
+      },
+      "scope": {
+        "zh": "寺庙内",
+        "en": "Inside temples"
+      },
+      "zh": {
+        "t": "不要碰神像和供品",
+        "d": "拍照可以问，手不要伸过去。",
+        "w": "供品是给神的，碰过就要重新净化。"
+      },
+      "en": {
+        "t": "Do not touch idols or offerings",
+        "d": "Ask before photographing; hands off.",
+        "w": "Offerings belong to the deity."
+      }
+    },
+    {
+      "emoji": "👞",
+      "tag": {
+        "zh": "居家",
+        "en": "At home"
+      },
+      "scope": {
+        "zh": "进别人家",
+        "en": "Entering a home"
+      },
+      "zh": {
+        "t": "进家门要脱鞋",
+        "d": "门口通常有鞋架，袜子要能见人。",
+        "w": "室内地面是坐卧的地方，鞋被视为把街上的脏带进来。"
+      },
+      "en": {
+        "t": "Shoes off at the door",
+        "d": "Most homes have a rack.",
+        "w": "Floors are sat and slept on."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table manners"
+      },
+      "scope": {
+        "zh": "用手吃饭",
+        "en": "Eating by hand"
+      },
+      "zh": {
+        "t": "用手吃只用指尖",
+        "d": "右手前两节手指，别把手掌弄脏。",
+        "w": "手掌干净是餐桌礼仪的一部分。"
+      },
+      "en": {
+        "t": "Eat with your fingertips",
+        "d": "Right hand, first two joints only.",
+        "w": "A clean palm is part of the etiquette."
+      }
+    },
+    {
+      "emoji": "🎊",
+      "tag": {
+        "zh": "婚礼",
+        "en": "Weddings"
+      },
+      "scope": {
+        "zh": "参加婚礼",
+        "en": "Attending a wedding"
+      },
+      "zh": {
+        "t": "婚礼多送现金",
+        "d": "装在信封里，金额按关系深浅。",
+        "w": "婚礼成本高，现金是最实用的祝福，礼物常不合用。"
+      },
+      "en": {
+        "t": "Cash is the usual wedding gift",
+        "d": "In an envelope, scaled to closeness.",
+        "w": "Weddings are expensive; cash is the practical blessing."
+      }
+    },
+    {
+      "emoji": "🧕",
+      "tag": {
+        "zh": "着装",
+        "en": "Dress"
+      },
+      "scope": {
+        "zh": "宗教场所",
+        "en": "Religious sites"
+      },
+      "zh": {
+        "t": "女性在宗教场所更保守",
+        "d": "长衣长裤或长裙，头发可带巾。",
+        "w": "这是场所规则，不是对个人的评价。"
+      },
+      "en": {
+        "t": "Women dress modestly at temples",
+        "d": "Long sleeves and trousers or skirt.",
+        "w": "A site rule, not a comment on the person."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "scope": {
+        "zh": "沟通",
+        "en": "Communication"
+      },
+      "zh": {
+        "t": "英语通用，但先问一句",
+        "d": "对方说英语未必流利，先确认再切换。",
+        "w": "印度有二十多种官方语言，默认用英语可能让对方不自在。"
+      },
+      "en": {
+        "t": "English works, but ask first",
+        "d": "Check before switching.",
+        "w": "With 20+ official languages, assuming English can put people on the spot."
+      }
+    },
+    {
+      "emoji": "🚺",
+      "tag": {
+        "zh": "通勤",
+        "en": "Commuting"
+      },
+      "scope": {
+        "zh": "地铁",
+        "en": "Metro"
+      },
+      "zh": {
+        "t": "地铁有女性车厢",
+        "d": "德里等城市有专用车厢，男性不要进。",
+        "w": "这是为了安全设置的，不是歧视性安排。"
+      },
+      "en": {
+        "t": "Some metro carriages are women-only",
+        "d": "Marked clearly in Delhi and elsewhere.",
+        "w": "A safety measure, not a slight."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table manners"
+      },
+      "scope": {
+        "zh": "吃 thali",
+        "en": "Eating a thali"
+      },
+      "zh": {
+        "t": "thali 可以免费加",
+        "d": "饼、米饭、豆汤通常都能再要。",
+        "w": "“不够再添”是待客标准，不用客气。"
+      },
+      "en": {
+        "t": "Thali refills are free",
+        "d": "Bread, rice and dal keep coming.",
+        "w": "Refilling is the standard of hospitality."
+      }
+    },
+    {
+      "emoji": "🏏",
+      "tag": {
+        "zh": "闲聊",
+        "en": "Small talk"
+      },
+      "scope": {
+        "zh": "第一次聊天",
+        "en": "First conversations"
+      },
+      "zh": {
+        "t": "板球是最安全的开场",
+        "d": "知道几支球队和 IPL 就够聊。",
+        "w": "板球是社会共同语言，比宝莱坞更不容易踩雷。"
+      },
+      "en": {
+        "t": "Cricket is the safest opener",
+        "d": "A couple of teams and the IPL is plenty.",
+        "w": "Cricket is shared language and hard to get wrong."
+      }
+    },
+    {
+      "emoji": "🎁",
+      "tag": {
+        "zh": "送礼",
+        "en": "Gifting"
+      },
+      "scope": {
+        "zh": "送礼",
+        "en": "Gifts"
+      },
+      "zh": {
+        "t": "送礼避开黑色和白色",
+        "d": "红色、金色、绿色都稳妥。",
+        "w": "黑白与丧事相连，是节庆场合的禁忌色。"
+      },
+      "en": {
+        "t": "Avoid black and white gifts",
+        "d": "Red, gold and green are safe.",
+        "w": "Black and white belong to mourning."
+      }
+    },
+    {
+      "emoji": "🧑‍🏫",
+      "tag": {
+        "zh": "校园",
+        "en": "Campus"
+      },
+      "scope": {
+        "zh": "和老师说话",
+        "en": "Addressing teachers"
+      },
+      "zh": {
+        "t": "不要直呼老师名字",
+        "d": "用 sir / ma am 或「教授」。",
+        "w": "教师被高度尊敬，直呼其名会被当成不敬。"
+      },
+      "en": {
+        "t": "Never use a teacher first name",
+        "d": "Sir, ma am, or Professor.",
+        "w": "Teachers are held in high respect."
+      }
+    },
+    {
+      "emoji": "💒",
+      "tag": {
+        "zh": "婚礼",
+        "en": "Weddings"
+      },
+      "scope": {
+        "zh": "参加婚礼",
+        "en": "Attending a wedding"
+      },
+      "zh": {
+        "t": "婚礼持续好几天",
+        "d": "至少三天，各有不同仪式与服装。",
+        "w": "婚礼是家族事件，被邀请通常意味着参与全程的一部分。"
+      },
+      "en": {
+        "t": "Weddings run for days",
+        "d": "Three or more, each with its own ritual and outfit.",
+        "w": "A wedding is a family event; an invitation usually means several days."
+      }
+    },
+    {
+      "emoji": "🤝",
+      "tag": {
+        "zh": "礼节",
+        "en": "Etiquette"
+      },
+      "scope": {
+        "zh": "介绍",
+        "en": "Introductions"
+      },
+      "zh": {
+        "t": "先介绍长辈再介绍自己",
+        "d": "与长辈同场时，先介绍对方。",
+        "w": "顺序就是尊重，先抬高对方是稳妥做法。"
+      },
+      "en": {
+        "t": "Introduce elders before yourself",
+        "d": "Order carries respect.",
+        "w": "Lifting the other person first is the safe move."
+      }
+    },
+    {
+      "emoji": "🌶️",
+      "tag": {
+        "zh": "点餐",
+        "en": "Ordering"
+      },
+      "scope": {
+        "zh": "点菜",
+        "en": "Ordering food"
+      },
+      "zh": {
+        "t": "说 mild 也可能还是辣",
+        "d": "再补一句 no chilli，或直接问哪道不辣。",
+        "w": "“微辣”的标准与外地人的预期差很远。"
+      },
+      "en": {
+        "t": "Mild may still be hot",
+        "d": "Add no chilli, or ask which dishes are plain.",
+        "w": "Mild means something else here."
+      }
+    },
+    {
+      "emoji": "🚰",
+      "tag": {
+        "zh": "饮食",
+        "en": "Food and water"
+      },
+      "scope": {
+        "zh": "喝水",
+        "en": "Drinking water"
+      },
+      "zh": {
+        "t": "只喝瓶装或过滤水",
+        "d": "餐厅的冰也要确认来源。",
+        "w": "自来水标准不适合直接饮用，肠胃问题多半来自水。"
+      },
+      "en": {
+        "t": "Bottled or filtered water only",
+        "d": "Check where the ice comes from.",
+        "w": "Tap water is not potable; stomach trouble usually comes from water."
+      }
+    },
+    {
+      "emoji": "🧾",
+      "tag": {
+        "zh": "消费",
+        "en": "Paying"
+      },
+      "scope": {
+        "zh": "结账",
+        "en": "At the till"
+      },
+      "zh": {
+        "t": "结账时核对账单",
+        "d": "餐厅账单偶尔会有多算的项，当场看清楚。",
+        "w": "这不是不信任，而是本地人也会做的常规动作。"
+      },
+      "en": {
+        "t": "Check the bill before paying",
+        "d": "Extra items do happen.",
+        "w": "Locals do this too; it is routine, not suspicion."
+      }
+    },
+    {
+      "emoji": "📚",
+      "tag": {
+        "zh": "教育",
+        "en": "Education"
+      },
+      "scope": {
+        "zh": "和家庭聊天",
+        "en": "Talking with families"
+      },
+      "zh": {
+        "t": "教育投入是家庭重心",
+        "d": "问“在哪个学校”是常见的关心方式。",
+        "w": "升学竞争激烈，教育是家庭最愿意聊的话题之一。"
+      },
+      "en": {
+        "t": "Education is the family focus",
+        "d": "Asking which school is a normal opener.",
+        "w": "Competition is fierce and education is the favourite subject."
+      }
+    },
+    {
+      "emoji": "🎆",
+      "tag": {
+        "zh": "节日",
+        "en": "Festivals"
+      },
+      "scope": {
+        "zh": "节庆期间",
+        "en": "Festival season"
+      },
+      "zh": {
+        "t": "节日会有烟花和喇叭",
+        "d": "排灯节前后尤其明显，怕吵要备耳塞。",
+        "w": "声音是庆祝的一部分，不是失序。"
+      },
+      "en": {
+        "t": "Festivals are loud",
+        "d": "Fireworks and speakers, especially around Diwali.",
+        "w": "Noise is part of the celebration."
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-01-14",
+      "emoji": "🪁",
+      "md": "01-14",
+      "zh": {
+        "n": "玛克桑格拉蒂 / 丰收节",
+        "note": "放风筝、吃芝麻糖；南北名称不同，南部叫 Pongal。"
+      },
+      "en": {
+        "n": "Makar Sankranti / Pongal",
+        "note": "Kite flying and sesame sweets; the south celebrates it as Pongal."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "风筝线很危险",
+            "d": "屋顶放风筝注意脚下，骑车注意空中的线。",
+            "w": "节期用的线常带玻璃粉，割伤事故集中在几天内。"
+          },
+          "en": {
+            "t": "Watch the kite strings",
+            "d": "Careful on rooftops and on a motorbike.",
+            "w": "Fighter lines are often glass-coated; injuries cluster into these days."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-03-03",
+      "emoji": "🎨",
+      "zh": {
+        "n": "胡里节 Holi",
+        "note": "撒彩粉，谁都会被涂。穿准备丢掉的浅色衣服，护好手机。"
+      },
+      "en": {
+        "n": "Holi",
+        "note": "Coloured powder, no exemptions. Wear clothes you plan to throw away and protect your phone."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "穿准备丢掉的衣服",
+            "d": "浅色旧衣，护好手机和眼睛。",
+            "w": "彩粉洗不掉，街上没人会被放过。"
+          },
+          "en": {
+            "t": "Wear clothes you can throw away",
+            "d": "Old light clothes; protect phone and eyes.",
+            "w": "The powder does not wash out, and nobody is exempt."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "emoji": "🇮🇳",
+      "md": "08-15",
+      "zh": {
+        "n": "独立日",
+        "note": "总理在红堡讲话，学校与社区有升旗；不是商业促销节。"
+      },
+      "en": {
+        "n": "Independence Day",
+        "note": "The PM speaks at the Red Fort; schools hold flag ceremonies. Not a shopping festival."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "升旗仪式在早上",
+            "d": "学校与社区的仪式集中在上午。",
+            "w": "独立日的官方环节从清晨开始。"
+          },
+          "en": {
+            "t": "Flag ceremonies are in the morning",
+            "d": "School and neighbourhood events start early.",
+            "w": "The official programme begins at dawn."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "emoji": "🧵",
+      "zh": {
+        "n": "拉基节 Raksha Bandhan",
+        "note": "姐妹给兄弟系手绳，兄弟承诺保护；办公室同事之间也会系。"
+      },
+      "en": {
+        "n": "Raksha Bandhan",
+        "note": "Sisters tie a thread on brothers' wrists for protection; colleagues do it too."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "手绳不要自己剪掉",
+            "d": "让它在手腕上自然磨损。",
+            "w": "手绳是承诺的象征，自己剪掉被视为不吉。"
+          },
+          "en": {
+            "t": "Do not cut the thread off",
+            "d": "Let it wear out on your wrist.",
+            "w": "The thread is the promise; cutting it is bad luck."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "emoji": "🐘",
+      "zh": {
+        "n": "象头神节",
+        "note": "（约）孟买等地抬神像游行后入水，街头极热闹且封路。"
+      },
+      "en": {
+        "n": "Ganesh Chaturthi",
+        "note": "(Approx.) Mumbai parades idols to the sea; streets close and the noise is constant."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "神像游行会封路",
+            "d": "避开孟买海边的入水路段。",
+            "w": "送神入水是游行终点，人潮极密。"
+          },
+          "en": {
+            "t": "Processions close the roads",
+            "d": "Avoid the seafront immersion routes in Mumbai.",
+            "w": "The immersion is the end point of the parade."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "emoji": "🕯️",
+      "md": "10-02",
+      "zh": {
+        "n": "甘地诞辰",
+        "note": "全国假日，纪念活动与祈祷会，不进行庆祝娱乐。"
+      },
+      "en": {
+        "n": "Gandhi Jayanti",
+        "note": "National holiday of remembrance and prayer, not celebration."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "这天不安排庆祝",
+            "d": "以纪念活动与祈祷为主。",
+            "w": "甘地诞辰是纪念日，不是节庆。"
+          },
+          "en": {
+            "t": "No celebrations on this day",
+            "d": "Remembrance and prayer instead.",
+            "w": "A memorial day, not a festival."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "emoji": "🐘",
+      "zh": {
+        "n": "杜尔迦节 / 九夜节",
+        "note": "（约）东部最盛，加尔各答搭巨型神棚；西部的 Garba 舞通宵。"
+      },
+      "en": {
+        "n": "Durga Puja / Navratri",
+        "note": "(Approx.) Enormous in Kolkata with giant pandals; in the west, Garba dancing runs all night."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "神棚排队要留时间",
+            "d": "加尔各答的 pandal 晚上人最多，白天去。",
+            "w": "巨型神棚是整座城市的装置展，队伍按小时算。"
+          },
+          "en": {
+            "t": "Budget time for the pandal queues",
+            "d": "Kolkata is worst at night; go by day.",
+            "w": "The whole city becomes an installation; queues run into hours."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "emoji": "🪔",
+      "zh": {
+        "n": "排灯节 Diwali",
+        "note": "（约）点灯、放烟花、送甜点礼盒。北方空气污染会骤升。"
+      },
+      "en": {
+        "n": "Diwali",
+        "note": "(Approx.) Lamps, fireworks and boxes of sweets; air quality in the north drops sharply."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "备口罩，烟花后空气会差",
+            "d": "北方城市当晚到次日污染骤升。",
+            "w": "集中燃放叠加冬季逆温，污染物散不出去。"
+          },
+          "en": {
+            "t": "Bring a mask — the air turns after the fireworks",
+            "d": "Northern cities spike that night and the next day.",
+            "w": "Concentrated fireworks plus a winter inversion trap the smoke."
+          }
+        }
+      ]
+    }
+  ]
+}

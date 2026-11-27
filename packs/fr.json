@@ -1,0 +1,875 @@
+{
+  "id": "fr",
+  "flag": "🇫🇷",
+  "zh": "法国",
+  "en": "France",
+  "items": [
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "问候",
+        "en": "Greeting"
+      },
+      "scope": {
+        "zh": "进店 / 进电梯",
+        "en": "Entering a shop or lift"
+      },
+      "zh": {
+        "t": "进门先说 Bonjour",
+        "d": "走进面包店、诊所、电梯，先对在场所有人说一句 Bonjour。",
+        "w": "不打招呼直接问价，会被读作把人当工具；离开时说 Merci, bonne journée。"
+      },
+      "en": {
+        "t": "Say Bonjour first, always",
+        "d": "Greet the room before you ask for anything.",
+        "w": "Skipping the greeting makes the request feel transactional. Say goodbye on the way out too."
+      }
+    },
+    {
+      "emoji": "💋",
+      "tag": {
+        "zh": "问候",
+        "en": "Greeting"
+      },
+      "scope": {
+        "zh": "熟人见面",
+        "en": "Meeting friends"
+      },
+      "zh": {
+        "t": "贴面次数各地不同",
+        "d": "巴黎常是两次，布列塔尼与部分南部三到四次；跟着对方来。",
+        "w": "次数是地方身份的一部分，跟错会撞到脸，最稳的是等对方先动。"
+      },
+      "en": {
+        "t": "Air-kiss counts vary by region",
+        "d": "Two in Paris, three or four in Brittany and parts of the south. Follow their lead.",
+        "w": "The count is local identity; guessing means a collision."
+      }
+    },
+    {
+      "emoji": "🥖",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table"
+      },
+      "scope": {
+        "zh": "餐厅",
+        "en": "Restaurants"
+      },
+      "zh": {
+        "t": "面包放在桌布上",
+        "d": "面包直接放桌布或盘边，用手掰着吃，不用刀切。",
+        "w": "掰着吃是餐桌习惯，用刀切面包会被觉得奇怪。"
+      },
+      "en": {
+        "t": "Bread goes on the tablecloth",
+        "d": "Put it beside the plate and tear it by hand.",
+        "w": "Tearing is the habit; slicing looks odd."
+      }
+    },
+    {
+      "emoji": "🍷",
+      "tag": {
+        "zh": "做客",
+        "en": "Being hosted"
+      },
+      "scope": {
+        "zh": "被邀请吃饭",
+        "en": "Dinner invitation"
+      },
+      "zh": {
+        "t": "饭前有 apéritif",
+        "d": "先有半小时餐前酒和小食，别急着问什么时候开饭。",
+        "w": "这一段是聊天时间，跳过去等于跳过社交本身。"
+      },
+      "en": {
+        "t": "There is an apéritif first",
+        "d": "Half an hour of drinks and nibbles before dinner.",
+        "w": "That half hour is the socialising; skipping it skips the point."
+      }
+    },
+    {
+      "emoji": "🕗",
+      "tag": {
+        "zh": "时间",
+        "en": "Timing"
+      },
+      "scope": {
+        "zh": "晚餐",
+        "en": "Dinner"
+      },
+      "zh": {
+        "t": "晚餐在八点以后",
+        "d": "「八点吃饭」是常态，餐厅七点半前几乎没人。",
+        "w": "作息整体后移，早到会打扰主人准备。"
+      },
+      "en": {
+        "t": "Dinner starts at eight or later",
+        "d": "Restaurants are empty before 7.30pm.",
+        "w": "The whole day runs late; arriving early interrupts the host."
+      }
+    },
+    {
+      "emoji": "🧾",
+      "tag": {
+        "zh": "钱",
+        "en": "Money"
+      },
+      "scope": {
+        "zh": "结账",
+        "en": "Paying"
+      },
+      "zh": {
+        "t": "账单里已含服务费",
+        "d": "看法语 service compris；不含时留 5% 左右即可。",
+        "w": "服务费由法律规定计入，额外给多并不必要。"
+      },
+      "en": {
+        "t": "Service is usually included",
+        "d": "Look for service compris; leave about 5% if it is not.",
+        "w": "The charge is legally built in; extra is optional."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "称呼",
+        "en": "Address"
+      },
+      "scope": {
+        "zh": "职场 / 陌生人",
+        "en": "Work and strangers"
+      },
+      "zh": {
+        "t": "默认用 vous",
+        "d": "对陌生人、长辈、同事先用 vous，等对方说 on se tutoie。",
+        "w": "称呼转换是被允许的社交升级，主动用 tu 会被视为冒失。"
+      },
+      "en": {
+        "t": "Default to vous",
+        "d": "Wait to be invited to tutoyer.",
+        "w": "Switching to tu unasked reads as presumptuous."
+      }
+    },
+    {
+      "emoji": "🥗",
+      "tag": {
+        "zh": "聊天",
+        "en": "Small talk"
+      },
+      "scope": {
+        "zh": "餐桌",
+        "en": "At the table"
+      },
+      "zh": {
+        "t": "别评价别人吃什么",
+        "d": "不评论份量，也不劝人少喝一杯。",
+        "w": "餐桌是享受的场合，节制话题会让气氛塌下来。"
+      },
+      "en": {
+        "t": "Do not comment on what people eat",
+        "d": "No remarks about portions or drinking.",
+        "w": "The table is for pleasure; moderation talk kills it."
+      }
+    },
+    {
+      "emoji": "☕",
+      "tag": {
+        "zh": "消费",
+        "en": "Buying"
+      },
+      "scope": {
+        "zh": "咖啡馆",
+        "en": "Cafés"
+      },
+      "zh": {
+        "t": "露台座位更贵",
+        "d": "同一杯咖啡，坐露台价更高，不是算错。",
+        "w": "这是明码标价的座位费，写在菜单上。"
+      },
+      "en": {
+        "t": "Terrace seats cost more",
+        "d": "Same coffee, higher price outside.",
+        "w": "It is a printed seat charge, not a mistake."
+      }
+    },
+    {
+      "emoji": "🥐",
+      "tag": {
+        "zh": "面包",
+        "en": "Bread"
+      },
+      "scope": {
+        "zh": "买法棍",
+        "en": "Buying a baguette"
+      },
+      "zh": {
+        "t": "法棍当天吃完",
+        "d": "下午买、晚饭吃，隔夜只能烤成面包片。",
+        "w": "法棍不加防腐剂，几小时就硬。"
+      },
+      "en": {
+        "t": "Eat the baguette the same day",
+        "d": "Buy it for dinner, not for the week.",
+        "w": "There are no preservatives — it is hard by morning."
+      }
+    },
+    {
+      "emoji": "🏪",
+      "tag": {
+        "zh": "逛店",
+        "en": "Shopping"
+      },
+      "scope": {
+        "zh": "进店看看",
+        "en": "Browsing a shop"
+      },
+      "zh": {
+        "t": "先打招呼，再说只是看看",
+        "d": "一句「Je regarde, merci」就够。",
+        "w": "店员不会跟着你，但招呼是礼节。"
+      },
+      "en": {
+        "t": "Greet, then say you are just looking",
+        "d": "\"Je regarde, merci\" is enough.",
+        "w": "Staff will not hover; the greeting is the courtesy."
+      }
+    },
+    {
+      "emoji": "💳",
+      "tag": {
+        "zh": "支付",
+        "en": "Paying"
+      },
+      "scope": {
+        "zh": "小店刷卡",
+        "en": "Cards in small shops"
+      },
+      "zh": {
+        "t": "刷卡前问最低消费",
+        "d": "不少小店 5 欧或 10 欧起才刷卡。",
+        "w": "刷卡手续费对小店是真实成本。"
+      },
+      "en": {
+        "t": "Ask about a card minimum",
+        "d": "Many small shops need 5 or 10 euros.",
+        "w": "Card fees are a real cost at that size."
+      }
+    },
+    {
+      "emoji": "💧",
+      "tag": {
+        "zh": "餐厅",
+        "en": "Restaurants"
+      },
+      "scope": {
+        "zh": "要水",
+        "en": "Asking for water"
+      },
+      "zh": {
+        "t": "自来水免费，但要开口",
+        "d": "点一句「une carafe d'eau」。",
+        "w": "不点酒时，餐厅默认上瓶装水。"
+      },
+      "en": {
+        "t": "Tap water is free — if you ask",
+        "d": "Order \"une carafe d'eau\".",
+        "w": "Without it you get a bottle on the bill."
+      }
+    },
+    {
+      "emoji": "🌞",
+      "tag": {
+        "zh": "周日",
+        "en": "Sundays"
+      },
+      "scope": {
+        "zh": "周日出门",
+        "en": "Going out on a Sunday"
+      },
+      "zh": {
+        "t": "周日几乎全关门",
+        "d": "只有面包店、部分超市上午开。",
+        "w": "周日休息是法律习惯，不是偶然。"
+      },
+      "en": {
+        "t": "Almost everything shuts on Sunday",
+        "d": "Bakeries and some supermarkets, mornings only.",
+        "w": "The day off is a legal habit, not an accident."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "午餐",
+        "en": "Lunch"
+      },
+      "scope": {
+        "zh": "工作日中午",
+        "en": "A weekday lunch"
+      },
+      "zh": {
+        "t": "午饭离开办公桌",
+        "d": "一小时午休，多数人出去吃。",
+        "w": "在桌前吃饭会被读成没生活。"
+      },
+      "en": {
+        "t": "Lunch happens away from the desk",
+        "d": "A full hour, usually out.",
+        "w": "Eating at the desk reads as having no life outside work."
+      }
+    },
+    {
+      "emoji": "☕",
+      "tag": {
+        "zh": "咖啡",
+        "en": "Coffee"
+      },
+      "scope": {
+        "zh": "咖啡吧台",
+        "en": "At the counter"
+      },
+      "zh": {
+        "t": "站着喝比坐下便宜",
+        "d": "comptoir 价低于 terrasse 价，同一杯。",
+        "w": "座位本身是另外计价的商品。"
+      },
+      "en": {
+        "t": "Standing is cheaper than sitting",
+        "d": "Counter price, terrace price, same coffee.",
+        "w": "The seat is the thing being sold."
+      }
+    },
+    {
+      "emoji": "🚇",
+      "tag": {
+        "zh": "地铁",
+        "en": "Metro"
+      },
+      "scope": {
+        "zh": "车厢里",
+        "en": "On the metro"
+      },
+      "zh": {
+        "t": "车厢里不外放声音",
+        "d": "通话压低声音，音乐戴耳机。",
+        "w": "安静是默契，不是罚则。"
+      },
+      "en": {
+        "t": "Keep the carriage quiet",
+        "d": "Quiet calls, headphones on.",
+        "w": "Silence is a convention here, not a rule."
+      }
+    },
+    {
+      "emoji": "🎁",
+      "tag": {
+        "zh": "做客",
+        "en": "Being hosted"
+      },
+      "scope": {
+        "zh": "第一次上门",
+        "en": "A first visit"
+      },
+      "zh": {
+        "t": "带酒、花或甜点",
+        "d": "酒十欧上下，甜点买现成的。",
+        "w": "菊花与奇数花束用于扫墓，别送。"
+      },
+      "en": {
+        "t": "Bring wine, flowers or dessert",
+        "d": "A ten-euro bottle, or something from the pâtisserie.",
+        "w": "Chrysanthemums and odd-numbered bunches belong to graves."
+      }
+    },
+    {
+      "emoji": "🧊",
+      "tag": {
+        "zh": "做客",
+        "en": "Being hosted"
+      },
+      "scope": {
+        "zh": "主人说随便",
+        "en": "\"Make yourself at home\""
+      },
+      "zh": {
+        "t": "别自己去开冰箱",
+        "d": "等主人端上来，或先问一句。",
+        "w": "「当自己家」是客气话，不是许可。"
+      },
+      "en": {
+        "t": "Do not open the fridge yourself",
+        "d": "Wait to be served, or ask first.",
+        "w": "\"Make yourself at home\" is politeness, not permission."
+      }
+    },
+    {
+      "emoji": "📋",
+      "tag": {
+        "zh": "行政",
+        "en": "Paperwork"
+      },
+      "scope": {
+        "zh": "办手续",
+        "en": "At a counter"
+      },
+      "zh": {
+        "t": "每份材料多印两份",
+        "d": "居留、银行、医保都要纸质件和手写签名。",
+        "w": "系统之间不互通，纸是通行证。"
+      },
+      "en": {
+        "t": "Bring two extra copies of everything",
+        "d": "Residency, bank, health insurance — paper and a wet signature.",
+        "w": "The systems do not talk to each other; paper does."
+      }
+    },
+    {
+      "emoji": "🩺",
+      "tag": {
+        "zh": "医疗",
+        "en": "Health"
+      },
+      "scope": {
+        "zh": "身体不适",
+        "en": "Feeling unwell"
+      },
+      "zh": {
+        "t": "先约全科医生",
+        "d": "直接去专科多数约不上，也报不了。",
+        "w": "全科医生是入口，由他转诊。"
+      },
+      "en": {
+        "t": "Start with a GP",
+        "d": "Going straight to a specialist usually fails on both counts.",
+        "w": "The GP is the door; referral is the key."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "scope": {
+        "zh": "开口说话",
+        "en": "Starting a conversation"
+      },
+      "zh": {
+        "t": "先用一句法语开头",
+        "d": "「Bonjour, je ne parle pas bien français」再换英语。",
+        "w": "先试一句是尊重，对方多半会主动换。"
+      },
+      "en": {
+        "t": "Open in French, then switch",
+        "d": "\"Bonjour, je ne parle pas bien français\" buys the switch.",
+        "w": "Trying first is the courtesy; they will usually help."
+      }
+    },
+    {
+      "emoji": "🕰️",
+      "tag": {
+        "zh": "时间",
+        "en": "Timing"
+      },
+      "scope": {
+        "zh": "开会 / 吃饭",
+        "en": "Meetings vs dinners"
+      },
+      "zh": {
+        "t": "会议准时，晚餐弹性",
+        "d": "会议按点开始；晚餐晚二十分钟不算失礼。",
+        "w": "两套时间观并存，别互相套用。"
+      },
+      "en": {
+        "t": "Meetings start on time, dinners do not",
+        "d": "Twenty minutes late to dinner is normal; to a meeting it is not.",
+        "w": "Two clocks run side by side."
+      }
+    },
+    {
+      "emoji": "📵",
+      "tag": {
+        "zh": "职场",
+        "en": "Work"
+      },
+      "scope": {
+        "zh": "下班以后",
+        "en": "After hours"
+      },
+      "zh": {
+        "t": "下班后不发工作消息",
+        "d": "急事也等第二天早上。",
+        "w": "私人时间的边界写得很清楚。"
+      },
+      "en": {
+        "t": "No work messages after hours",
+        "d": "Even urgent ones wait until morning.",
+        "w": "The line between work and life is drawn firmly."
+      }
+    },
+    {
+      "emoji": "🏢",
+      "tag": {
+        "zh": "邻里",
+        "en": "Neighbours"
+      },
+      "scope": {
+        "zh": "进楼",
+        "en": "Entering the building"
+      },
+      "zh": {
+        "t": "和门房打招呼",
+        "d": "进出都说 bonjour，包裹也靠他。",
+        "w": "一句招呼决定他愿不愿意帮你。"
+      },
+      "en": {
+        "t": "Greet the concierge",
+        "d": "In and out, every day — parcels go through them too.",
+        "w": "That hello decides whether anyone helps you."
+      }
+    },
+    {
+      "emoji": "🍷",
+      "tag": {
+        "zh": "喝酒",
+        "en": "Drinking"
+      },
+      "scope": {
+        "zh": "聚餐",
+        "en": "A dinner out"
+      },
+      "zh": {
+        "t": "喝多少自己决定",
+        "d": "没人给你倒满或催你干杯。",
+        "w": "劝酒在这里是失礼，不是热情。"
+      },
+      "en": {
+        "t": "How much you drink is yours",
+        "d": "Nobody tops you up or pushes a toast.",
+        "w": "Pressing drinks reads as bad manners, not warmth."
+      }
+    },
+    {
+      "emoji": "🌉",
+      "tag": {
+        "zh": "假日",
+        "en": "Holidays"
+      },
+      "scope": {
+        "zh": "五月前后",
+        "en": "Around May"
+      },
+      "zh": {
+        "t": "五月假日会「搭桥」",
+        "d": "假日挨着周末时，很多单位多放一天。",
+        "w": "办事前先看日历，别撞上连休。"
+      },
+      "en": {
+        "t": "May holidays bridge into long weekends",
+        "d": "When a holiday touches a weekend, many workplaces add a day.",
+        "w": "Check the calendar before planning anything."
+      }
+    },
+    {
+      "emoji": "🥖",
+      "tag": {
+        "zh": "面包",
+        "en": "Bread"
+      },
+      "scope": {
+        "zh": "面包店点单",
+        "en": "Ordering bread"
+      },
+      "zh": {
+        "t": "可以说火候",
+        "d": "要脆一点就说「bien cuite」。",
+        "w": "这是标准说法，不是挑剔。"
+      },
+      "en": {
+        "t": "You can ask for the bake",
+        "d": "\"Bien cuite\" for a crisper one.",
+        "w": "It is standard ordering language, not a fuss."
+      }
+    },
+    {
+      "emoji": "🥐",
+      "tag": {
+        "zh": "早餐",
+        "en": "Breakfast"
+      },
+      "scope": {
+        "zh": "早上",
+        "en": "Morning"
+      },
+      "zh": {
+        "t": "早餐是甜的、很快",
+        "d": "咖啡配面包或可颂，十分钟结束。",
+        "w": "早餐不是社交场合，午餐才是。"
+      },
+      "en": {
+        "t": "Breakfast is sweet and quick",
+        "d": "Coffee and bread, ten minutes.",
+        "w": "Breakfast is not the social meal; lunch is."
+      }
+    },
+    {
+      "emoji": "🌳",
+      "tag": {
+        "zh": "公园",
+        "en": "Parks"
+      },
+      "scope": {
+        "zh": "天气好时",
+        "en": "On a nice day"
+      },
+      "zh": {
+        "t": "草坪是可以坐的",
+        "d": "公园草地上坐、躺、野餐都正常。",
+        "w": "草坪是给人用的，不是用来看的。"
+      },
+      "en": {
+        "t": "The grass is for sitting on",
+        "d": "Sit, lie down, picnic — all normal.",
+        "w": "The lawn is for people, not for looking at."
+      }
+    },
+    {
+      "emoji": "💬",
+      "tag": {
+        "zh": "聊天",
+        "en": "Talking"
+      },
+      "scope": {
+        "zh": "饭桌争论",
+        "en": "An argument at the table"
+      },
+      "zh": {
+        "t": "饭桌上的争论不是吵架",
+        "d": "可以反驳、可以抬杠，声音大也不代表翻脸。",
+        "w": "辩论是社交运动，认输不掉面子。"
+      },
+      "en": {
+        "t": "Arguing at the table is a sport",
+        "d": "Contradict, push back, raise your voice — it is not a fight.",
+        "w": "Conceding loses the point, not the friendship."
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-01-06",
+      "md": "01-06",
+      "emoji": "🫓",
+      "zh": {
+        "n": "主显节 / 国王饼",
+        "note": "吃国王饼，谁吃到小瓷人谁当「国王」；超市与面包店整天排队。"
+      },
+      "en": {
+        "n": "Epiphany / galette des rois",
+        "note": "The one who finds the charm in the cake is king for the day; bakeries queue all afternoon."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "吃到瓷人不一定要当国王",
+            "d": "把瓷人悄悄让给小孩，是常见的做法。",
+            "w": "当国王要请下一轮，孩子高兴，你也省事。"
+          },
+          "en": {
+            "t": "You may pass the crown on",
+            "d": "Slipping the charm to a child is a common move.",
+            "w": "The king buys the next round; the child is delighted and you are spared."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-04-05",
+      "emoji": "🥚",
+      "zh": {
+        "n": "复活节（约）",
+        "note": "周日的家庭午餐，找彩蛋是给孩子玩的；周一仍是假日，很多店关门。"
+      },
+      "en": {
+        "n": "Easter Sunday (approx.)",
+        "note": "A family lunch; the egg hunt is for the children. Easter Monday still closes most shops."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "带一盒巧克力蛋给孩子",
+            "d": "给主人家的小孩，不给大人。",
+            "w": "节日的礼物对象是孩子，成人之间不互送。"
+          },
+          "en": {
+            "t": "Bring chocolate eggs for the children",
+            "d": "For the host's kids, not the adults.",
+            "w": "The gift in this festival flows to children only."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "md": "05-01",
+      "emoji": "🌿",
+      "zh": {
+        "n": "铃兰花日",
+        "note": "互赠铃兰，也是劳动节游行日；多数商店关门。"
+      },
+      "en": {
+        "n": "Lily of the Valley Day",
+        "note": "People give lily of the valley; also the Labour Day marches. Most shops shut."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "铃兰别自己摘",
+            "d": "买一小束，别在路边采。",
+            "w": "路边采的可能是有主的花圃，也可能有毒。"
+          },
+          "en": {
+            "t": "Buy the lily of the valley, do not pick it",
+            "d": "A small bunch from a stall.",
+            "w": "Roadside flowers may be someone's garden — or not the right plant."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-05-14",
+      "emoji": "⛪",
+      "zh": {
+        "n": "耶稣升天节（约）",
+        "note": "又一个「搭桥」假日：很多单位周五也放，连成四天。"
+      },
+      "en": {
+        "n": "Ascension (approx.)",
+        "note": "Another bridged holiday — many workplaces take the Friday too, making four days."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "这几天别安排办事",
+            "d": "行政、维修、送货大多停摆。",
+            "w": "连休是全民的，不是个别单位。"
+          },
+          "en": {
+            "t": "Do not plan admin in these days",
+            "d": "Offices, repairs and deliveries mostly stop.",
+            "w": "The long weekend is universal, not per company."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "md": "06-21",
+      "emoji": "🎵",
+      "zh": {
+        "n": "音乐节",
+        "note": "全城免费街头演出到深夜，餐厅与酒吧提前满座。"
+      },
+      "en": {
+        "n": "Fête de la Musique",
+        "note": "Free street concerts until late; bars and restaurants fill up early."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "街头演出不必买票",
+            "d": "餐厅、广场、街角都是舞台，走着听就行。",
+            "w": "这一天的规矩是「免费、随处、到深夜」。"
+          },
+          "en": {
+            "t": "Street concerts need no ticket",
+            "d": "Restaurants, squares and corners all become stages.",
+            "w": "The rule of the day is free, everywhere, until late."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "md": "07-14",
+      "emoji": "🎆",
+      "zh": {
+        "n": "国庆日",
+        "note": "烟火、阅兵与消防员舞会；巴黎地铁部分站关闭。"
+      },
+      "en": {
+        "n": "Bastille Day",
+        "note": "Fireworks, the military parade and firemen's balls; some Paris metro stations close."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "烟火前先看好地铁末班",
+            "d": "部分站提前关闭，回程路线出发前查一次。",
+            "w": "散场时人流集中，临时找路会很难走。"
+          },
+          "en": {
+            "t": "Check the last metro before the fireworks",
+            "d": "Some stations close early; plan the way home first.",
+            "w": "Everyone leaves at once, and improvising is slow."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "md": "11-01",
+      "emoji": "🕯️",
+      "zh": {
+        "n": "诸圣节",
+        "note": "扫墓日，家家买菊花。注意：菊花在这里用于悼念，别当礼物送人。"
+      },
+      "en": {
+        "n": "Toussaint",
+        "note": "Cemetery day — chrysanthemums everywhere. Do not give chrysanthemums as a gift."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "这天不要送花给别人",
+            "d": "花店里全是菊花，都是带去墓地的。",
+            "w": "菊花在这一天属于悼念，送人会让人尴尬。"
+          },
+          "en": {
+            "t": "Do not give flowers on this day",
+            "d": "Every chrysanthemum in the shop is bound for a grave.",
+            "w": "On this date the flower means mourning."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "md": "12-24",
+      "emoji": "🎄",
+      "zh": {
+        "n": "圣诞前夜",
+        "note": "大餐在 24 日晚上，25 日多数店关门，交通基本停摆。"
+      },
+      "en": {
+        "n": "Christmas Eve",
+        "note": "The big meal is on the 24th; almost everything closes on the 25th."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "大餐在 24 日晚上",
+            "d": "25 日商店、餐厅多半关门，提前买好。",
+            "w": "节日的重心在前夜，第二天全城休息。"
+          },
+          "en": {
+            "t": "The big meal is on the 24th",
+            "d": "On the 25th almost everything is shut — shop a day early.",
+            "w": "The evening carries the festival; the next day is for rest."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="paper">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>一日一讲究 · One Custom a Day</title>
+<meta name="description" content="一份按日子编排的日历：哪些天在过节，那些天有什么讲究。A calendar of festival days and local conventions." />
+<meta name="theme-color" content="#eae5da" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="一日一讲究" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261126d8" />
+<link rel="stylesheet" href="styles.css?v=20261126d8" />
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ Header ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1><span id="appName">一日一讲究</span><span class="brand-en" id="appNameEn">One Custom a Day</span></h1>
+        <p class="tagline" data-i18n="tagline">今天是什么日子，有什么讲究。</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="select-wrap">
+        <span class="select-label" data-i18n="region">地区</span>
+        <select id="regionSelect" aria-label="地区 · Region"></select>
+      </label>
+
+      <label class="select-wrap" id="deckWrap" hidden>
+        <span class="select-label" data-i18n="deckLabel">主题</span>
+        <select id="deckSelect" aria-label="主题 · Topic"></select>
+      </label>
+
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button type="button" data-lang="zh" class="lang-btn is-active">中文</button>
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+        <button type="button" data-lang="both" class="lang-btn">双语</button>
+        <span class="lang-custom" id="langCustom"></span>
+        <button type="button" class="lang-btn is-add" id="langAdd" aria-label="加一种语言 / Add a language" title="加一种语言 / Add a language">＋</button>
+      </div>
+
+      <div class="look-wrap">
+        <button type="button" id="lookBtn" class="ghost-btn" aria-expanded="false" aria-controls="lookPanel">
+          <span data-i18n="look">风格</span>
+        </button>
+        <div class="look-panel" id="lookPanel" hidden>
+          <p class="look-title"><span data-i18n="themeTitle">主题 / Theme</span></p>
+          <div class="look-swatches" id="themeSwatches"></div>
+          <p class="look-title"><span data-i18n="markTitle">图标 / Icon</span></p>
+          <div class="look-marks" id="markSwatches"></div>
+          <p class="look-title"><span data-i18n="readMode">已读方式</span></p>
+          <div class="look-read" id="readModes"></div>
+        </div>
+      </div>
+
+      <button type="button" id="aboutBtn" class="ghost-btn" data-i18n="about">关于</button>
+    </div>
+  </header>
+
+  <!-- ============ Main ============ -->
+  <main class="layout">
+
+    <!-- Calendar -->
+    <section class="panel calendar-panel" aria-labelledby="calTitle">
+      <div class="cal-head">
+        <button type="button" id="prevMonth" class="nav-btn" aria-label="上个月 / Previous month">‹</button>
+        <h2 id="calTitle" class="cal-title">—</h2>
+        <button type="button" id="nextMonth" class="nav-btn" aria-label="下个月 / Next month">›</button>
+      </div>
+
+      <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+      <div class="grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
+
+      <!-- only appears once you have navigated away from this month -->
+      <div class="cal-foot" id="calFoot" hidden>
+        <button type="button" id="todayBtn" class="ghost-btn" data-i18n="today">回到今天</button>
+      </div>
+
+      <div class="month-events">
+        <p class="month-events-title" data-i18n="monthEvents">本月节日</p>
+        <div id="monthEvents" class="ev-list"></div>
+      </div>
+
+      <div class="progress" aria-live="polite">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-text" id="progressText">—</p>
+      </div>
+    </section>
+
+    <!-- Card -->
+    <section class="panel card-panel">
+      <div id="cardHost" class="card-host" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer / required attribution ============ -->
+  <footer class="site-foot">
+    <div class="attribution">
+      <p class="attr-zh">2026 AI Vibe Coding 大赛<br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</p>
+      <p class="attr-en">2026 AI Vibe Coding Competition<br>Presented by the Division of Intercultural Communication<br>School of Humanities and Social Science<br>The Chinese University of Hong Kong, Shenzhen</p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============ Region pack dialog ============ -->
+<div class="modal" id="packModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="packTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="packTitle"><span data-i18n="packTitle">更多地区</span></h2>
+    <input id="packSearch" class="pack-search" type="search" placeholder="搜索地区" hidden />
+    <div id="packList" class="pack-list"></div>
+    <p id="packStatus" class="pack-status" role="status"></p>
+    <div class="pack-foot">
+      <button type="button" class="pack-make-btn" data-open-make="1" data-i18n="makeEntry">自己造一个地区 →</button>
+      <button type="button" class="pack-make-btn" id="packDeck" data-i18n="deckEntry">换一批内容 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Build a region with your own API key ============ -->
+<div class="modal" id="makeModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="makeTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="makeTitle"><span data-i18n="makeTitle">造一个地区</span></h2>
+
+    <div class="field-row">
+      <label class="field">
+        <span data-i18n="nameZh">地区名（中文）</span>
+        <input id="mkNameZh" type="text" autocomplete="off" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span data-i18n="nameOther">地区名（当地语言 / English）</span>
+        <input id="mkNameOther" type="text" autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+    <div class="field-row">
+      <label class="field">
+        <span data-i18n="langName">语言</span>
+        <input id="mkLang" type="text" autocomplete="off" spellcheck="false" placeholder="Tagalog / 他加禄语" />
+      </label>
+      <label class="field is-narrow">
+        <span data-i18n="count">条数</span>
+        <select id="mkCount">
+          <option value="12">12</option>
+          <option value="21" selected>21</option>
+          <option value="31">31</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="make-actions">
+      <button type="button" class="btn" id="mkGen" data-i18n="gen">生成草稿</button>
+      <button type="button" class="btn is-quiet" id="mkApi" data-i18n="apiBtn">API 设置</button>
+    </div>
+    <p class="make-status" id="mkStatus" role="status"></p>
+
+    <div class="draft-list" id="mkDraft" hidden></div>
+    <div class="make-actions" id="mkSaveRow" hidden>
+      <button type="button" class="btn" id="mkSave" data-i18n="saveRegion">保存这个地区</button>
+      <button type="button" class="btn is-quiet" id="mkRegen" data-i18n="regen">重新生成</button>
+    </div>
+
+    <details class="make-fallback" id="mkFallback">
+      <summary data-i18n="promptCopy">没有 key 或者断网？复制提示词，自己粘回来</summary>
+      <textarea id="mkPrompt" class="make-textarea" readonly rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="mkCopy" data-i18n="copyPrompt">复制提示词</button>
+      </div>
+      <p class="make-note" data-i18n="pasteHint">把模型返回的 JSON 粘到下面。</p>
+      <textarea id="mkPaste" class="make-textarea" rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="mkReadPaste" data-i18n="readPaste">读取粘贴的内容</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ API settings (bring your own key) ============ -->
+<div class="modal" id="apiModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="apiTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="apiTitle"><span data-i18n="apiTitle">API 设置</span></h2>
+
+    <label class="field">
+      <span data-i18n="apiProvider">服务商</span>
+      <select id="apiProvider">
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="custom">自定义 / Custom</option>
+      </select>
+    </label>
+    <label class="field">
+      <span data-i18n="apiBase">接口地址</span>
+      <input id="apiBase" type="text" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com/v1" />
+    </label>
+    <label class="field">
+      <span data-i18n="apiModel">模型</span>
+      <input id="apiModel" type="text" autocomplete="off" spellcheck="false" placeholder="deepseek-chat" />
+    </label>
+    <label class="field">
+      <span data-i18n="apiKey">API key</span>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" />
+    </label>
+    <p class="make-note" data-i18n="apiNote">key 只写进这台浏览器的 localStorage，请求直连服务商，不经过任何服务器。公用电脑别填。</p>
+    <div class="make-actions">
+      <button type="button" class="btn" id="apiSave" data-i18n="apiSave">保存</button>
+      <button type="button" class="btn is-quiet" id="apiTest" data-i18n="apiTest">测试连接</button>
+      <button type="button" class="btn is-quiet" id="apiClear" data-i18n="apiClear">清除 key</button>
+    </div>
+    <p class="make-status" id="apiStatus" role="status"></p>
+  </div>
+</div>
+
+<!-- ============ Add a language (interface words only) ============ -->
+<div class="modal" id="langModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="langTitle"><span data-i18n="langTitle">加一种语言</span></h2>
+
+    <label class="field">
+      <span data-i18n="langName2">语言名</span>
+      <input id="lgName" type="text" autocomplete="off" spellcheck="false" placeholder="Tagalog / العربية / Esperanto" />
+    </label>
+    <p class="make-note" id="lgNote" hidden></p>
+
+    <div class="make-actions">
+      <button type="button" class="btn" id="lgGen" data-i18n="langGen">生成界面词条</button>
+      <button type="button" class="btn" id="lgFill" hidden></button>
+      <button type="button" class="btn is-quiet" id="lgApi" data-i18n="apiBtn">API 设置</button>
+    </div>
+    <p class="make-status" id="lgStatus" role="status"></p>
+
+    <div class="lg-list" id="lgInstalled" hidden></div>
+
+    <details class="make-fallback" id="lgFallback">
+      <summary data-i18n="promptCopy">没有 key 或者断网？复制提示词，自己粘回来</summary>
+      <textarea id="lgPrompt" class="make-textarea" readonly rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="lgCopy" data-i18n="copyPrompt">复制提示词</button>
+      </div>
+      <p class="make-note" data-i18n="pasteHint">把模型返回的 JSON 粘到下面。</p>
+      <textarea id="lgPaste" class="make-textarea" rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="lgRead" data-i18n="readPaste">读取粘贴的内容</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ Swap the content: dishes, places, songs… ============ -->
+<div class="modal" id="deckModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="deckTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="deckTitle"><span data-i18n="deckTitle">换一批内容</span></h2>
+    <p class="make-note" id="deckWhere"></p>
+
+    <div class="chip-row" id="dkTypes" role="group" aria-label="类型 / Kind"></div>
+    <label class="field" id="dkCustomWrap" hidden>
+      <span data-i18n="deckCustomHint">自己写类型（例如「街头小吃」）</span>
+      <input id="dkCustomType" type="text" autocomplete="off" spellcheck="false" />
+    </label>
+
+    <div class="field-row">
+      <label class="field is-narrow">
+        <span data-i18n="count">条数</span>
+        <select id="dkCount">
+          <option value="12">12</option>
+          <option value="21" selected>21</option>
+          <option value="31">31</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="make-actions">
+      <button type="button" class="btn" id="dkGen" data-i18n="deckGen">生成草稿</button>
+      <button type="button" class="btn is-quiet" id="dkApi" data-i18n="apiBtn">API 设置</button>
+    </div>
+    <p class="make-status" id="dkStatus" role="status"></p>
+
+    <div class="draft-list" id="dkDraft" hidden></div>
+    <div class="make-actions" id="dkSaveRow" hidden>
+      <button type="button" class="btn" id="dkSave" data-i18n="deckSave">保存这一批</button>
+    </div>
+
+    <div class="lg-list" id="dkInstalled" hidden></div>
+
+    <details class="make-fallback" id="dkFallback">
+      <summary data-i18n="promptCopy">没有 key 或者断网？复制提示词，自己粘回来</summary>
+      <textarea id="dkPrompt" class="make-textarea" readonly rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="dkCopy" data-i18n="copyPrompt">复制提示词</button>
+      </div>
+      <p class="make-note" data-i18n="pasteHint">把模型返回的 JSON 粘到下面。</p>
+      <textarea id="dkPaste" class="make-textarea" rows="5"></textarea>
+      <div class="make-actions">
+        <button type="button" class="btn is-quiet" id="dkRead" data-i18n="readPaste">读取粘贴的内容</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ About dialog ============ -->
+<div class="modal" id="aboutModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
+    <h2 id="aboutTitle">关于 / About</h2>
+
+    <h3>这是什么 / What this is</h3>
+    <p>一天一条讲究：节日那天讲这个节日的讲究，平常日子讲一条日常的。点哪天看哪天。<br>
+       One custom a day — the festival's own on a festival day, an everyday convention otherwise.</p>
+
+    <h3>为谁 / For whom</h3>
+    <p>要跟别的地方打交道的人：出国交换或实习、刚来中国、跨国小组合作，也包括只是想知道「那边到底怎么过日子」的人——旅行者、准备搬去某个城市的人、单纯爱看热闹的人。<br>
+       Anyone who deals with a place other than their own: exchange students, newcomers to China, cross-border teams — and equally travellers, people about to move somewhere, or anyone simply curious how another place runs its day.</p>
+
+    <h3>一条原则 / One principle</h3>
+    <p>只写「什么场合」，不写「哪国人」：国家用「国与国」，地区（如中东（海湾））用「地区与地区」。<br>
+       Settings, not nationalities — countries compare with countries, regions with regions.</p>
+
+    <h3>数据 / The data</h3>
+    <p>内容人工策展；农历与伊斯兰历日期按历法推算，标「推算」。已读、地区包、以及你自己填的 API key 都只存在这台浏览器里，没有账号，没有服务器。<br>
+       Hand-curated. Lunar and Islamic dates are calculated and marked “est.”. Read marks, packs and any API key you enter stay in this browser — no account, no server.</p>
+
+    <h3>地区 / Regions</h3>
+    <p>核心地区已内置；其余在顶部「地区」菜单里下载，装完离线可用。找不到的地方可以自己造。<br>
+       Core regions are built in; the rest download from the region menu and work offline. A place that is missing can be built.</p>
+
+    <h3>工具 / Tools</h3>
+    <p>与 DeepSeek 协作完成；条目取舍与措辞由人决定。你自己造的地区用你自己的 API key 起草，存下来后每张卡片都标着「AI 草稿」。<br>
+       Built with DeepSeek; curation and wording are human. A region you build is drafted with your own API key, and its cards are marked “AI draft” afterwards.</p>
+
+    <div class="modal-attr">
+      <p class="attr-zh">2026 AI Vibe Coding 大赛<br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</p>
+      <p class="attr-en">2026 AI Vibe Coding Competition<br>Presented by the Division of Intercultural Communication<br>School of Humanities and Social Science<br>The Chinese University of Hong Kong, Shenzhen</p>
+    </div>
+    <p class="about-build" id="aboutBuild"></p>
+  </div>
+</div>
+
+<script src="data.js?v=20261126d8"></script>
+<script src="events.js?v=20261126d8"></script>
+<script src="event-tips.js?v=20261126d8"></script>
+<script src="local-lines.js?v=20261126d8"></script>
+<script src="packs-index.js?v=20261126d8"></script>
+<script src="marks.js?v=20261126d8"></script>
+<script src="app.js?v=20261126d8"></script>
+</body>
+</html>

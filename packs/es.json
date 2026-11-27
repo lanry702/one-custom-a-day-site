@@ -1,0 +1,875 @@
+{
+  "id": "es",
+  "flag": "🇪🇸",
+  "zh": "西班牙",
+  "en": "Spain",
+  "items": [
+    {
+      "emoji": "🕑",
+      "tag": {
+        "zh": "时间",
+        "en": "Timing"
+      },
+      "scope": {
+        "zh": "日常作息",
+        "en": "Daily rhythm"
+      },
+      "zh": {
+        "t": "作息整体后移",
+        "d": "午餐常在 14 点，晚餐 21–22 点，小城镇下午部分商店关门。",
+        "w": "一天的时间轴和很多国家差两三个小时，按自己的习惯约人容易落空。"
+      },
+      "en": {
+        "t": "The whole day runs late",
+        "d": "Lunch around 2pm, dinner at 9–10pm; small-town shops shut in the afternoon.",
+        "w": "The day is offset by two or three hours from what you may be used to."
+      }
+    },
+    {
+      "emoji": "💋",
+      "tag": {
+        "zh": "问候",
+        "en": "Greeting"
+      },
+      "scope": {
+        "zh": "熟人见面",
+        "en": "Meeting friends"
+      },
+      "zh": {
+        "t": "左右各贴一次",
+        "d": "dos besos：先右后左，脸颊轻碰，不出声。",
+        "w": "握手留给正式场合与陌生人，熟人之间贴面才是正常。"
+      },
+      "en": {
+        "t": "Two cheek kisses",
+        "d": "Right then left, air only.",
+        "w": "Handshakes are for formal or unknown; friends kiss."
+      }
+    },
+    {
+      "emoji": "☕",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table"
+      },
+      "scope": {
+        "zh": "饭后",
+        "en": "After the meal"
+      },
+      "zh": {
+        "t": "吃完不要马上走",
+        "d": "sobremesa：饭后在桌上再聊半小时到一小时。",
+        "w": "这段是饭局的主体，起身就走像在赶场。"
+      },
+      "en": {
+        "t": "Do not leave right after eating",
+        "d": "Sobremesa — stay and talk for another half hour or more.",
+        "w": "That is the main course socially; leaving reads as rushing."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "称呼",
+        "en": "Address"
+      },
+      "scope": {
+        "zh": "职场",
+        "en": "Work"
+      },
+      "zh": {
+        "t": "同事之间很快用 tú",
+        "d": "年轻人之间默认 tú；对长辈先用 usted。",
+        "w": "正式程度比邻近语言下降得快，一直 usted 会显得疏远。"
+      },
+      "en": {
+        "t": "Colleagues use tú quickly",
+        "d": "Default to tú with peers, usted with elders.",
+        "w": "Staying on usted signals distance."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "聊天",
+        "en": "Small talk"
+      },
+      "scope": {
+        "zh": "多人对话",
+        "en": "Group conversation"
+      },
+      "zh": {
+        "t": "抢话表示投入",
+        "d": "多人同时说话、互相打断是热情的表现，不是无礼。",
+        "w": "在这里，安静等待轮到自己反而被读作不参与。"
+      },
+      "en": {
+        "t": "Overlapping speech means interest",
+        "d": "People talk over each other warmly.",
+        "w": "Waiting politely for a turn reads as disengagement."
+      }
+    },
+    {
+      "emoji": "🧾",
+      "tag": {
+        "zh": "钱",
+        "en": "Money"
+      },
+      "scope": {
+        "zh": "结账",
+        "en": "Paying"
+      },
+      "zh": {
+        "t": "小费不多，可以分账",
+        "d": "留零钱或 5% 就够；朋友聚餐常按人头分（a escote）。",
+        "w": "分账是默认做法，不是关系不够好。"
+      },
+      "en": {
+        "t": "Small tips, split bills",
+        "d": "Coins or 5%; friends split a escote.",
+        "w": "Splitting is the default, not a sign of distance."
+      }
+    },
+    {
+      "emoji": "🎁",
+      "tag": {
+        "zh": "节日",
+        "en": "Holidays"
+      },
+      "scope": {
+        "zh": "圣诞季",
+        "en": "Christmas season"
+      },
+      "zh": {
+        "t": "礼物主要在三王节",
+        "d": "1 月 6 日才是送礼和拆礼物的日子，25 日相对次要。",
+        "w": "圣诞季一直延续到 1 月 6 日，提前收工反而不对。"
+      },
+      "en": {
+        "t": "Gifts come on 6 January",
+        "d": "Three Kings' Day is the main gift day; the 25th is secondary.",
+        "w": "The season runs to Epiphany."
+      }
+    },
+    {
+      "emoji": "🌡️",
+      "tag": {
+        "zh": "作息",
+        "en": "Rhythm"
+      },
+      "scope": {
+        "zh": "小城镇",
+        "en": "Small towns"
+      },
+      "zh": {
+        "t": "午间真的会关门",
+        "d": "14–17 点很多小店拉闸，办事要避开。",
+        "w": "这不是懒散，而是把一天切成两段的作息。"
+      },
+      "en": {
+        "t": "Shops really do close at midday",
+        "d": "Small shops shut roughly 2–5pm.",
+        "w": "The day is split in two by design."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "餐桌",
+        "en": "Table"
+      },
+      "scope": {
+        "zh": "共享小食",
+        "en": "Shared plates"
+      },
+      "zh": {
+        "t": "tapas 是共享的",
+        "d": "大家从同一盘取，别一次夹太多。",
+        "w": "共享是形式本身，把一盘当成自己的会尴尬。"
+      },
+      "en": {
+        "t": "Tapas are shared",
+        "d": "Take a little from the middle.",
+        "w": "Sharing is the format; claiming a plate does not work."
+      }
+    },
+    {
+      "emoji": "🍽️",
+      "tag": {
+        "zh": "午餐",
+        "en": "Lunch"
+      },
+      "scope": {
+        "zh": "工作日中午",
+        "en": "A weekday lunch"
+      },
+      "zh": {
+        "t": "中午吃 menú del día",
+        "d": "套餐含两道菜、面包和饮料，十几欧。",
+        "w": "这是给上班族的定价，单点贵得多。"
+      },
+      "en": {
+        "t": "Order the menú del día at midday",
+        "d": "Two courses, bread and a drink for a set price.",
+        "w": "It is priced for people at work; à la carte costs far more."
+      }
+    },
+    {
+      "emoji": "☕",
+      "tag": {
+        "zh": "咖啡",
+        "en": "Coffee"
+      },
+      "scope": {
+        "zh": "酒吧吧台",
+        "en": "At the bar counter"
+      },
+      "zh": {
+        "t": "咖啡在吧台喝最便宜",
+        "d": "坐下会贵一点，站着喝完就走很常见。",
+        "w": "吧台是日常，桌子是「消费座位」。"
+      },
+      "en": {
+        "t": "Drink coffee standing at the bar",
+        "d": "Sitting costs more; finishing it upright is normal.",
+        "w": "The counter is everyday; the table is a paid seat."
+      }
+    },
+    {
+      "emoji": "🏪",
+      "tag": {
+        "zh": "小店",
+        "en": "Corner shops"
+      },
+      "scope": {
+        "zh": "买少量东西",
+        "en": "Buying one thing"
+      },
+      "zh": {
+        "t": "可以只买一个",
+        "d": "一根香蕉、两片火腿都行。",
+        "w": "街角小店做的是天天来的生意，不是批发。"
+      },
+      "en": {
+        "t": "One of something is fine",
+        "d": "A single banana, two slices of ham.",
+        "w": "The corner shop sells to the same people every day."
+      }
+    },
+    {
+      "emoji": "🤝",
+      "tag": {
+        "zh": "问候",
+        "en": "Greeting"
+      },
+      "scope": {
+        "zh": "商务场合",
+        "en": "Business settings"
+      },
+      "zh": {
+        "t": "商务场合先握手",
+        "d": "熟人之间才贴面，第一次见面伸手。",
+        "w": "贴面是亲近关系，不是通用礼节。"
+      },
+      "en": {
+        "t": "Shake hands in business",
+        "d": "Cheek kisses are for people who already know each other.",
+        "w": "The kiss belongs to closeness, not to every meeting."
+      }
+    },
+    {
+      "emoji": "🌃",
+      "tag": {
+        "zh": "作息",
+        "en": "Rhythm"
+      },
+      "scope": {
+        "zh": "晚上出门",
+        "en": "Going out at night"
+      },
+      "zh": {
+        "t": "十点街上才热闹",
+        "d": "晚饭九点后，之后才是喝酒时间。",
+        "w": "整天的节奏往后推，商店也开到很晚。"
+      },
+      "en": {
+        "t": "The street fills up at ten",
+        "d": "Dinner after nine, drinks after that.",
+        "w": "The whole day runs late, shops included."
+      }
+    },
+    {
+      "emoji": "🔊",
+      "tag": {
+        "zh": "聊天",
+        "en": "Talking"
+      },
+      "scope": {
+        "zh": "餐厅 / 公共场合",
+        "en": "Restaurants and public space"
+      },
+      "zh": {
+        "t": "音量偏大是常态",
+        "d": "两桌人同时说话很正常。",
+        "w": "安静反而让气氛显得冷淡。"
+      },
+      "en": {
+        "t": "Voices carry, and that is normal",
+        "d": "Two tables talking over each other is ordinary.",
+        "w": "Silence here reads as a cold room."
+      }
+    },
+    {
+      "emoji": "🕰️",
+      "tag": {
+        "zh": "时间",
+        "en": "Timing"
+      },
+      "scope": {
+        "zh": "朋友约会",
+        "en": "Meeting friends"
+      },
+      "zh": {
+        "t": "朋友约会可以晚到",
+        "d": "约「九点」通常是九点半。",
+        "w": "社交时间松，正式场合不松。"
+      },
+      "en": {
+        "t": "Social time is loose",
+        "d": "\"Nine\" usually means half past.",
+        "w": "Informal time stretches; formal time does not."
+      }
+    },
+    {
+      "emoji": "🏦",
+      "tag": {
+        "zh": "行政",
+        "en": "Paperwork"
+      },
+      "scope": {
+        "zh": "办事",
+        "en": "At an office"
+      },
+      "zh": {
+        "t": "先在网上约 cita",
+        "d": "银行、居留、医院都要预约号。",
+        "w": "窗口只办有预约的人，直接去多半白跑。"
+      },
+      "en": {
+        "t": "Book a cita first",
+        "d": "Banks, residency, clinics — all by appointment.",
+        "w": "The counter serves numbers, not walk-ins."
+      }
+    },
+    {
+      "emoji": "📵",
+      "tag": {
+        "zh": "电话",
+        "en": "Phone calls"
+      },
+      "scope": {
+        "zh": "晚上",
+        "en": "Evening"
+      },
+      "zh": {
+        "t": "十点以后不打电话",
+        "d": "发信息可以，打电话不行。",
+        "w": "夜里属于家庭，不属于工作。"
+      },
+      "en": {
+        "t": "No calls after ten",
+        "d": "A message is fine; a call is not.",
+        "w": "The night belongs to the household."
+      }
+    },
+    {
+      "emoji": "🎁",
+      "tag": {
+        "zh": "做客",
+        "en": "Being hosted"
+      },
+      "scope": {
+        "zh": "被邀请吃饭",
+        "en": "A dinner invitation"
+      },
+      "zh": {
+        "t": "带酒或甜点",
+        "d": "酒十欧左右，甜点买现成的。",
+        "w": "空手进门会被记住，贵礼反而让人不安。"
+      },
+      "en": {
+        "t": "Bring wine or dessert",
+        "d": "A ten-euro bottle, or something from the pastry shop.",
+        "w": "Empty hands are remembered; expensive gifts make hosts uneasy."
+      }
+    },
+    {
+      "emoji": "🌞",
+      "tag": {
+        "zh": "夏天",
+        "en": "Summer"
+      },
+      "scope": {
+        "zh": "午后两三点",
+        "en": "Early afternoon"
+      },
+      "zh": {
+        "t": "午后街上没人",
+        "d": "商店关门，饭馆也休息，五点后再出门。",
+        "w": "避开最热的时段是常识。"
+      },
+      "en": {
+        "t": "The street empties after lunch",
+        "d": "Shops shut, kitchens rest — go out again after five.",
+        "w": "Avoiding the heat is simply practical."
+      }
+    },
+    {
+      "emoji": "🚭",
+      "tag": {
+        "zh": "规定",
+        "en": "Rules"
+      },
+      "scope": {
+        "zh": "室内场所",
+        "en": "Indoors"
+      },
+      "zh": {
+        "t": "室内完全禁烟",
+        "d": "只有露台可以抽。",
+        "w": "规定执行得很严，不用试探。"
+      },
+      "en": {
+        "t": "Indoors is smoke-free, properly",
+        "d": "Terraces only.",
+        "w": "The rule is enforced; there is nothing to test."
+      }
+    },
+    {
+      "emoji": "🚌",
+      "tag": {
+        "zh": "公交",
+        "en": "Buses"
+      },
+      "scope": {
+        "zh": "上下车",
+        "en": "Getting on and off"
+      },
+      "zh": {
+        "t": "跟司机打个招呼",
+        "d": "上车说 hola，下车说 gracias。",
+        "w": "一句话是默认礼节，不说会被觉得没礼貌。"
+      },
+      "en": {
+        "t": "Greet the driver",
+        "d": "Hola getting on, gracias getting off.",
+        "w": "The exchange is expected, not optional."
+      }
+    },
+    {
+      "emoji": "🥖",
+      "tag": {
+        "zh": "早餐",
+        "en": "Breakfast"
+      },
+      "scope": {
+        "zh": "早上",
+        "en": "Morning"
+      },
+      "zh": {
+        "t": "早餐很轻，十点还有一顿",
+        "d": "咖啡配烤面包，十点左右吃 almuerzo。",
+        "w": "一天吃五次的节奏，午饭在两点。"
+      },
+      "en": {
+        "t": "Breakfast is small; a second one at ten",
+        "d": "Coffee and toast, then an almuerzo mid-morning.",
+        "w": "Five sittings a day, lunch at two."
+      }
+    },
+    {
+      "emoji": "🎉",
+      "tag": {
+        "zh": "假日",
+        "en": "Holidays"
+      },
+      "scope": {
+        "zh": "安排行程",
+        "en": "Planning a trip"
+      },
+      "zh": {
+        "t": "地方节日全国不统一",
+        "d": "同一个国家，不同自治区的假日不同。",
+        "w": "假日由自治区定，别按一张全国日历安排。"
+      },
+      "en": {
+        "t": "Holidays differ by region",
+        "d": "Each autonomous community sets its own.",
+        "w": "One national calendar will mislead you."
+      }
+    },
+    {
+      "emoji": "🗣️",
+      "tag": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "scope": {
+        "zh": "加泰罗尼亚 / 巴斯克",
+        "en": "Catalonia, the Basque Country"
+      },
+      "zh": {
+        "t": "地区语言是身份标志",
+        "d": "看到标识先问对方习惯说哪种。",
+        "w": "选哪种语言在这里带着立场，不是纯实用问题。"
+      },
+      "en": {
+        "t": "Regional languages are identity",
+        "d": "Ask which one people prefer.",
+        "w": "The choice carries a position here, not just convenience."
+      }
+    },
+    {
+      "emoji": "🧺",
+      "tag": {
+        "zh": "居家",
+        "en": "Home"
+      },
+      "scope": {
+        "zh": "晾衣服",
+        "en": "Laundry"
+      },
+      "zh": {
+        "t": "衣服晾在窗外",
+        "d": "街区里到处是晾衣杆和阳台上的衣服。",
+        "w": "没有烘干机文化，晾出来是常态。"
+      },
+      "en": {
+        "t": "Laundry hangs outside",
+        "d": "Balconies and window lines, everywhere.",
+        "w": "There is no dryer culture; hanging it out is the norm."
+      }
+    },
+    {
+      "emoji": "🕑",
+      "tag": {
+        "zh": "职场",
+        "en": "Work"
+      },
+      "scope": {
+        "zh": "午休",
+        "en": "The lunch break"
+      },
+      "zh": {
+        "t": "午饭一小时以上",
+        "d": "回家吃也常见。",
+        "w": "午休是固定的，不会被会议挤掉。"
+      },
+      "en": {
+        "t": "Lunch takes an hour or more",
+        "d": "Going home to eat is normal.",
+        "w": "The break is fixed; meetings do not eat into it."
+      }
+    },
+    {
+      "emoji": "🚗",
+      "tag": {
+        "zh": "停车",
+        "en": "Parking"
+      },
+      "scope": {
+        "zh": "街上停车",
+        "en": "Street parking"
+      },
+      "zh": {
+        "t": "双排停车很常见",
+        "d": "挡风玻璃上留个电话。",
+        "w": "空间不够，大家默认互相挪车。"
+      },
+      "en": {
+        "t": "Double parking happens",
+        "d": "Leave a number on the windscreen.",
+        "w": "Space is short; moving each other's cars is the system."
+      }
+    },
+    {
+      "emoji": "📱",
+      "tag": {
+        "zh": "寒暄",
+        "en": "Small talk"
+      },
+      "scope": {
+        "zh": "见面开头",
+        "en": "Opening a conversation"
+      },
+      "zh": {
+        "t": "先问家里",
+        "d": "问一句家人怎么样，再谈正事。",
+        "w": "关系先于事务，这是开场顺序。"
+      },
+      "en": {
+        "t": "Ask about the family first",
+        "d": "Then get to the point.",
+        "w": "The relationship comes before the business."
+      }
+    },
+    {
+      "emoji": "⚽",
+      "tag": {
+        "zh": "话题",
+        "en": "Topics"
+      },
+      "scope": {
+        "zh": "闲聊",
+        "en": "Small talk"
+      },
+      "zh": {
+        "t": "聊足球最安全",
+        "d": "支持哪队能聊很久；别贬低对方的队。",
+        "w": "俱乐部身份比国家队更日常。"
+      },
+      "en": {
+        "t": "Football is the safe subject",
+        "d": "Which team, and why — hours of it. Insult theirs and it stops.",
+        "w": "Club loyalty is the everyday one."
+      }
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "tag": {
+        "zh": "社交",
+        "en": "Socialising"
+      },
+      "scope": {
+        "zh": "出门吃饭",
+        "en": "Eating out"
+      },
+      "zh": {
+        "t": "出门是成群结队",
+        "d": "一个人吃饭少见，通常一大桌。",
+        "w": "社交发生在公共空间，家里反而安静。"
+      },
+      "en": {
+        "t": "People go out in groups",
+        "d": "Eating alone is unusual; a big table is not.",
+        "w": "Social life happens outside the home."
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-01-06",
+      "md": "01-06",
+      "emoji": "👑",
+      "zh": {
+        "n": "三王节",
+        "note": "花车游行与 roscón 面包，里面藏小礼物和豆子；抽到豆子的人请客。"
+      },
+      "en": {
+        "n": "Three Kings' Day",
+        "note": "Parades and the roscón ring cake, baked with a trinket and a bean inside — whoever gets the bean pays."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "礼物在 1 月 6 日，不在 25 日",
+            "d": "孩子等的是三王，不是圣诞老人。",
+            "w": "这里的主送礼日是主显节，圣诞只是家庭聚餐。"
+          },
+          "en": {
+            "t": "Gifts come on 6 January, not the 25th",
+            "d": "Children wait for the Three Kings.",
+            "w": "Epiphany is the gift day here; Christmas is the family meal."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "md": "03-19",
+      "emoji": "🔥",
+      "zh": {
+        "n": "法雅节",
+        "note": "瓦伦西亚烧巨型木偶，整周有鞭炮与街头派对。"
+      },
+      "en": {
+        "n": "Las Fallas",
+        "note": "Valencia burns enormous papier-mâché figures after a week of firecrackers and street parties."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "法雅节不只是白天",
+            "d": "白天放鞭炮（mascletà），夜里烧人偶，噪音整天不断。",
+            "w": "节日的核心是火与声音，不是游行。"
+          },
+          "en": {
+            "t": "Fallas is not a daytime event",
+            "d": "Firecrackers at midday, burning figures at night.",
+            "w": "The festival is fire and noise, not a parade."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-04-03",
+      "emoji": "✝️",
+      "zh": {
+        "n": "耶稣受难日（约）",
+        "note": "圣周的高潮：许多城市有抬像游行，部分店铺全天关门。"
+      },
+      "en": {
+        "n": "Good Friday (approx.)",
+        "note": "The peak of Semana Santa — processions in many cities, many shops shut all day."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "游行要让路，不要挤到队伍里",
+            "d": "站在人行道上，等队伍过去。",
+            "w": "抬像的队伍有固定路线，插进去会打断仪式。"
+          },
+          "en": {
+            "t": "Step aside for the procession",
+            "d": "Stay on the pavement until it passes.",
+            "w": "The route is fixed and the line is the ritual."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "md": "04-23",
+      "emoji": "📚",
+      "zh": {
+        "n": "圣乔治节",
+        "note": "加泰罗尼亚的书与玫瑰日：街上卖书和玫瑰，男性送书、女性送玫瑰的旧俗已互相混合。"
+      },
+      "en": {
+        "n": "Sant Jordi",
+        "note": "Catalonia's day of books and roses; stalls everywhere and the old gendered gift custom has merged."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "送书或送玫瑰都行",
+            "d": "同事之间也互送，一朵就够。",
+            "w": "这天的礼物不贵，重点在人人都参与。"
+          },
+          "en": {
+            "t": "A book or a rose, either works",
+            "d": "Colleagues exchange them too; one stem is plenty.",
+            "w": "Nothing here is expensive — the point is that everyone joins."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "md": "06-23",
+      "emoji": "🌊",
+      "zh": {
+        "n": "圣胡安夜",
+        "note": "篝火与海边派对，通宵；海滩极挤。"
+      },
+      "en": {
+        "n": "Noche de San Juan",
+        "note": "Bonfires and beach parties until dawn; beaches are packed."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "圣胡安夜在海边过",
+            "d": "篝火、烟花，很多人跳进海里。",
+            "w": "这是一年里最短的夜，庆祝方式是整夜不睡。"
+          },
+          "en": {
+            "t": "Sant Joan is spent by the sea",
+            "d": "Bonfires, fireworks, people swimming at midnight.",
+            "w": "The shortest night is met by not sleeping."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "emoji": "🍅",
+      "zh": {
+        "n": "番茄节",
+        "note": "布尼奥尔一小时番茄大战，需提前买票并带换洗衣物。"
+      },
+      "en": {
+        "n": "La Tomatina",
+        "note": "One hour of tomato throwing in Buñol. Buy a ticket ahead and bring a change of clothes."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "去番茄节要穿旧衣、戴护目镜",
+            "d": "结束后用水管冲洗，鞋基本报废。",
+            "w": "番茄会进眼睛和耳朵，遮住是唯一有效办法。"
+          },
+          "en": {
+            "t": "Old clothes and goggles for La Tomatina",
+            "d": "Hoses afterwards; the shoes are finished.",
+            "w": "Tomato gets into eyes and ears — covering up is the only defence."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "md": "10-12",
+      "emoji": "🇪🇸",
+      "zh": {
+        "n": "国庆日",
+        "note": "马德里有阅兵；这一天也是西语日，各地气氛不一，加泰罗尼亚与巴斯克较安静。"
+      },
+      "en": {
+        "n": "National Day",
+        "note": "A military parade in Madrid; also the day of Spanish language. Feeling for it varies by region."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "别把这一天当全国性的爱国日来聊",
+            "d": "在加泰罗尼亚、巴斯克，反应可能很冷淡。",
+            "w": "同一天在不同地区含义不同，敏感度很高。"
+          },
+          "en": {
+            "t": "Do not assume everyone celebrates it",
+            "d": "In Catalonia and the Basque Country the mood can be cold.",
+            "w": "The same date means different things in different regions."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "md": "12-22",
+      "emoji": "🎟️",
+      "zh": {
+        "n": "圣诞彩票",
+        "note": "全国看 El Gordo 开奖，学校与酒吧集体守着电视。"
+      },
+      "en": {
+        "n": "El Gordo lottery",
+        "note": "The whole country watches the draw — schools and bars included."
+      },
+      "tips": [
+        {
+          "zh": {
+            "t": "圣诞彩票是全民参与",
+            "d": "公司、酒吧、家庭都买同一组号。",
+            "w": "中奖按号共享，所以大家凑在一起买。"
+          },
+          "en": {
+            "t": "The Christmas lottery is a shared ritual",
+            "d": "Offices, bars and families buy the same number.",
+            "w": "Winnings split by number, so people buy together."
+          }
+        }
+      ]
+    }
+  ]
+}
