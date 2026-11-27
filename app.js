@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d13';
+  var BUILD = '20261126d14';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -512,6 +512,25 @@
     return (r && r.kind) || 'country';
   }
 
+  /* A pack sends the seven weekday labels as one string. Chinese ones are single
+     characters; a German or Korean pack comes back as two-letter or full words,
+     and slicing seven *characters* out of that produced "M o D i M i D" in the
+     header. Split properly, and fall back to the built-in labels rather than
+     mangle whatever arrives. */
+  function weekLabels(str) {
+    var s = String(str == null ? '' : str).trim();
+    if (!s) return null;
+    var parts = s.split(/[|,\/\s]+/).filter(function (x) { return x; });
+    if (parts.length === 7) return parts.map(function (x) { return x.slice(0, 3); });
+    if (s.length === 21) return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return s.substr(i * 3, 3); });
+    if (s.length === 14) return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return s.substr(i * 2, 2); });
+    if (s.length === 7) return s.split('');
+    // last resort: seven equal chunks, but only if each one is a real label
+    var n = Math.ceil(s.length / 7);
+    var chunks = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return s.substr(i * n, n).trim(); });
+    return chunks.every(function (c) { return c.length >= 2 && c.length <= 4; }) ? chunks : null;
+  }
+
   function regionName() {
     return regionLabel(state.region);
   }
@@ -642,8 +661,8 @@
     if (fmt && fmt.indexOf('{d}') === -1 && fmt.indexOf('{m}') === -1) fmt = '';
     if (fmt) {
       var idx = (d.getDay() + 6) % 7;
-      var week = packStr('weekdays');
-      var w = week && week.length >= 7 ? week.charAt(idx) : WEEK_ZH[idx];
+      var week = weekLabels(packStr('weekdays'));
+      var w = week ? week[idx] : WEEK_ZH[idx];
       return tidy(fill(fmt, { y: y, m: m + 1, d: day, w: w }));
     }
     if (state.lang === 'en' || (state.lang === 'both' && firstLang() === 'en')) {
@@ -675,10 +694,8 @@
       nodes[i].textContent = CHROME_KEYS[key] ? tu(key) : t(key);
     }
     var wd = state.lang === 'en' ? WEEK_EN : WEEK_ZH;
-    var packWeek = packStr('weekdays');
-    if (packWeek && packWeek.length >= 7) {
-      wd = packWeek.slice(0, 7).split('');
-    }
+    var packWeek = weekLabels(packStr('weekdays'));
+    if (packWeek) wd = packWeek;
     $('weekdays').innerHTML = wd.map(function (w) { return '<span>' + w + '</span>'; }).join('');
 
     // the pack dialog follows the same language setting as everything else
@@ -2624,7 +2641,8 @@
     '5. The product name ("One Custom a Day") is a calendar of local customs: render it as a natural name in the target language.',
     '6. Never add notes, alternatives or parentheses. One string in, one string out.',
     '7. If a term has no natural equivalent, keep the English word rather than inventing one.',
-    '8. Keys starting with "region." are place names shown in menus: use the name that language actually uses for that country or region (e.g. Japan -> 日本 / 일본 / Japon), not a transliteration of the English.'
+    '8. Keys starting with "region." are place names shown in menus: use the name that language actually uses for that country or region (e.g. Japan -> 日本 / 일본 / Japon), not a transliteration of the English.',
+    '9. The key "weekdays" must be exactly seven short day names, Monday first, separated by "|" (e.g. "Mo|Di|Mi|Do|Fr|Sa|So").'
   ].join('\n');
 
   function langPromptText(name) {
