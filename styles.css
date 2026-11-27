@@ -420,6 +420,12 @@ select[data-menu="1"] {
    Outlined-only cells read as a spreadsheet. */
 .day {
   position: relative;
+  /* width fills the grid track; the square shape comes from the ratio on top of
+     that. Without the explicit width an aspect-ratio item is sized by its height
+     and then sits at the start of a wider track — the tiles were narrower than
+     their column, so each row's seams crept left and the numbers no longer lined
+     up with the weekday header. */
+  width: 100%;
   aspect-ratio: 1 / 1;
   display: flex;
   flex-direction: column;
@@ -1706,7 +1712,9 @@ select[data-menu="1"] {
   .card-host { min-height: 0; }
   .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   /* one column at tablet width would give every day a square 100px tile */
-  .day { min-height: 44px; max-height: 68px; }
+  /* rows here are wider than they are tall, so the square ratio is dropped and
+     the height comes from the content */
+  .day { width: 100%; aspect-ratio: auto; min-height: 44px; }
   html, body { overflow-x: hidden; }
 }
 
