@@ -1622,6 +1622,19 @@ select[data-menu="1"] {
   color: var(--ink-faint);
 }
 
+/* data: two quiet buttons, one line saying what they do */
+.look-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.look-note {
+  margin: 8px 0 0;
+  font-size: .68rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
 /* read tracking: automatic by default, manual on request */
 .look-read {
   display: grid;

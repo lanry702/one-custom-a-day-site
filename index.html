@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="一日一讲究" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261126d16" />
-<link rel="stylesheet" href="styles.css?v=20261126d16" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261126d17" />
+<link rel="stylesheet" href="styles.css?v=20261126d17" />
 </head>
 <body>
 
@@ -59,6 +59,14 @@
           <div class="look-marks" id="markSwatches"></div>
           <p class="look-title"><span data-i18n="readMode">已读方式</span></p>
           <div class="look-read" id="readModes"></div>
+
+          <p class="look-title"><span data-i18n="dataTitle">数据</span></p>
+          <div class="look-data">
+            <button type="button" class="chip" id="dataExport" data-i18n="dataExport">导出一份备份</button>
+            <button type="button" class="chip" id="dataImport" data-i18n="dataImport">从备份恢复</button>
+            <input type="file" id="dataFile" accept="application/json,.json" hidden />
+          </div>
+          <p class="look-note" id="dataNote"></p>
         </div>
       </div>
 
@@ -337,12 +345,12 @@
   </div>
 </div>
 
-<script src="data.js?v=20261126d16"></script>
-<script src="events.js?v=20261126d16"></script>
-<script src="event-tips.js?v=20261126d16"></script>
-<script src="local-lines.js?v=20261126d16"></script>
-<script src="packs-index.js?v=20261126d16"></script>
-<script src="marks.js?v=20261126d16"></script>
-<script src="app.js?v=20261126d16"></script>
+<script src="data.js?v=20261126d17"></script>
+<script src="events.js?v=20261126d17"></script>
+<script src="event-tips.js?v=20261126d17"></script>
+<script src="local-lines.js?v=20261126d17"></script>
+<script src="packs-index.js?v=20261126d17"></script>
+<script src="marks.js?v=20261126d17"></script>
+<script src="app.js?v=20261126d17"></script>
 </body>
 </html>

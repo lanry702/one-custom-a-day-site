@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d16';
+  var BUILD = '20261126d17';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -193,6 +193,13 @@
       deckLabel: '主题',
       deckEntry: '换一批内容 →',
       placesMissing: '还有 {n} 个地区名没翻——补上 →',
+      dataTitle: '数据',
+      dataExport: '导出一份备份',
+      dataImport: '从备份恢复',
+      dataNote: '一个 JSON 文件：已读、主题、语言包、自己造的地区。不含 API key。换手机或换浏览器时导入即可。',
+      dataDone: '已导出。',
+      dataBad: '这个文件看不懂，不是本应用的备份。',
+      dataLoaded: '已恢复，正在重新打开…',
       placesNeedKey: '还有 {n} 个地区名没翻：先填一个 API key，或用「复制提示词」手动帖回。',
       deckTitle: '换一批内容',
       deckDefault: '日常讲究',
@@ -323,6 +330,13 @@
       deckLabel: 'Topic',
       deckEntry: 'Swap the content →',
       placesMissing: '{n} place names are still in English — fill them in →',
+      dataTitle: 'Data',
+      dataExport: 'Save a backup',
+      dataImport: 'Restore from a backup',
+      dataNote: 'One JSON file: what you have read, your look, language packs, regions you built. No API key. Import it on another phone or browser.',
+      dataDone: 'Backup saved.',
+      dataBad: 'That file is not one of ours.',
+      dataLoaded: 'Restored. Reloading…',
       placesNeedKey: '{n} place names are still in English: add an API key first, or use “Copy prompt” and paste the JSON back.',
       deckTitle: 'Swap the content',
       deckDefault: 'Everyday customs',
@@ -474,6 +488,8 @@
     langWorking: 1, langDone: 1, langPartial: 1, langNeedName: 1,
     langBad: 1, langEmpty: 1, langSaved: 1, langRemoved: 1, needTrRegion: 1,
     langFilled: 1, langNothingMissing: 1, placesMissing: 1, placesNeedKey: 1,
+    dataDone: 1, dataBad: 1, dataLoaded: 1, dataNote: 1,
+    dataExport: 1, dataImport: 1, dataTitle: 1,
     langTrWorking: 1, langTrDone: 1, langTrEmpty: 1, langTrEventsFail: 1,
     /* field labels and the privacy note: doubling them made every label wrap and
        pushed the two inputs in a row out of alignment */
@@ -3336,6 +3352,69 @@
     if (e.key === 'Escape' && !lookPanelEl.hidden) closeLook();
   });
 
+
+
+  /* ---------------- Data: one file, no server ----------------
+     The app has no account and nowhere to store anything, so "sync" can only
+     mean handing the data from one browser to another. A JSON file does that
+     without a server, without a login and without trusting anyone with it. */
+  var DATA_KEYS = ['ec.read.v1', 'ec.look.v1', 'ec.langs.v1', 'ec.packs.v1', 'ec.decks.v1'];
+
+  function exportData() {
+    var pack = { app: 'one-custom-a-day', build: BUILD, exportedAt: new Date().toISOString(), data: {} };
+    DATA_KEYS.forEach(function (k) {
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) { v = null; }
+      if (v) pack.data[k] = v;
+    });
+    var blob = new Blob([JSON.stringify(pack, null, 1)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'one-custom-a-day-' + ymd(today.getFullYear(), today.getMonth() + 1, today.getDate()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    setDataNote(tu('dataDone'));
+  }
+
+  function importData(text) {
+    var pack;
+    try { pack = JSON.parse(text); } catch (e) { pack = null; }
+    if (!pack || pack.app !== 'one-custom-a-day' || !pack.data || typeof pack.data !== 'object') {
+      setDataNote(tu('dataBad'));
+      return false;
+    }
+    var took = 0;
+    DATA_KEYS.forEach(function (k) {
+      var v = pack.data[k];
+      if (typeof v !== 'string' || !v) return;
+      try { localStorage.setItem(k, v); took += 1; } catch (e) { /* quota */ }
+    });
+    if (!took) { setDataNote(tu('dataBad')); return false; }
+    setDataNote(tu('dataLoaded'));
+    setTimeout(function () { location.reload(); }, 700);
+    return true;
+  }
+
+  function setDataNote(text) {
+    var el = $('dataNote');
+    if (el) el.textContent = text || tu('dataNote');
+  }
+
+  if ($('dataExport')) {
+    $('dataExport').addEventListener('click', exportData);
+    $('dataImport').addEventListener('click', function () { $('dataFile').click(); });
+    $('dataFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { importData(String(r.result || '')); };
+      r.onerror = function () { setDataNote(tu('dataBad')); };
+      r.readAsText(f);
+    });
+  }
 
   /* ---------------- About ----------------
      The prose lives here, not in index.html, so a language pack can translate it
