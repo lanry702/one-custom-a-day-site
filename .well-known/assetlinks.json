@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.lanry702.onecustomaday",
+      "sha256_cert_fingerprints": [
+        "19:E1:C5:DE:39:85:F4:E1:D8:66:6B:80:3F:E9:72:70:7D:2B:1A:9D:CD:81:48:35:B0:FE:DF:C3:B0:D8:C3:CB"
+      ]
+    }
+  }
+]

@@ -19,7 +19,12 @@ The Chinese University of Hong Kong, Shenzhen
 一天，一条讲究：节日那天讲这个节日的讲究，平常日子讲一条日常的讲究。名字就是这件事本身，不带立场也不装深刻。
 One day, one custom: on a festival day the custom belongs to that festival; on an ordinary day it is an everyday convention.
 
-> 在线体验 / Live demo: `【待填：部署后的链接 / TODO: deployed URL】`
+> 在线体验 / Live demo: <https://lanry702.github.io/one-custom-a-day-site/>
+>
+> 手机上用这个链接打开后可以直接「添加到主屏幕」；安卓也可以在这条链接的基础上打成 APK（见第 9 节）。
+> Open that link on a phone and add it to the home screen; on Android it can also be packaged into an APK (see §9).
+>
+> 仓库 / Repos: 源码 [one-custom-a-day](https://github.com/lanry702/one-custom-a-day)（private，比赛后公开）· 发布用 [one-custom-a-day-site](https://github.com/lanry702/one-custom-a-day-site)（public，只装构建产物）
 
 ---
 
@@ -257,7 +262,7 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
 - **部署（任选其一，都是为了拿到那个可直接访问的链接）：**
   - **Cloudflare Pages（推荐：代码可以一直 private）：** 连本仓库，构建命令留空，输出目录 `/`。免费版就支持从 private 仓库构建，因此「源码不公开 + 有 https 链接」这条最省事。
   - **GitHub Pages：** 免费账号只能从 **public** 仓库发布；private 仓库的 Pages 属于 Pro / Team 付费功能。要公开时 Settings → Danger Zone → Make public，再 Settings → Pages → main / (root)。
-  - **两个仓库（源码 private + 只发布构建产物）：** 源码仓库保持 private，把 `dist/site/` 单独推到一个 public 仓库，在那个仓库开 Pages。公开的只是这份静态输出，源码不外露。
+  - **两个仓库（本项目的实际做法）：** 源码仓库 `one-custom-a-day` 保持 private；把 `dist/site/` 单独推到一个 public 仓库 `one-custom-a-day-site`，在那个仓库开 Pages（Settings → Pages → main / (root)），得到 <https://lanry702.github.io/one-custom-a-day-site/>。公开的只是这份静态输出，源码不外露。重新发布：`node tools/make-dist.mjs` → 进 `dist/site` → `git add -A && git commit -m build && git push`。
   - **Netlify Drop：** 打开 app.netlify.com/drop，把 `dist/site/`（或 `dist/一日一讲究-site.zip`）拖进去，不用注册。**但没登录的站点会自动过期**，自己试没问题，当比赛提交链接必须先用免费账号「Claim site」认领——免费额度足够，不需要 Pro。
 - **自查：**
   - `node tools/validate-data.mjs` — 数据字段、地区包 JSON、清单一致性、DOM id、署名是否在位。

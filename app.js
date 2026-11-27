@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d8';
+  var BUILD = '20261126d9';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -509,13 +509,26 @@
   }
 
   function regionName() {
-    var r = REGIONS[state.region];
-    // place names are data, not interface text: with a language pack there is
-    // nothing to translate, so show one name (English) instead of a pair
-    if (activeLangPack()) return r.en;
-    if (state.lang === 'en') return r.en;
-    if (state.lang === 'zh') return r.zh;
-    return firstLang() === 'zh' ? r.zh + ' / ' + r.en : r.en + ' / ' + r.zh;
+    return regionLabel(state.region);
+  }
+
+  /* Place names are interface, not data: a pack translates them like any other
+     label, so a Korean interface reads 일본 where the English one reads Japan.
+     A name the pack has not reached yet shows in English — never as a pair, and
+     never in the language the pack replaces. Works for a pack in the manifest
+     that is not installed yet, hence the explicit names. */
+  function placeLabel(id, zhName, enName) {
+    var r = REGIONS[id] || {};
+    var en = enName || r.en || String(id || '');
+    var zh = zhName || r.zh || en;
+    if (activeLangPack()) return packStr('region.' + id) || en;
+    if (state.lang === 'en') return en;
+    if (state.lang === 'zh') return zh;
+    return firstLang() === 'zh' ? zh + ' / ' + en : en + ' / ' + zh;
+  }
+
+  function regionLabel(id) {
+    return placeLabel(id);
   }
 
   /* ---------------- Deterministic no-repeat shuffle ----------------
@@ -712,17 +725,18 @@
   /* ---------------- Render: region select ---------------- */
 
   function renderSelect() {
-    // options stay single-language: no clipped labels. With a language pack the
-    // place names are English, since only the interface is translated.
-    var lang = (activeLangPack() || state.lang === 'en') ? 'en' : 'zh';
+    // options stay single-language: no clipped labels. A language pack translates
+    // the place names too (see regionLabel).
+    var addLabel = activeLangPack()
+      ? (packStr('addRegions') || 'Add regions')
+      : (state.lang === 'en' ? 'Add regions' : '添加地区包');
     $('regionSelect').innerHTML = regionList().map(function (id) {
       var r = REGIONS[id];
-      var label = r[lang];
       // ⬇ means "this one comes from a pack you downloaded"; a region you built
       // is simply yours, so it needs no marker
       return '<option value="' + id + '"' + (id === state.region ? ' selected' : '') + '>' +
-        esc(code(id)) + ' ' + esc(label) + (r.bundled || r.draft ? '' : ' ⬇') + '</option>';
-    }).join('') + '<option value="__add__">＋ ' + esc(lang === 'en' ? 'Add regions' : '添加地区包') + '</option>';
+        esc(code(id)) + ' ' + esc(regionLabel(id)) + (r.bundled || r.draft ? '' : ' ⬇') + '</option>';
+    }).join('') + '<option value="__add__">＋ ' + esc(addLabel) + '</option>';
     syncMenu($('regionSelect'));
   }
 
@@ -1296,6 +1310,7 @@
       loading: '正在获取地区包列表…',
       offline: '拿不到地区包清单：网络不通，本地也没有备份清单。已内置的地区不受影响。',
       install: '下载',
+      add: '添加',
       installed: '已下载',
       remove: '移除',
       fail: '这个包没拿到。检查网络，或者确认 packs 文件夹与页面在同一目录下。',
@@ -1308,6 +1323,7 @@
       loading: 'Loading the region pack list…',
       offline: 'Could not get the pack list: no network, and no local copy. Bundled regions are unaffected.',
       install: 'Download',
+      add: 'Add',
       installed: 'Installed',
       remove: 'Remove',
       fail: 'That pack did not arrive. Check the network, or that the packs folder sits next to this page.',
@@ -1319,6 +1335,8 @@
   };
 
   function pk(key, vars) {
+    var pack = activeLangPack();
+    if (pack) return fill(packStr(key) || PACK_STR.en[key] || key, vars);
     var zh = PACK_STR.zh[key] || key;
     var en = PACK_STR.en[key] || key;
     var out = state.lang === 'en' ? en : (state.lang === 'zh' ? zh : zh + ' / ' + en);
@@ -1370,11 +1388,13 @@
      here was worse than thin: nobody choosing a region reads a list of
      co-official languages, and its wrapped lines made the dialog feel crowded. */
   function packRowHTML(p, installed) {
-    var name = state.lang === 'en' ? p.en : (state.lang === 'zh' ? p.zh : p.zh + ' / ' + p.en);
+    var name = placeLabel(p.id, p.zh, p.en);
     var tag = p.custom ? '<span class="pack-tag">' + esc(tu('customTag')) + '</span>' : '';
+    // with the packs inside the page there is nothing to download: the button says so
+    var local = !!(window.CULTURE_PACKS && window.CULTURE_PACKS[p.id]);
     var btn = installed
       ? '<button type="button" class="pack-btn is-on" data-remove="' + p.id + '">' + esc(pk('remove')) + '</button>'
-      : '<button type="button" class="pack-btn" data-install="' + p.id + '">' + esc(pk('install')) + '</button>';
+      : '<button type="button" class="pack-btn" data-install="' + p.id + '">' + esc(pk(local ? 'add' : 'install')) + '</button>';
     return '<div class="pack-row">' +
              '<span class="code-chip" aria-hidden="true">' + esc(code(p.id)) + '</span>' +
              '<p class="pack-name">' + esc(name) + tag +
@@ -1418,13 +1438,18 @@
   }
 
   /* Returns a promise so the row can report its own outcome.
-     Two ways to get the same file:
-       1. fetch — the normal path, gives fresh content over http(s);
-       2. <script> — because a page opened as file:// cannot fetch a sibling
-          file, but it can load one as a script. Without this, "download" does
-          nothing at all when someone just double-clicks index.html, which is
-          exactly how most people will open it first. */
+     Three ways to get the same file, in order of how little they need:
+        0. window.CULTURE_PACKS — the single-file build carries every pack
+           inside the page, so a file you send over chat has all seven regions
+           with no folder, no server and no network;
+        1. fetch — the normal path on a host, and the only way to get fresh
+           content;
+        2. <script> — because a page opened as file:// cannot fetch a sibling
+           file, but it can load one as a script. Without this, "download" does
+           nothing at all when someone just double-clicks index.html. */
   function loadPackData(id) {
+    var embedded = window.CULTURE_PACKS && window.CULTURE_PACKS[id];
+    if (embedded) return Promise.resolve(embedded);
     var canFetch = typeof location === 'undefined' || location.protocol !== 'file:';
     var viaScript = function () {
       return new Promise(function (resolve, reject) {
@@ -2534,6 +2559,20 @@
       if (k === 'index') return;
       if (typeof STR.en[k] === 'string' && STR.en[k]) out[k] = STR.en[k];
     });
+    /* Place names belong to the interface: "Thailand" in a region list is a
+       label, not content. They travel with the rest of the pack as region.<id>,
+       so a Korean interface does not fall back to Chinese/English pairs. A
+       region you built yourself keeps the name you gave it. */
+    regionList().forEach(function (id) {
+      var r = REGIONS[id];
+      if (r && r.en && !r.custom) out['region.' + id] = r.en;
+    });
+    // packs that are listed but not installed yet get names too, so the download
+    // list is not half translated
+    var index = (window.PACK_INDEX && window.PACK_INDEX.packs) || [];
+    index.forEach(function (p) {
+      if (p && p.id && p.en && !out['region.' + p.id]) out['region.' + p.id] = p.en;
+    });
     return out;
   }
 
@@ -2555,7 +2594,8 @@
     '4. Button and tab labels must stay short — they have to fit on one line.',
     '5. The product name ("One Custom a Day") is a calendar of local customs: render it as a natural name in the target language.',
     '6. Never add notes, alternatives or parentheses. One string in, one string out.',
-    '7. If a term has no natural equivalent, keep the English word rather than inventing one.'
+    '7. If a term has no natural equivalent, keep the English word rather than inventing one.',
+    '8. Keys starting with "region." are place names shown in menus: use the name that language actually uses for that country or region (e.g. Japan -> 日本 / 일본 / Japon), not a transliteration of the English.'
   ].join('\n');
 
   function langPromptText(name) {
