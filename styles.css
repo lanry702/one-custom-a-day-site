@@ -426,6 +426,7 @@ select[data-menu="1"] {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  overflow: hidden;
   font: inherit;
   font-size: .92rem;
   font-variant-numeric: tabular-nums;
@@ -437,6 +438,7 @@ select[data-menu="1"] {
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .day:hover { background: var(--accent-soft); }
+.day:focus { outline: none; }
 .day:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .day.is-today {
@@ -799,10 +801,12 @@ select[data-menu="1"] {
 .day-num { line-height: 1.1; }
 
 .day-ev {
-  font-size: .62rem;
-  line-height: 1;
-  height: .8em;
+  font-size: .6rem;
+  line-height: 1.1;
   display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .day.has-event { background: var(--accent-2-soft); }
@@ -1793,7 +1797,7 @@ select[data-menu="1"] {
   .nav-btn { width: 42px; height: 42px; font-size: 1.3rem; }
   .weekdays, .grid { gap: 4px; }
   .weekdays span { font-size: .68rem; }
-  .day { font-size: .88rem; min-height: 44px; padding: 5px 0; gap: 3px; }
+  .day { font-size: .88rem; min-height: 44px; padding: 4px 0; gap: 1px; }
   .month-events { margin-top: 13px; padding-top: 11px; }
   .ev-list { max-height: 34vh; }
   .ev-row { display: flex; align-items: center; min-height: 40px; padding: 9px 6px; font-size: .86rem; }

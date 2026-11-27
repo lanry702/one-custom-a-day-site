@@ -13,21 +13,21 @@
    index.html; tools/validate-data.mjs fails the build if the two drift apart.
    ============================================================ */
 
-var CACHE = 'ec-20261126d12';
+var CACHE = 'ec-20261126d13';
 
 var PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles.css?v=20261126d12',
-  './favicon.svg?v=20261126d12',
-  './data.js?v=20261126d12',
-  './events.js?v=20261126d12',
-  './event-tips.js?v=20261126d12',
-  './local-lines.js?v=20261126d12',
-  './packs-index.js?v=20261126d12',
-  './marks.js?v=20261126d12',
-  './app.js?v=20261126d12',
+  './styles.css?v=20261126d13',
+  './favicon.svg?v=20261126d13',
+  './data.js?v=20261126d13',
+  './events.js?v=20261126d13',
+  './event-tips.js?v=20261126d13',
+  './local-lines.js?v=20261126d13',
+  './packs-index.js?v=20261126d13',
+  './marks.js?v=20261126d13',
+  './app.js?v=20261126d13',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
