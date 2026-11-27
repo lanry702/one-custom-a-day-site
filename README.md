@@ -263,6 +263,7 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
   - **Cloudflare Pages（推荐：代码可以一直 private）：** 连本仓库，构建命令留空，输出目录 `/`。免费版就支持从 private 仓库构建，因此「源码不公开 + 有 https 链接」这条最省事。
   - **GitHub Pages：** 免费账号只能从 **public** 仓库发布；private 仓库的 Pages 属于 Pro / Team 付费功能。要公开时 Settings → Danger Zone → Make public，再 Settings → Pages → main / (root)。
   - **两个仓库（本项目的实际做法）：** 源码仓库 `one-custom-a-day` 保持 private；把 `dist/site/` 单独推到一个 public 仓库 `one-custom-a-day-site`，在那个仓库开 Pages（Settings → Pages → main / (root)），得到 <https://lanry702.github.io/one-custom-a-day-site/>。公开的只是这份静态输出，源码不外露。重新发布：`node tools/make-dist.mjs` → 进 `dist/site` → `git add -A && git commit -m build && git push`。
+  - **安卓外壳去地址栏需要第三个仓库：** Digital Asset Links 只在**域名根**校验（`https://<host>/.well-known/assetlinks.json`），子目录里的不算。所以另建了用户站点仓库 `lanry702.github.io`（只放 `.well-known/assetlinks.json` 与一个跳转页）。装好的 App 重新校验一次后，顶部那条网址就消失了。
   - **Netlify Drop：** 打开 app.netlify.com/drop，把 `dist/site/`（或 `dist/一日一讲究-site.zip`）拖进去，不用注册。**但没登录的站点会自动过期**，自己试没问题，当比赛提交链接必须先用免费账号「Claim site」认领——免费额度足够，不需要 Pro。
 - **自查：**
   - `node tools/validate-data.mjs` — 数据字段、地区包 JSON、清单一致性、DOM id、署名是否在位。

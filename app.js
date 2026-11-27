@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d10';
+  var BUILD = '20261126d11';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -192,6 +192,8 @@
       /* 换一批内容：同一个地区的另一种题材 */
       deckLabel: '主题',
       deckEntry: '换一批内容 →',
+      placesMissing: '还有 {n} 个地区名没翻——补上 →',
+      placesNeedKey: '还有 {n} 个地区名没翻：先填一个 API key，或用「复制提示词」手动帖回。',
       deckTitle: '换一批内容',
       deckDefault: '日常讲究',
       deckGen: '生成草稿',
@@ -320,6 +322,8 @@
       needTrRegion: 'This region has not been translated into the current language yet.',
       deckLabel: 'Topic',
       deckEntry: 'Swap the content →',
+      placesMissing: '{n} place names are still in English — fill them in →',
+      placesNeedKey: '{n} place names are still in English: add an API key first, or use “Copy prompt” and paste the JSON back.',
       deckTitle: 'Swap the content',
       deckDefault: 'Everyday customs',
       deckGen: 'Draft it',
@@ -469,7 +473,7 @@
     // language packs: interface words, so running sentences stay single-language
     langWorking: 1, langDone: 1, langPartial: 1, langNeedName: 1,
     langBad: 1, langEmpty: 1, langSaved: 1, langRemoved: 1, needTrRegion: 1,
-    langFilled: 1, langNothingMissing: 1,
+    langFilled: 1, langNothingMissing: 1, placesMissing: 1, placesNeedKey: 1,
     langTrWorking: 1, langTrDone: 1, langTrEmpty: 1, langTrEventsFail: 1,
     /* field labels and the privacy note: doubling them made every label wrap and
        pushed the two inputs in a row out of alignment */
@@ -1435,6 +1439,31 @@
     host.innerHTML = rows.map(function (p) {
       return packRowHTML(p, !!inst[p.id]);
     }).join('');
+    renderPackMissing();
+  }
+
+  /* Place names are interface text too, so a pack made before they were part of
+     the interface shows them in English. The fix belongs here, next to the names
+     it fixes — not three dialogs away. */
+  function renderPackMissing() {
+    var el = $('packMissing');
+    if (!el) return;
+    var pack = activeLangPack();
+    var miss = pack ? Object.keys(chromeSource()).filter(function (k) {
+      return k.indexOf('region.') === 0 && !(pack.strings && pack.strings[k]);
+    }).length : 0;
+    if (!pack || !miss) { el.hidden = true; el.innerHTML = ''; return; }
+    var cfg = loadApi();
+    el.hidden = false;
+    el.innerHTML = cfg && cfg.key
+      ? '<button type="button" class="link-btn" id="packFillNames">' +
+          esc(tu('placesMissing', { n: miss })) + '</button>'
+      : '<span class="pack-note">' + esc(tu('placesNeedKey', { n: miss })) + '</span>';
+    var btn = $('packFillNames');
+    if (btn) btn.addEventListener('click', function () {
+      btn.disabled = true;
+      fillMissingLang(pack.name, function () { renderPackList(); });
+    });
   }
 
   /* Returns a promise so the row can report its own outcome.
@@ -2565,7 +2594,7 @@
        region you built yourself keeps the name you gave it. */
     regionList().forEach(function (id) {
       var r = REGIONS[id];
-      if (r && r.en && !r.custom) out['region.' + id] = r.en;
+      if (r && r.en) out['region.' + id] = r.en;   // including regions you built
     });
     // packs that are listed but not installed yet get names too, so the download
     // list is not half translated
