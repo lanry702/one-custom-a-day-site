@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d19';
+  var BUILD = '20261126d20';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -143,6 +143,10 @@
       nameOther: '地区名（当地语言 / English）',
       langName: '语言',
       count: '条数',
+      genEvents: '生成节日',
+      evWorking: '正在挑这个地区的重要节日…',
+      evDone: '草稿里加了 {n} 个节日，可以删掉不像的。',
+      evNone: '这次没拿到能用的节日日期，再试一次。',
       gen: '生成草稿',
       regen: '重新生成',
       saveRegion: '保存这个地区',
@@ -282,6 +286,10 @@
       nameOther: 'Name locally / in English',
       langName: 'Language',
       count: 'Entries',
+      genEvents: 'Draft festivals',
+      evWorking: 'Picking the festivals that matter there…',
+      evDone: '{n} festivals added to the draft — delete any that ring false.',
+      evNone: 'No usable dates came back. Try again.',
       gen: 'Draft it',
       regen: 'Draft again',
       saveRegion: 'Save this region',
@@ -488,7 +496,7 @@
     langWorking: 1, langDone: 1, langPartial: 1, langNeedName: 1,
     langBad: 1, langEmpty: 1, langSaved: 1, langRemoved: 1, needTrRegion: 1,
     langFilled: 1, langNothingMissing: 1, placesMissing: 1, placesNeedKey: 1,
-    dataDone: 1, dataBad: 1, dataLoaded: 1, dataNote: 1,
+    dataDone: 1, dataBad: 1, dataLoaded: 1, dataNote: 1, evWorking: 1, evDone: 1, evNone: 1,
     dataExport: 1, dataImport: 1, dataTitle: 1,
     langTrWorking: 1, langTrDone: 1, langTrEmpty: 1, langTrEventsFail: 1,
     /* field labels and the privacy note: doubling them made every label wrap and
@@ -1745,6 +1753,9 @@
 
   /* The same editorial rules the 217 curated entries were written under, in the
      only form a model respects: numbered and stated as output requirements. */
+  var draftEvents = [];
+  var draftBusy = false;
+
   var MAKE_SYSTEM = [
     'You write short, concrete notes about everyday social conventions in one specific place, for a reader who has just arrived there.',
     '',
@@ -1762,6 +1773,29 @@
     'Return JSON only, no prose, exactly this shape:',
     '{"items":[{"emoji":"<one emoji>","tag":{"zh":"<2-4 chars>","en":"<1-2 words>"},"scope":{"zh":"…","en":"…"},"zh":{"t":"…","d":"…","w":"…"},"en":{"t":"…","d":"…","w":"…"},"other":{"t":"…","d":"…","w":"…"}}]}'
   ].join('\n');
+
+  /* Festivals for a place you built yourself. Fixed civil dates only: a lunar or
+     Islamic date would be wrong in every other year, and a wrong date is worse
+     than a missing one. */
+  var EVENTS_SYSTEM = [
+    'You list the festivals of one specific place, for a reader who has just arrived there.',
+    '',
+    'Rules, all of them binding:',
+    '1. Only dates that fall on the SAME day every year (national days, fixed-date public holidays, well-known local festivals). Never lunar or Islamic dates.',
+    '2. Between 6 and 8 entries. Choose the ones a newcomer would actually notice: days when shops shut, transport changes, or the street fills up.',
+    '3. Never invent a festival or a date. If unsure, leave it out.',
+    '4. Each entry: "md" as MM-DD, an emoji, a name in Chinese and English (short), and a note of at most 60 characters saying what happens and what to watch out for.',
+    '5. Each entry also needs ONE practice that belongs to that festival only (title, what to do, why), in Chinese and English.',
+    '6. Describe the occasion, not the people. No "the locals are…". No history lessons, no statistics.',
+    '',
+    'Return JSON only, no prose, exactly this shape:',
+    '{"events":[{"md":"MM-DD","emoji":"<one emoji>","zh":{"n":"…","note":"…"},"en":{"n":"…","note":"…"},"tips":[{"zh":{"t":"…","d":"…","w":"…"},"en":{"t":"…","d":"…","w":"…"}}]}]}'
+  ].join('\n');
+
+  function eventsPrompt(place) {
+    return 'Place: ' + place +
+      '\nList the fixed-date festivals of this place. 6 to 8 entries, most noticeable first.';
+  }
 
   function makePrompt(place, langName, n, avoid) {
     var lines = [
@@ -1930,6 +1964,92 @@
     $('mkSaveRow').hidden = false;
   }
 
+  /* ---------------- Festivals for a place you built ---------------- */
+
+  function normalizeEvent(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var md = String(raw.md || '').trim();
+    if (!/^\d{2}-\d{2}$/.test(md)) return null;
+    var zh = raw.zh || {}, en = raw.en || {};
+    var n = cut(zh.n, 24), ne = cut(en.n, 40);
+    if (!n && !ne) return null;
+    var tipRaw = (raw.tips && raw.tips[0]) || {};
+    var tz = tipRaw.zh || {}, te = tipRaw.en || {};
+    return {
+      date: '2026-' + md,
+      md: md,
+      emoji: cut(raw.emoji, 4) || '\u2022',
+      zh: { n: n || ne, note: cut(zh.note, 120) },
+      en: { n: ne || n, note: cut(en.note, 200) },
+      tips: [{
+        zh: { t: cut(tz.t, 40), d: cut(tz.d, 90), w: cut(tz.w, 110) },
+        en: { t: cut(te.t, 70), d: cut(te.d, 160), w: cut(te.w, 190) }
+      }]
+    };
+  }
+
+  function normalizeEvents(json) {
+    var list = json && (json.events || json.items);
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    return list.map(normalizeEvent).filter(function (e) {
+      if (!e || seen[e.md]) return false;
+      seen[e.md] = 1;
+      return true;
+    });
+  }
+
+  function renderEventDraft() {
+    var host = $('mkEventsList');
+    if (!host) return;
+    if (!draftEvents.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    host.innerHTML = draftEvents.map(function (e, i) {
+      return '<div class="draft-item">' +
+        '<div class="draft-head">' +
+          '<span aria-hidden="true">' + esc(e.emoji) + '</span>' +
+          '<span class="draft-tag">' + esc(e.md) + '</span>' +
+          '<button type="button" class="draft-x" data-drop-event="' + i + '" aria-label="' + esc(tu('drop')) + '">\u00d7</button>' +
+        '</div>' +
+        '<p class="draft-t" dir="auto">' + esc(e.zh.n + ' / ' + e.en.n) + '</p>' +
+        '<p class="draft-how" dir="auto">' + esc(e.en.note) + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  function draftEventsForPlace() {
+    if (draftBusy) return;
+    var cfg = readMakeForm();
+    if (!cfg.zh) { setMakeStatus(tu('needName')); return; }
+    var place = cfg.zh + (cfg.other && cfg.other !== cfg.zh ? ' (' + cfg.other + ')' : '');
+    // the copy-and-paste route needs this prompt too, so keep the box in step
+    if ($('mkPrompt')) $('mkPrompt').value = EVENTS_SYSTEM + '\n\n---\n\n' + eventsPrompt(place);
+    var cfgApi = loadApi();
+    if (!cfgApi || !cfgApi.key) {
+      if ($('mkFallback')) $('mkFallback').open = true;
+      setMakeStatus(tu('noKey'));
+      return;
+    }
+    draftBusy = true;
+    setMakeBusy(true);
+    setMakeStatus(tu('evWorking'));
+    apiCall(EVENTS_SYSTEM, eventsPrompt(place))
+      .then(function (text) {
+        var list = normalizeEvents(parseModelJSON(text));
+        if (!list.length) throw { code: 'empty' };
+        draftEvents = list;
+        renderEventDraft();
+        setMakeStatus(tu('evDone', { n: draftEvents.length }));
+        draftBusy = false;
+        setMakeBusy(false);
+      })
+      .catch(function (e) {
+        draftBusy = false;
+        setMakeBusy(false);
+        setMakeStatus(/empty/.test(String(e && e.code)) ? tu('evNone') : makeErr(e));
+      });
+  }
+
   /* Saving is the only moment a draft stops being a draft — and it keeps the
      draft flag, so the card can keep saying where the text came from. */
   function saveCustomPack() {
@@ -1955,7 +2075,7 @@
       draft: true,
       firstLang: 'en',
       items: draftItems.slice(0, cfg.count),
-      events: []
+      events: draftEvents.slice(0, 12)
     };
     if (!saveInstalled(inst)) { setMakeStatus(tu('quotaFull')); return; }
     buildRegions();
@@ -1971,7 +2091,9 @@
     renderProgress();
     renderCard();
     draftItems = [];
+    draftEvents = [];
     draftCfg = null;
+    renderEventDraft();
     closeMake();
     // land where the new region can be seen — and removed again
     openPackModal();
@@ -2073,6 +2195,17 @@
 
   $('mkGen').addEventListener('click', generateDraft);
   $('mkRegen').addEventListener('click', generateDraft);
+  if ($('mkEvents')) {
+    $('mkEvents').addEventListener('click', draftEventsForPlace);
+    $('mkEventsList').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-drop-event]') : null;
+      if (!b) return;
+      draftEvents.splice(parseInt(b.getAttribute('data-drop-event'), 10), 1);
+      renderEventDraft();
+      setMakeStatus(draftEvents.length ? tu('evDone', { n: draftEvents.length }) : '');
+    });
+  }
+
   $('mkSave').addEventListener('click', saveCustomPack);
   $('mkApi').addEventListener('click', openApi);
   $('mkCopy').addEventListener('click', copyPromptText);
@@ -2080,8 +2213,18 @@
     if ($('mkFallback').open) $('mkPrompt').value = promptText();
   });
 
+  /* The paste box takes either shape: a list of entries, or a list of festivals.
+     One box, because asking someone to keep two textareas straight is worse. */
   $('mkReadPaste').addEventListener('click', function () {
     var json = parseModelJSON($('mkPaste').value);
+    if (json && !json.items && json.events && json.events.length) {
+      var evList = normalizeEvents(json);
+      if (!evList.length) { setMakeStatus(tu('badPaste')); return; }
+      draftEvents = evList;
+      renderEventDraft();
+      setMakeStatus(tu('evDone', { n: draftEvents.length }));
+      return;
+    }
     if (!json || !json.items || !json.items.length) { setMakeStatus(tu('badPaste')); return; }
     var cfg = readMakeForm();
     if (!cfg.zh) { setMakeStatus(tu('needName')); return; }
