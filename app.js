@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d15';
+  var BUILD = '20261126d16';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -2613,6 +2613,11 @@
       var r = REGIONS[id];
       if (r && r.en) out['region.' + id] = r.en;   // including regions you built
     });
+    // the About dialog is interface text as well
+    ABOUT_BLOCKS.forEach(function (b) {
+      out[b.key] = b.en;
+      out[b.h] = ABOUT_HEADS[b.h][1];
+    });
     // packs that are listed but not installed yet get names too, so the download
     // list is not half translated
     var index = (window.PACK_INDEX && window.PACK_INDEX.packs) || [];
@@ -3331,6 +3336,71 @@
     if (e.key === 'Escape' && !lookPanelEl.hidden) closeLook();
   });
 
+
+  /* ---------------- About ----------------
+     The prose lives here, not in index.html, so a language pack can translate it
+     like every other piece of interface text. Chinese first, English second, on
+     two lines; with a pack there is only one language on screen, and a missing
+     string falls back to English rather than to the language being replaced. */
+  var ABOUT_BLOCKS = [
+    { key: 'aboutWhat', h: 'aboutWhatH',
+      zh: '\u4e00\u5929\u4e00\u6761\u8bb2\u7a76\uff1a\u8282\u65e5\u90a3\u5929\u8bb2\u8fd9\u4e2a\u8282\u65e5\u7684\u8bb2\u7a76\uff0c\u5e73\u5e38\u65e5\u5b50\u8bb2\u4e00\u6761\u65e5\u5e38\u7684\u3002',
+      en: "One custom a day \u2014 the festival's own on a festival day, an everyday convention otherwise." },
+    { key: 'aboutWho', h: 'aboutWhoH',
+      zh: '\u8981\u8ddf\u522b\u7684\u5730\u65b9\u6253\u4ea4\u9053\u7684\u4eba\uff1a\u51fa\u56fd\u4ea4\u6362\u6216\u5b9e\u4e60\u3001\u521a\u6765\u4e2d\u56fd\u3001\u8de8\u56fd\u5c0f\u7ec4\u5408\u4f5c\uff0c\u4e5f\u5305\u62ec\u53ea\u662f\u60f3\u77e5\u9053\u300c\u90a3\u8fb9\u5230\u5e95\u600e\u4e48\u8fc7\u65e5\u5b50\u300d\u7684\u4eba\u2014\u2014\u65c5\u884c\u8005\u3001\u51c6\u5907\u642c\u53bb\u67d0\u4e2a\u57ce\u5e02\u7684\u4eba\u3001\u5355\u7eaf\u7231\u770b\u70ed\u95f9\u7684\u4eba\u3002',
+      en: "Anyone who deals with a place other than their own: exchange students, newcomers to China, cross-border teams \u2014 and equally travellers, people about to move somewhere, or anyone simply curious how another place runs its day." },
+    { key: 'aboutRule', h: 'aboutRuleH',
+      zh: '\u53ea\u5199\u300c\u4ec0\u4e48\u573a\u5408\u300d\uff0c\u4e0d\u5199\u300c\u54ea\u56fd\u4eba\u300d\uff1a\u56fd\u5bb6\u7528\u300c\u56fd\u4e0e\u56fd\u300d\uff0c\u5730\u533a\uff08\u5982\u4e2d\u4e1c\uff08\u6d77\u6e7e\uff09\uff09\u7528\u300c\u5730\u533a\u4e0e\u5730\u533a\u300d\u3002',
+      en: 'Settings, not nationalities \u2014 countries compare with countries, regions with regions.' },
+    { key: 'aboutData', h: 'aboutDataH',
+      zh: '\u5185\u5bb9\u4eba\u5de5\u7b56\u5c55\uff1b\u519c\u5386\u4e0e\u4f0a\u65af\u5170\u5386\u65e5\u671f\u6309\u5386\u6cd5\u63a8\u7b97\uff0c\u6807\u300c\u63a8\u7b97\u300d\u3002\u5df2\u8bfb\u3001\u5730\u533a\u5305\u3001\u4ee5\u53ca\u4f60\u81ea\u5df1\u586b\u7684 API key \u90fd\u53ea\u5b58\u5728\u8fd9\u53f0\u6d4f\u89c8\u5668\u91cc\uff0c\u6ca1\u6709\u8d26\u53f7\uff0c\u6ca1\u6709\u670d\u52a1\u5668\u3002',
+      en: 'Hand-curated. Lunar and Islamic dates are calculated and marked \u201cest.\u201d. Read marks, packs and any API key you enter stay in this browser \u2014 no account, no server.' },
+    { key: 'aboutRegions', h: 'aboutRegionsH',
+      zh: '\u6838\u5fc3\u5730\u533a\u5df2\u5185\u7f6e\uff1b\u5176\u4f59\u5728\u9876\u90e8\u300c\u5730\u533a\u300d\u83dc\u5355\u91cc\u4e0b\u8f7d\uff0c\u88c5\u5b8c\u79bb\u7ebf\u53ef\u7528\u3002\u627e\u4e0d\u5230\u7684\u5730\u65b9\u53ef\u4ee5\u81ea\u5df1\u9020\u3002',
+      en: 'Core regions are built in; the rest download from the region menu and work offline. A place that is missing can be built.' },
+    { key: 'aboutTools', h: 'aboutToolsH',
+      zh: '\u4e0e DeepSeek \u534f\u4f5c\u5b8c\u6210\uff1b\u6761\u76ee\u53d6\u820d\u4e0e\u63aa\u8f9e\u7531\u4eba\u51b3\u5b9a\u3002\u4f60\u81ea\u5df1\u9020\u7684\u5730\u533a\u7528\u4f60\u81ea\u5df1\u7684 API key \u8d77\u8349\uff0c\u5b58\u4e0b\u6765\u540e\u6bcf\u5f20\u5361\u7247\u90fd\u6807\u7740\u300cAI \u8349\u7a3f\u300d\u3002',
+      en: 'Built with DeepSeek; curation and wording are human. A region you build is drafted with your own API key, and its cards are marked \u201cAI draft\u201d afterwards.' }
+  ];
+
+  var ABOUT_HEADS = {
+    aboutWhatH: ['\u8fd9\u662f\u4ec0\u4e48', 'What this is'],
+    aboutWhoH: ['\u4e3a\u8c01', 'For whom'],
+    aboutRuleH: ['\u4e00\u6761\u539f\u5219', 'One principle'],
+    aboutDataH: ['\u6570\u636e', 'The data'],
+    aboutRegionsH: ['\u5730\u533a', 'Regions'],
+    aboutToolsH: ['\u5de5\u5177', 'Tools']
+  };
+
+  /* Running text, one language at a time. Every block used to be shown twice,
+     Chinese stacked on English, which turned a short explanation into a wall and
+     read like two competing paragraphs. Same rule as the progress line: prose
+     does not get doubled; the language switch decides which one you get. */
+  function aboutLang() {
+    if (activeLangPack()) return '';
+    if (state.lang === 'zh' || state.lang === 'en') return state.lang;
+    return firstLang();
+  }
+
+  function renderAbout() {
+    var host = $('aboutBody');
+    if (!host) return;
+    var lang = aboutLang();
+    var pack = activeLangPack();
+    var title = $('aboutTitle');
+    if (title) {
+      title.textContent = pack ? (packStr('aboutTitle') || 'About')
+        : (state.lang === 'zh' ? '\u5173\u4e8e'
+          : state.lang === 'en' ? 'About' : '\u5173\u4e8e / About');
+    }
+    host.innerHTML = ABOUT_BLOCKS.map(function (b) {
+      var head = ABOUT_HEADS[b.h];
+      var heading = pack ? (packStr(b.h) || head[1]) : head[lang === 'zh' ? 0 : 1];
+      var body = pack ? (packStr(b.key) || b.en) : (lang === 'zh' ? b.zh : b.en);
+      return '<h3>' + esc(heading) + '</h3><p>' + esc(body) + '</p>';
+    }).join('');
+  }
+
   /* ---------------- About modal ---------------- */
 
   var modal = $('aboutModal');
@@ -3347,7 +3417,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  $('aboutBtn').addEventListener('click', openModal);
+  $('aboutBtn').addEventListener('click', function () { renderAbout(); openModal(); });
   modal.addEventListener('click', function (e) {
     if (e.target.getAttribute && e.target.getAttribute('data-close')) closeModal();
   });
@@ -3378,6 +3448,7 @@
   if (prefs.autoRead && !isRead(state.day)) toggleRead(state.day);
   renderAll();
   if ($('aboutBuild')) $('aboutBuild').textContent = 'build ' + BUILD;
+  renderAbout();
   if (window.console && console.log) console.log('[一日一讲究] build', BUILD);
 
   /* Not on the first paint, and not while the reader is still deciding what to

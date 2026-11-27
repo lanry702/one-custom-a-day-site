@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="一日一讲究" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261126d15" />
-<link rel="stylesheet" href="styles.css?v=20261126d15" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261126d16" />
+<link rel="stylesheet" href="styles.css?v=20261126d16" />
 </head>
 <body>
 
@@ -325,29 +325,9 @@
     <button type="button" class="modal-x" data-close="1" aria-label="关闭 / Close">×</button>
     <h2 id="aboutTitle">关于 / About</h2>
 
-    <h3>这是什么 / What this is</h3>
-    <p>一天一条讲究：节日那天讲这个节日的讲究，平常日子讲一条日常的。点哪天看哪天。<br>
-       One custom a day — the festival's own on a festival day, an everyday convention otherwise.</p>
-
-    <h3>为谁 / For whom</h3>
-    <p>要跟别的地方打交道的人：出国交换或实习、刚来中国、跨国小组合作，也包括只是想知道「那边到底怎么过日子」的人——旅行者、准备搬去某个城市的人、单纯爱看热闹的人。<br>
-       Anyone who deals with a place other than their own: exchange students, newcomers to China, cross-border teams — and equally travellers, people about to move somewhere, or anyone simply curious how another place runs its day.</p>
-
-    <h3>一条原则 / One principle</h3>
-    <p>只写「什么场合」，不写「哪国人」：国家用「国与国」，地区（如中东（海湾））用「地区与地区」。<br>
-       Settings, not nationalities — countries compare with countries, regions with regions.</p>
-
-    <h3>数据 / The data</h3>
-    <p>内容人工策展；农历与伊斯兰历日期按历法推算，标「推算」。已读、地区包、以及你自己填的 API key 都只存在这台浏览器里，没有账号，没有服务器。<br>
-       Hand-curated. Lunar and Islamic dates are calculated and marked “est.”. Read marks, packs and any API key you enter stay in this browser — no account, no server.</p>
-
-    <h3>地区 / Regions</h3>
-    <p>核心地区已内置；其余在顶部「地区」菜单里下载，装完离线可用。找不到的地方可以自己造。<br>
-       Core regions are built in; the rest download from the region menu and work offline. A place that is missing can be built.</p>
-
-    <h3>工具 / Tools</h3>
-    <p>与 DeepSeek 协作完成；条目取舍与措辞由人决定。你自己造的地区用你自己的 API key 起草，存下来后每张卡片都标着「AI 草稿」。<br>
-       Built with DeepSeek; curation and wording are human. A region you build is drafted with your own API key, and its cards are marked “AI draft” afterwards.</p>
+    <!-- the About prose lives in app.js (ABOUT_BLOCKS) so a language pack can
+         translate it like any other interface text -->
+    <div id="aboutBody"></div>
 
     <div class="modal-attr">
       <p class="attr-zh">2026 AI Vibe Coding 大赛<br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</p>
@@ -357,12 +337,12 @@
   </div>
 </div>
 
-<script src="data.js?v=20261126d15"></script>
-<script src="events.js?v=20261126d15"></script>
-<script src="event-tips.js?v=20261126d15"></script>
-<script src="local-lines.js?v=20261126d15"></script>
-<script src="packs-index.js?v=20261126d15"></script>
-<script src="marks.js?v=20261126d15"></script>
-<script src="app.js?v=20261126d15"></script>
+<script src="data.js?v=20261126d16"></script>
+<script src="events.js?v=20261126d16"></script>
+<script src="event-tips.js?v=20261126d16"></script>
+<script src="local-lines.js?v=20261126d16"></script>
+<script src="packs-index.js?v=20261126d16"></script>
+<script src="marks.js?v=20261126d16"></script>
+<script src="app.js?v=20261126d16"></script>
 </body>
 </html>
