@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d22';
+  var BUILD = '20261126d23';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -2812,8 +2812,41 @@
     '11. If the language separates formal and informal address, use what consumer apps use for buttons and reminders. If that is unclear, phrase it impersonally rather than formally - a stiff sentence is worse than a neutral one.'
   ].join('\n');
 
+  /* Generic "write it plainly" is not enough: what counts as stiff differs by
+     language. Indonesian gets the worst of it - models reach for official
+     phrasing (diharapkan, hendaknya, mohon perkenan) that reads like a form
+     letter. These notes are appended to the request when the language matches. */
+  var REGISTER_NOTES = {
+    id: 'Indonesian: use the register of a normal phone app, not a government notice. Avoid "diharapkan", "hendaknya", "mohon perkenan" and other officialese; keep sentences short and verb-first.',
+    de: 'German: a normal app, not a form letter. Avoid nominalisations and Behördendeutsch; short main clauses; the du-form is normal in consumer apps.',
+    fr: 'French: the tu/vous choice should match consumer apps, not administration; avoid "il convient de", "vous voudrez bien" and long subordinate clauses.',
+    es: 'Spanish: neutral and direct, not bureaucratic; avoid "se ruega", "deberá" and long periphrases.',
+    ja: 'Japanese: 話し言葉寄りの簡潔な表現。官公庁や取扱説明書のような硬い言い回し（〜していただく、〜するものとする）は避ける。',
+    ko: 'Korean: 앱에서 쓰는 담백한 말투. 공문서체(∼하여야 합니다, ∼하시기 바랍니다)는 피한다.',
+    th: 'Thai: ภาษาแอปทั่วไป ไม่ใช่ภาษาราชการ หลีกเลี่ยง "โปรด" และประโยคยาว'
+  };
+
+  function registerNote(name) {
+    var key = String(name || '').toLowerCase();
+    if (/indones|bahasa/.test(key)) return REGISTER_NOTES.id;
+    if (/deutsch|german/.test(key)) return REGISTER_NOTES.de;
+    if (/français|francais|french/.test(key)) return REGISTER_NOTES.fr;
+    if (/español|espanol|spanish/.test(key)) return REGISTER_NOTES.es;
+    if (/日本語|japanese/.test(key)) return REGISTER_NOTES.ja;
+    if (/한국어|korean/.test(key)) return REGISTER_NOTES.ko;
+    if (/ไทย|thai/.test(key)) return REGISTER_NOTES.th;
+    return '';
+  }
+
+  /* Every request that returns interface text goes through this, so the note
+     cannot be forgotten at one call site. */
+  function langSystemFor(name) {
+    var note = registerNote(name);
+    return note ? LANG_SYSTEM + '\n\nRegister for this language:\n' + note : LANG_SYSTEM;
+  }
+
   function langPromptText(name) {
-    return LANG_SYSTEM + '\n\n---\n\nTarget language: ' + (name || '<language>') + '\n\n' +
+    return langSystemFor(name) + '\n\n---\n\nTarget language: ' + (name || '<language>') + '\n\n' +
       JSON.stringify({ strings: chromeSource() }, null, 1);
   }
 
@@ -2927,7 +2960,7 @@
       var slice = keys.splice(0, 12);
       var payload = {};
       slice.forEach(function (k) { payload[k] = source[k]; });
-      apiCall(LANG_SYSTEM, 'Target language: ' + name + '\n\n' +
+      apiCall(langSystemFor(name), 'Target language: ' + name + '\n\n' +
         JSON.stringify({ strings: payload }, null, 1))
         .then(function (text) {
           var json = parseModelJSON(text);
@@ -3024,7 +3057,7 @@
       i += size;
       var payload = {};
       slice.forEach(function (k) { payload[k] = src[k]; });
-      return apiCall(LANG_SYSTEM, 'Target language: ' + name + '\n\n' +
+      return apiCall(langSystemFor(name), 'Target language: ' + name + '\n\n' +
         JSON.stringify({ strings: payload }, null, 1))
         .then(function (text) {
           var json = parseModelJSON(text);
