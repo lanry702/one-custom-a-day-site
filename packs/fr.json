@@ -162,12 +162,12 @@
         "en": "At the table"
       },
       "zh": {
-        "t": "别评价别人吃什么",
+        "t": "别人吃什么不评论",
         "d": "不评论份量，也不劝人少喝一杯。",
         "w": "餐桌是享受的场合，节制话题会让气氛塌下来。"
       },
       "en": {
-        "t": "Do not comment on what people eat",
+        "t": "What people eat goes unremarked",
         "d": "No remarks about portions or drinking.",
         "w": "The table is for pleasure; moderation talk kills it."
       }
@@ -393,12 +393,12 @@
         "en": "\"Make yourself at home\""
       },
       "zh": {
-        "t": "别自己去开冰箱",
+        "t": "冰箱等主人开口",
         "d": "等主人端上来，或先问一句。",
         "w": "「当自己家」是客气话，不是许可。"
       },
       "en": {
-        "t": "Do not open the fridge yourself",
+        "t": "The fridge opens by invitation",
         "d": "Wait to be served, or ask first.",
         "w": "\"Make yourself at home\" is politeness, not permission."
       }

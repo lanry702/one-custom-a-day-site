@@ -33,7 +33,10 @@ window.CULTURE_EVENTS = {
       en: { n: 'Double Ninth', note: 'A day for elders and hill-walking; call the older people in your life.' } },
     { date: '2026-12-22', emoji: '🥟',
       zh: { n: '冬至', note: '北方饺子、南方汤圆，也是「数九」的开始。南北之争别站队。' },
-      en: { n: 'Winter Solstice', note: 'Dumplings in the north, sweet rice balls in the south. Do not take sides in the argument.' } }
+      en: { n: 'Winter Solstice', note: 'Dumplings in the north, sweet rice balls in the south. Do not take sides in the argument.' } },
+    { date: '2026-12-24', emoji: '🍎', md: '12-24',
+      zh: { n: '平安夜', note: '不是法定假日，但商场营业到很晚，朋友之间送苹果（「平安果」），包装往往比苹果贵。' },
+      en: { n: 'Christmas Eve', note: 'No public holiday, but malls stay open late and friends give each other apples — the wrapping usually costs more than the fruit.' } }
   ],
 
   jp: [

@@ -32,12 +32,12 @@
         "en": "Gestures"
       },
       "zh": {
-        "t": "别用“OK”手势",
+        "t": "「OK」手势容易误会",
         "d": "表示明白，点头或说一声 “achha”。",
         "w": "圈指手势在印度带有侮辱意味。"
       },
       "en": {
-        "t": "Avoid the OK sign",
+        "t": "The OK sign reads wrong",
         "d": "Nod or say “achha”.",
         "w": "The circled-fingers sign is insulting in India."
       },
@@ -53,12 +53,12 @@
         "en": "Body language"
       },
       "zh": {
-        "t": "别摸小孩的头",
+        "t": "小孩的头不摸",
         "d": "夸奖用语言，不要上手。",
         "w": "头顶被视为身体最神圣的部位。"
       },
       "en": {
-        "t": "Do not pat a child’s head",
+        "t": "Children's heads are left alone",
         "d": "Praise with words, not touch.",
         "w": "The head is considered the most sacred part of the body."
       },
@@ -137,7 +137,7 @@
         "en": "Religion"
       },
       "zh": {
-        "t": "别拿牛开玩笑",
+        "t": "牛不是玩笑话题",
         "d": "不劝人吃牛肉，也别拿牛当段子。",
         "w": "牛在印度教中神圣，多个邦立法限制屠牛。"
       },
@@ -288,12 +288,12 @@
         "en": "Inside temples"
       },
       "zh": {
-        "t": "不要碰神像和供品",
+        "t": "神像与供品只看不碰",
         "d": "拍照可以问，手不要伸过去。",
         "w": "供品是给神的，碰过就要重新净化。"
       },
       "en": {
-        "t": "Do not touch idols or offerings",
+        "t": "Offerings are looked at, not touched",
         "d": "Ask before photographing; hands off.",
         "w": "Offerings belong to the deity."
       }
@@ -498,12 +498,12 @@
         "en": "Addressing teachers"
       },
       "zh": {
-        "t": "不要直呼老师名字",
+        "t": "老师用称呼，不用名字",
         "d": "用 sir / ma am 或「教授」。",
         "w": "教师被高度尊敬，直呼其名会被当成不敬。"
       },
       "en": {
-        "t": "Never use a teacher first name",
+        "t": "Teachers are addressed by title",
         "d": "Sir, ma am, or Professor.",
         "w": "Teachers are held in high respect."
       }

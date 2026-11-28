@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d20';
+  var BUILD = '20261126d21';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -2692,7 +2692,8 @@
     '2. Translate meaning and register, not words. Keep the plain, unhurried tone; add no advice and no explanation.',
     '3. t is a short title, d is one sentence on what happens, w is one sentence on why. Keep each as short as the Chinese.',
     '4. Keep proper nouns and place names as they are normally written in the target language.',
-    '5. Never add a fact that is not in the source.'
+    '5. Never add a fact that is not in the source.',
+    '6. Everyday register, the way a phone app talks: no administrative or literary wording, no honorific padding. If the language separates formal and informal address, use what consumer apps use; when in doubt, phrase it impersonally.'
   ].join('\n');
 
   function translateRegion(name, done, regionId) {
@@ -2806,7 +2807,9 @@
     '6. Never add notes, alternatives or parentheses. One string in, one string out.',
     '7. If a term has no natural equivalent, keep the English word rather than inventing one.',
     '8. Keys starting with "region." are place names shown in menus: use the name that language actually uses for that country or region (e.g. Japan -> 日本 / 일본 / Japon), not a transliteration of the English.',
-    '9. The key "weekdays" must be exactly seven short day names, Monday first, separated by "|" (e.g. "Mo|Di|Mi|Do|Fr|Sa|So").'
+    '9. The key "weekdays" must be exactly seven short day names, Monday first, separated by "|" (e.g. "Mo|Di|Mi|Do|Fr|Sa|So").',
+    '10. Write it the way a phone app in that language talks: short, plain, everyday. No administrative, literary or ceremonial wording, no honorific padding, no long subordinate clauses.',
+    '11. If the language separates formal and informal address, use what consumer apps use for buttons and reminders. If that is unclear, phrase it impersonally rather than formally - a stiff sentence is worse than a neutral one.'
   ].join('\n');
 
   function langPromptText(name) {

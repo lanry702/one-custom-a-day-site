@@ -78,12 +78,12 @@
         "en": "With children"
       },
       "zh": {
-        "t": "不要摸别人的头",
+        "t": "别人的头不碰",
         "d": "包括小孩的头。夸奖用语言。",
         "w": "头被视为身体最高、最神圣的部位，只有长辈和僧侣能触碰。"
       },
       "en": {
-        "t": "Do not touch anyone's head",
+        "t": "Heads are not touched",
         "d": "Children included. Praise with words.",
         "w": "The head is the most sacred part; only elders and monks touch it."
       }
@@ -183,12 +183,12 @@
         "en": "Entering a house"
       },
       "zh": {
-        "t": "不要踩门槛",
+        "t": "门槛绕着走",
         "d": "跨过去，别站在门槛上。",
         "w": "传统认为门槛住着守护家宅的神灵。"
       },
       "en": {
-        "t": "Do not step on the threshold",
+        "t": "Thresholds are stepped over",
         "d": "Step over it.",
         "w": "Tradition holds that a household spirit lives in the threshold."
       }
@@ -561,12 +561,12 @@
         "en": "In temples"
       },
       "zh": {
-        "t": "别背对佛像自拍",
+        "t": "和佛像合影面朝它",
         "d": "拍佛像可以，背身合影不行。",
         "w": "背对是被视为不敬的具体动作。"
       },
       "en": {
-        "t": "Do not turn your back to a Buddha image",
+        "t": "Photos face the Buddha",
         "d": "Photographing it is fine; posing with your back to it is not.",
         "w": "The turned back is the insult."
       }

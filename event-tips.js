@@ -41,6 +41,10 @@ window.CULTURE_EVENT_TIPS = {
       zh: { t: '给长辈打个电话', d: '问候长者，或带一份重阳糕。', w: '“九”与“久”同音，敬老祝寿是这一天的本意。' },
       en: { t: 'Call the older people in your life', d: 'A greeting, or a box of double-ninth cake.', w: 'Nine sounds like “long lasting”; the day is about elders.' }
     }],
+    '2026-12-24': [{
+      zh: { t: '一个苹果就够，别买贵的', d: '包好一个苹果，同学朋友之间最常见。', w: '「苹」与「平」同音，送的是那句平安，不是水果本身。' },
+      en: { t: 'One apple is the whole gift', d: 'A single wrapped apple, nothing fancier.', w: 'Apple (苹) sounds like peace (平); the fruit carries the wish.' }
+    }],
     '2026-12-22': [{
       zh: { t: '先问一句「你们家吃饺子还是汤圆」', d: '别替对方决定，也别开玩笑站队。', w: '这是南北差异最明显的一天，问一句最稳。' },
       en: { t: 'Ask: dumplings or rice balls?', d: 'Do not decide for them, and do not take sides as a joke.', w: 'It is the clearest north-south divide on the calendar.' }

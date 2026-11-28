@@ -13,8 +13,8 @@ window.CULTURE_DATA = {
     items: [
       {
         emoji: '🎁', tag: { zh: '送礼', en: 'Gifting' },
-        zh: { t: '别把钟表当礼物', d: '送朋友礼物时，避开钟表、伞、梨。', w: '“送钟”与“送终”同音；伞听起来像“散”，梨像“离”，都像在祝愿分离。' },
-        en: { t: 'Never gift a clock', d: 'Avoid clocks, umbrellas and pears as gifts.', w: '“Song zhong” (gifting a clock) sounds like “attending a funeral”. Umbrella sounds like parting, pear like separation.' }
+        zh: { t: '钟表不适合当礼物', d: '送朋友礼物时，避开钟表、伞、梨。', w: '“送钟”与“送终”同音；伞听起来像“散”，梨像“离”，都像在祝愿分离。' },
+        en: { t: 'Clocks land badly as gifts', d: 'Avoid clocks, umbrellas and pears as gifts.', w: '“Song zhong” (gifting a clock) sounds like “attending a funeral”. Umbrella sounds like parting, pear like separation.' }
       },
       {
         emoji: '🥢', tag: { zh: '餐桌', en: 'Table manners' },
@@ -43,7 +43,7 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '👉', tag: { zh: '肢体', en: 'Body language' },
-        zh: { t: '别用食指指人', d: '指方向用整只手，或抬一下下巴。', w: '食指指人在汉语语境里带着指责的意味，等于把对方当成被批评的对象。' },
+        zh: { t: '指人用整只手', d: '指方向用整只手，或抬一下下巴。', w: '食指指人在汉语语境里带着指责的意味，等于把对方当成被批评的对象。' },
         en: { t: 'Point with an open hand', d: 'Use a flat hand or a lift of the chin.', w: 'A single pointing finger reads as accusation.' }
       },
       {
@@ -68,8 +68,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '🥣', tag: { zh: '餐桌', en: 'Table manners' }, scope: { zh: '等菜时', en: 'Waiting for food' },
-        zh: { t: '别用筷子敲碗', d: '等菜时把筷子放下，别敲碗沿。', w: '敲碗是旧时乞讨的动作，也像是在催主人。' },
-        en: { t: 'Do not tap your bowl', d: 'Put the chopsticks down while you wait.', w: 'Tapping a bowl is the old beggar gesture and sounds like hurrying the host.' }
+        zh: { t: '碗不拿来敲', d: '等菜时把筷子放下，别敲碗沿。', w: '敲碗是旧时乞讨的动作，也像是在催主人。' },
+        en: { t: 'Bowls are not drummed on', d: 'Put the chopsticks down while you wait.', w: 'Tapping a bowl is the old beggar gesture and sounds like hurrying the host.' }
       },
       {
         emoji: '🪑', tag: { zh: '座次', en: 'Seating' }, scope: { zh: '聚餐 / 宴请', en: 'Dinner parties' },
@@ -78,8 +78,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '📱', tag: { zh: '线上', en: 'Online' }, scope: { zh: '微信沟通', en: 'WeChat messages' },
-        zh: { t: '别只发「在吗」', d: '第一句就说清：谁、什么事、要对方做什么、什么时候要。', w: '只问「在吗」等于让对方先承诺，而对方还不知道要承诺什么。' },
-        en: { t: 'Never open with "are you there?"', d: 'Put the whole request in the first message.', w: 'It asks for commitment before saying what the commitment is for.' }
+        zh: { t: '开口先说事', d: '第一句就说清：谁、什么事、要对方做什么、什么时候要。', w: '只问「在吗」等于让对方先承诺，而对方还不知道要承诺什么。' },
+        en: { t: 'Messages open with the request', d: 'Put the whole request in the first message.', w: 'It asks for commitment before saying what the commitment is for.' }
       },
       {
         emoji: '🍻', tag: { zh: '饭局', en: 'Banquets' }, scope: { zh: '敬酒', en: 'Toasting' },
@@ -88,8 +88,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '📚', tag: { zh: '考试季', en: 'Exam season' }, scope: { zh: '送礼给考生', en: 'Gifting a student' },
-        zh: { t: '别给考生送「书」', d: '礼物避开书，笔记本、笔都比书安全。', w: '“书”与“输”同音，在输赢分明的考试里特别犯忌。' },
-        en: { t: 'Never gift a book to someone sitting exams', d: 'Notebooks and pens are safe.', w: 'Shu (book) sounds like shu (lose).' }
+        zh: { t: '考生不收「书」', d: '礼物避开书，笔记本、笔都比书安全。', w: '“书”与“输”同音，在输赢分明的考试里特别犯忌。' },
+        en: { t: 'Books are not given to exam takers', d: 'Notebooks and pens are safe.', w: 'Shu (book) sounds like shu (lose).' }
       },
       {
         emoji: '🕯️', tag: { zh: '丧事', en: 'Funerals' }, scope: { zh: '白事', en: 'Funeral contributions' },
@@ -148,13 +148,13 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '🚗', tag: { zh: '出行', en: 'Getting around' }, scope: { zh: '打车 / 乘车', en: 'Taxis and cars' },
-        zh: { t: '后排右侧让给长辈', d: '打车时把最方便上下的位置留给年长的人。', w: '这是乘车礼仪里的“上座”，比让副驾更得体。' },
-        en: { t: 'Give the back right seat to elders', d: 'Easiest to get in and out of.', w: 'It is the head seat in a car, more respectful than the front.' }
+        zh: { t: '后排右侧让给长辈', d: '打车或别人开车时，右后座让给长辈或客人，自己坐副驾或左后侧。', w: '右后座靠路边、下车最安全，是乘车礼仪里的「上座」；副驾通常是同行者或帮忙付车费的人坐的。' },
+        en: { t: 'Give the back right seat to elders', d: 'In a taxi or a borrowed car, the older guest takes the back right; you take the front or the left side.', w: 'It is the seat that opens onto the kerb, and the head seat in taxi etiquette; the front seat belongs to the helper.' }
       },
       {
         emoji: '💬', tag: { zh: '沟通', en: 'Communication' }, scope: { zh: '当众场合', en: 'In front of others' },
-        zh: { t: '别当众纠正别人', d: '有错私下拉到一边说，或干脆先放过。', w: '当众指错会让人“下不来台”，代价远大于那个错误的本身。' },
-        en: { t: 'Never correct someone in public', d: 'Take them aside, or let it go.', w: 'Public correction costs the person face, which is a bigger price than the mistake.' }
+        zh: { t: '纠正别人在私下', d: '有错私下拉到一边说，或干脆先放过。', w: '当众指错会让人“下不来台”，代价远大于那个错误的本身。' },
+        en: { t: 'Corrections happen in private', d: 'Take them aside, or let it go.', w: 'Public correction costs the person face, which is a bigger price than the mistake.' }
       },
       {
         emoji: '🎊', tag: { zh: '婚礼', en: 'Weddings' }, scope: { zh: '随份子', en: 'Cash gifts at weddings' },
@@ -246,8 +246,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '🚭', tag: { zh: '街道', en: 'Streets' }, scope: { zh: '路上', en: 'On the street' },
-        zh: { t: '不要边走边抽烟', d: '多数城市有条例禁止，找指定吸烟点。', w: '边走边抽会把烟吹到后面的人脸上，是典型的“给人添麻烦”。' },
-        en: { t: 'Do not smoke while walking', d: 'Find a designated spot.', w: 'It blows smoke into the face of whoever follows.' }
+        zh: { t: '烟停在原地抽', d: '多数城市有条例禁止，找指定吸烟点。', w: '边走边抽会把烟吹到后面的人脸上，是典型的“给人添麻烦”。' },
+        en: { t: 'Smoking happens standing still', d: 'Find a designated spot.', w: 'It blows smoke into the face of whoever follows.' }
       },
       {
         emoji: '🙏', tag: { zh: '用餐', en: 'Meals' }, scope: { zh: '开动前后', en: 'Before and after eating' },
@@ -339,8 +339,8 @@ window.CULTURE_DATA = {
     items: [
       {
         emoji: '🍶', tag: { zh: '酒桌', en: 'Drinking' },
-        zh: { t: '不要给自己倒酒', d: '给长辈和同伴倒酒；喝前稍侧身；接杯用双手。', w: '倒酒与接酒的动作直接显示辈分关系，自己给自己倒也被视为没人照顾你。' },
-        en: { t: 'Never pour your own drink', d: 'Pour for others, turn slightly away when drinking, receive with both hands.', w: 'Pouring encodes seniority — pouring for yourself signals no one is looking after you.' }
+        zh: { t: '酒由别人给倒', d: '给长辈和同伴倒酒；喝前稍侧身；接杯用双手。', w: '倒酒与接酒的动作直接显示辈分关系，自己给自己倒也被视为没人照顾你。' },
+        en: { t: 'Someone else pours', d: 'Pour for others, turn slightly away when drinking, receive with both hands.', w: 'Pouring encodes seniority — pouring for yourself signals no one is looking after you.' }
       },
       {
         emoji: '⏳', tag: { zh: '餐桌', en: 'Table manners' },
@@ -349,8 +349,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '✍️', tag: { zh: '禁忌', en: 'Taboo' },
-        zh: { t: '别用红笔写名字', d: '记名字用黑笔或蓝笔。', w: '传统上红笔写名字用于讣告和墓碑。' },
-        en: { t: 'Never write a name in red', d: 'Use black or blue ink.', w: 'Red names are traditionally used for death notices and grave markers.' }
+        zh: { t: '名字不用红笔写', d: '记名字用黑笔或蓝笔。', w: '传统上红笔写名字用于讣告和墓碑。' },
+        en: { t: 'Names are written in anything but red', d: 'Use black or blue ink.', w: 'Red names are traditionally used for death notices and grave markers.' }
       },
       {
         emoji: '🍲', tag: { zh: '饮食', en: 'Food' },
@@ -840,13 +840,13 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '👞', tag: { zh: '肢体', en: 'Body language' },
-        zh: { t: '别让人看见鞋底', d: '坐着时双脚落地，不要翘脚对着别人。', w: '鞋底最脏，朝向别人等同于侮辱。' },
-        en: { t: 'Do not show the soles of your shoes', d: 'Keep feet on the floor when seated.', w: 'Soles are unclean; pointing them insults.' }
+        zh: { t: '鞋底不朝向人', d: '坐着时双脚落地，不要翘脚对着别人。', w: '鞋底最脏，朝向别人等同于侮辱。' },
+        en: { t: 'Soles stay out of sight', d: 'Keep feet on the floor when seated.', w: 'Soles are unclean; pointing them insults.' }
       },
       {
         emoji: '👉', tag: { zh: '肢体', en: 'Body language' },
-        zh: { t: '别用食指指人', d: '用整只手或点头示意。', w: '食指指人带着命令和轻蔑的意味。' },
-        en: { t: 'Point with the whole hand', d: 'Use a flat hand or a nod.', w: 'A single finger carries a commanding tone.' }
+        zh: { t: '指人用整只手', d: '用整只手或点头示意。', w: '食指指人带着命令和轻蔑的意味。' },
+        en: { t: 'An open hand, not a finger', d: 'Use a flat hand or a nod.', w: 'A single finger carries a commanding tone.' }
       },
       {
         emoji: '📸', tag: { zh: '隐私', en: 'Privacy' },
@@ -855,8 +855,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '☕', tag: { zh: '待客', en: 'Hospitality' },
-        zh: { t: '别拒绝递来的咖啡或茶', d: '右手接过小杯，喝一口就算接受。', w: '待客是荣誉的一部分，拒绝会被读成拒绝这个人。' },
-        en: { t: 'Accept the offered coffee or tea', d: 'Take the small cup in your right hand and sip.', w: 'Hospitality is honourable; refusal reads as rejection.' }
+        zh: { t: '递来的咖啡先接下', d: '右手接过小杯，喝一口就算接受。', w: '待客是荣誉的一部分，拒绝会被读成拒绝这个人。' },
+        en: { t: 'Take the coffee when it is offered', d: 'Take the small cup in your right hand and sip.', w: 'Hospitality is honourable; refusal reads as rejection.' }
       },
       {
         emoji: '🫱', tag: { zh: '问候', en: 'Greetings' },
@@ -1008,8 +1008,8 @@ window.CULTURE_DATA = {
       },
       {
         emoji: '💬', tag: { zh: '禁忌话题', en: 'Taboo topics' },
-        zh: { t: '别问工资和房价', d: '不主动问收入、物业价格、体重、婚姻状况。', w: '“钱与私事”被视为不适合开场的话题。' },
-        en: { t: 'Do not ask about salary', d: 'Avoid income, property prices, weight and marital status.', w: 'Money and private matters are off-limits openers.' }
+        zh: { t: '工资和房价不主动问', d: '不主动问收入、物业价格、体重、婚姻状况。', w: '“钱与私事”被视为不适合开场的话题。' },
+        en: { t: 'Salary and house prices stay unasked', d: 'Avoid income, property prices, weight and marital status.', w: 'Money and private matters are off-limits openers.' }
       },
       {
         emoji: '☕', tag: { zh: '社交', en: 'Socialising' },
