@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d28';
+  var BUILD = '20261126d29';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -1086,6 +1086,7 @@
     if (thirdLabels()) return;
     var lang = String(r.langName || '').trim();
     if (!lang || thirdLabelTried[lang]) return;
+    if (/[\u4e00-\u9fff]/.test(lang) || /chinese|mandarin/i.test(lang)) return; // 中文层不必翻译
     var cfg = loadApi();
     if (!cfg || !cfg.key) return;
     thirdLabelTried[lang] = true;
@@ -1112,10 +1113,16 @@
        them (older packs), English labels are the fallback, but never English over
        a layer that could have been labelled properly. */
     var lb = (r.pack && r.pack.labels) || {};
+    /* 第三层是中文（重庆话、粤语、國語……）时，两个小标题本来就有中文的，不必去问模型；
+       其它语言才需要包里带着、或者后台补一次。 */
+    var zhLayer = /[\u4e00-\u9fff]/.test(String(flag || '')) || /chinese|mandarin/i.test(String(flag || ''));
+    var la = currentLabels().zh;
+    var aLabel = lb.a || (zhLayer ? la.a : STR.en.whatToDo);
+    var bLabel = lb.b || (zhLayer ? la.b : STR.en.why);
     return (flag ? '<p class="split-flag" dir="auto">' + esc(flag) + '</p>' : '') +
       '<h3 class="card-title" dir="auto">' + esc(item.other.t) + '</h3>' +
-      blockHTML(lb.a || STR.en.whatToDo, item.other.d, 'other-do') +
-      blockHTML(lb.b || STR.en.why, item.other.w, 'other-why');
+      blockHTML(aLabel, item.other.d, 'other-do') +
+      blockHTML(bLabel, item.other.w, 'other-why');
   }
 
   function renderCard() {
