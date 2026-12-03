@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d29';
+  var BUILD = '20261126d30';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -1087,6 +1087,7 @@
     var lang = String(r.langName || '').trim();
     if (!lang || thirdLabelTried[lang]) return;
     if (/[\u4e00-\u9fff]/.test(lang) || /chinese|mandarin/i.test(lang)) return; // 中文层不必翻译
+    if (builtinThirdLabels(lang)) return;                                        // 表里有，别浪费请求
     var cfg = loadApi();
     if (!cfg || !cfg.key) return;
     thirdLabelTried[lang] = true;
@@ -1105,10 +1106,55 @@
       .catch(function () { /* English labels remain, nothing breaks */ });
   }
 
+  /* 「怎么做 / 为什么」这两个小标题，在造地区用的第三语言里怎么说。
+     内置一张小表：语言可以自己填，模型也可能漏给，而这两个词不该依赖网络。
+     表里没有的语言才回退到英文，并（有 key 时）后台去问一次。 */
+  var THIRD_LABELS = [
+    [/arab|\u0627\u0644\u0639\u0631\u0628\u064a\u0629|\u0639\u0631\u0628\u064a/i, { name: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', a: '\u0645\u0627\u0630\u0627 \u062a\u0641\u0639\u0644', b: '\u0644\u0645\u0627\u0630\u0627 \u064a\u0647\u0645' }],
+    [/french|fran\u00e7ais/i, { a: 'Quoi faire', b: 'Pourquoi ça compte' }],
+    [/german|deutsch/i, { a: 'Was tun', b: 'Warum es zählt' }],
+    [/spanish|espa\u00f1ol/i, { a: 'Qué hacer', b: 'Por qué importa' }],
+    [/portugu/i, { a: 'O que fazer', b: 'Por que importa' }],
+    [/italian|italiano/i, { a: 'Cosa fare', b: 'Perché conta' }],
+    [/japan|\u65e5\u672c/i, { name: '\u65e5\u672c\u8a9e', a: '\u3069\u3046\u3059\u308b', b: '\u306a\u305c\u5927\u4e8b\u304b' }],
+    [/korean|\ud55c\uad6d/i, { name: '\ud55c\uad6d\uc5b4', a: '\uc774\ub807\uac8c \ud558\uc138\uc694', b: '\uc65c \uc911\uc694\ud55c\uac00' }],
+    [/thai|\u0e44\u0e17\u0e22/i, { name: '\u0e44\u0e17\u0e22', a: '\u0e17\u0e33\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23', b: '\u0e17\u0e33\u0e44\u0e21\u0e2a\u0e33\u0e04\u0e31\u0e0d' }],
+    [/indones|bahasa/i, { a: 'Apa yang dilakukan', b: 'Mengapa penting' }],
+    [/viet|ti\u1ebfng vi\u1ec7t/i, { a: 'Nên làm gì', b: 'Vì sao quan trọng' }],
+    [/turk|t\u00fcrk/i, { a: 'Ne yapmalı', b: 'Neden önemli' }],
+    [/russ|\u0440\u0443\u0441\u0441\u043a/i, { name: '\u0420\u0443\u0441\u0441\u043a\u0438\u0439', a: '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c', b: '\u041f\u043e\u0447\u0435\u043c\u0443 \u044d\u0442\u043e \u0432\u0430\u0436\u043d\u043e' }],
+    [/hindi|\u0939\u093f\u0928\u094d\u0926\u0940/i, { name: '\u0939\u093f\u0928\u094d\u0926\u0940', a: '\u0915\u094d\u092f\u093e \u0915\u0930\u0947\u0902', b: '\u0915\u094d\u092f\u094b\u0902 \u091c\u093c\u0930\u0942\u0930\u0940 \u0939\u0948' }],
+    [/tagalog|filipino/i, { a: 'Ano ang gagawin', b: 'Bakit mahalaga' }],
+    [/dutch|nederlands/i, { a: 'Wat te doen', b: 'Waarom het telt' }],
+    [/polish|polski/i, { a: 'Co robić', b: 'Dlaczego to ważne' }],
+    [/swahili|kiswahili/i, { a: 'Nini cha kufanya', b: 'Kwa nini ni muhimu' }]
+  ];
+
+  function builtinThirdLabels(langName) {
+    var name = String(langName || '');
+    for (var i = 0; i < THIRD_LABELS.length; i++) {
+      if (THIRD_LABELS[i][0].test(name)) return THIRD_LABELS[i][1];
+    }
+    return null;
+  }
+
+  /* 造地区时填的语言若是汉语的某种变体（粤语、闽南语、上海话……），
+     用来给「普通话」那一层换标签。 */
+  function zhVarietyHere() {
+    var r = REGIONS[state.region] || {};
+    var lang = String(r.langName || '');
+    return /粤语|粵語|闽南|閩南|上海话|上海話|客家|潮州|四川话|四川話|重庆话|重慶話|吴语|吳語|cantonese|hokkien|hokkien|hakka|shanghainese/i.test(lang);
+  }
+
   function otherPartHTML(item) {
     if (!item || !item.other || !item.other.t) return '';
     var r = REGIONS[state.region] || {};
     var flag = r.langName || '';
+    var builtFlag = builtinThirdLabels(flag);
+    if (builtFlag && builtFlag.name && !/[\u4e00-\u9fff]/.test(flag) &&
+        /^[A-Za-z \-]+$/.test(flag)) {
+      flag = builtFlag.name;   // 填的是 "Arabic"，牌子上就写 العربية
+    }
     /* The two labels belong to the third language too. If the draft did not bring
        them (older packs), English labels are the fallback, but never English over
        a layer that could have been labelled properly. */
@@ -1117,8 +1163,9 @@
        其它语言才需要包里带着、或者后台补一次。 */
     var zhLayer = /[\u4e00-\u9fff]/.test(String(flag || '')) || /chinese|mandarin/i.test(String(flag || ''));
     var la = currentLabels().zh;
-    var aLabel = lb.a || (zhLayer ? la.a : STR.en.whatToDo);
-    var bLabel = lb.b || (zhLayer ? la.b : STR.en.why);
+    var built = builtinThirdLabels(flag);
+    var aLabel = lb.a || (zhLayer ? la.a : (built ? built.a : STR.en.whatToDo));
+    var bLabel = lb.b || (zhLayer ? la.b : (built ? built.b : STR.en.why));
     return (flag ? '<p class="split-flag" dir="auto">' + esc(flag) + '</p>' : '') +
       '<h3 class="card-title" dir="auto">' + esc(item.other.t) + '</h3>' +
       blockHTML(aLabel, item.other.d, 'other-do') +
@@ -1218,7 +1265,10 @@
           seq.push(partHTML(item.en, { flag: 'English', whatToDo: L.en.a, why: L.en.b }, true));
         }
         if (item.zh && item.zh.t) {
-          seq.push(partHTML(item.zh, { flag: '中文', whatToDo: L.zh.a, why: L.zh.b }, true));
+          /* 第三层是粤语、闽南语这类汉语变体时，「中文」会有歧义——那两层都是中文。
+             此时这一层明确写「普通话」。 */
+          var zhFlagLabel = zhVarietyHere() ? '普通话' : '中文';
+          seq.push(partHTML(item.zh, { flag: zhFlagLabel, whatToDo: L.zh.a, why: L.zh.b }, true));
         }
         body = seq.join('<hr class="lang-split">');
       }
@@ -1864,7 +1914,8 @@
     '8. Never invent festival dates, laws, or historical facts.',
     '9. English and Chinese are always present and must say the same thing. The third field ("other") is a bonus layer in the language the user asked for: fill it only if that language is neither English nor Chinese; otherwise omit it.',
     '',
-    '10. Also return the two section labels ("what to do" and "why it matters") in the third language, under "labels", so the third layer is not signposted in English.',
+    '10. The zh field is always Standard Written Chinese (普通话). Never put the local language there, even when the local language is itself a Chinese variety (粤语 / 闽南语 / 上海话) - that belongs in "other", and the two must not be the same text.',
+    '11. Also return the two section labels ("what to do" and "why it matters") in the third language, under "labels", so the third layer is not signposted in English.',
     '',
     'Return JSON only, no prose, exactly this shape:',
     '{"labels":{"a":"<what to do, in the third language>","b":"<why it matters, in the third language>"},"items":[{"emoji":"<one emoji>","tag":{"zh":"<2-4 chars>","en":"<1-2 words>"},"scope":{"zh":"…","en":"…"},"zh":{"t":"…","d":"…","w":"…"},"en":{"t":"…","d":"…","w":"…"},"other":{"t":"…","d":"…","w":"…"}}]}'
