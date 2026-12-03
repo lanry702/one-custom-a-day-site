@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d24';
+  var BUILD = '20261126d25';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -808,7 +808,8 @@
       if (ev) cls += ' has-event';
 
       var label = dateLabel(y, m, d);
-      if (ev) label += ' · ' + (state.lang === 'en' ? ev.en.n : ev.zh.n);
+      if (ev) label += ' · ' + (state.lang === 'en' ? ev.en.n
+        : (state.lang === 'both' && firstLang() === 'en' ? ev.en.n : ev.zh.n));
       if (read.indexOf(d) !== -1) label += ' · ' + t('readDone');
 
       html += '<button type="button" class="' + cls + '" data-day="' + d + '" ' +
@@ -844,7 +845,8 @@
     host.innerHTML = list.map(function (row) {
       var ev = row.ev;
       var tr = activeLangPack() ? translatedEvent(ev) : null;
-      var name = tr ? tr.n : (state.lang === 'en' ? ev.en.n : ev.zh.n);
+      var showEn = state.lang === 'en' || (state.lang === 'both' && firstLang() === 'en');
+      var name = tr ? tr.n : (showEn ? ev.en.n : ev.zh.n);
       var active = row.day === state.day ? ' is-active' : '';
       var mark = isApprox(ev)
         ? '<span class="ev-approx" title="' + esc(tu('approxTip')) + '" aria-label="' + esc(tu('approxLabel')) + '">~</span>'
@@ -944,10 +946,15 @@
       name = '<span class="event-name" dir="auto">' + esc(tr.n) + '</span>';
       notes = '<p class="event-note" dir="auto">' + esc(tr.note) + '</p>';
     } else if (mode === 'both') {
-      name = '<span class="event-name-zh">' + esc(ev.zh.n) + '</span>' +
-             '<span class="event-name-en">' + esc(ev.en.n) + '</span>';
-      notes = '<p class="event-note">' + esc(ev.zh.note) + '</p>' +
-              '<p class="event-note is-en">' + esc(ev.en.note) + '</p>';
+      /* 双语模式里顺序跟着地区走：中国大陆中文在前，其余地区英文在前。
+         卡片正文一直是这样，节日横幅漏掉了。 */
+      var zhFirst = firstLang() === 'zh';
+      var nameZh = '<span class="event-name-zh">' + esc(ev.zh.n) + '</span>';
+      var nameEn = '<span class="event-name-en">' + esc(ev.en.n) + '</span>';
+      var noteZh = '<p class="event-note">' + esc(ev.zh.note) + '</p>';
+      var noteEn = '<p class="event-note is-en">' + esc(ev.en.note) + '</p>';
+      name = zhFirst ? nameZh + nameEn : nameEn + nameZh;
+      notes = zhFirst ? noteZh + noteEn : noteEn + noteZh;
     } else if (mode === 'en') {
       name = '<span class="event-name-en">' + esc(ev.en.n) + '</span>';
       notes = '<p class="event-note">' + esc(ev.en.note) + '</p>';
