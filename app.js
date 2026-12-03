@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d31';
+  var BUILD = '20261126d32';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -1142,7 +1142,11 @@
   function zhVarietyHere() {
     var r = REGIONS[state.region] || {};
     var lang = String(r.langName || '');
-    return /粤语|粵語|闽南|閩南|上海话|上海話|客家|潮州|四川话|四川話|重庆话|重慶話|吴语|吳語|cantonese|hokkien|hokkien|hakka|shanghainese/i.test(lang);
+    /* 只要这门语言属于中文大类——名字里任何一个汉字（粤语、闽南语、上海话、福州话、
+       重庆话……），或者用英文写着 cantonese / hokkien / hakka 之类——「中文」那一层
+       就明确写「普通话」，因为那时两层都是中文，不写清楚会分不出来。 */
+    if (/[\u4e00-\u9fff]/.test(lang)) return true;
+    return /cantonese|hokkien|hoklo|hakka|teochew|shanghainese|sichuanese|minnan|wu chinese|taiwanese/i.test(lang);
   }
 
   function otherPartHTML(item) {
