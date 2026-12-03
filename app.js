@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d27';
+  var BUILD = '20261126d28';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -905,13 +905,15 @@
      movable feast, season) —the flag lives on the entry that needs it. */
   function isApprox(ev) { return ev.approx === true || !ev.md; }
 
-  /* 双语顺序只有一条规则：内置地区按它自己声明的（中国大陆中文在前，其余英文在前）；
-     你自己造的地区一律英文在前——语言名里是不是汉字，不去猜。 */
+  /* 双语顺序：内置地区按它自己声明的（中国大陆中文在前，其余英文在前）；
+     你自己造的地区看语言名——填的是「重庆话」「國語」这种汉字，就按中文地区处理。 */
   function firstLang() {
     var r = REGIONS[state.region];
     if (!r) return 'en';
-    if (!r.bundled) return 'en';
-    return r.firstLang || 'en';
+    if (r.bundled) return r.firstLang || 'en';
+    var lang = String(r.langName || '');
+    if (/[\u4e00-\u9fff]/.test(lang) || /chinese|mandarin/i.test(lang)) return 'zh';
+    return 'en';
   }
 
   /* 双语模式的语言顺序由地区决定：中国大陆中文在前，其他地区英文在前。 */
@@ -1052,6 +1054,56 @@
   /* English is the spine of every card, Chinese is the second column, and a
      region may add a third language on top — it never replaces either of the
      other two. `other` is that optional third layer. */
+  /* ---------------- The third layer's own two labels ----------------
+     A card with a third language should not signpost it in English ("WHAT TO DO"
+     over Arabic). The draft asks the model for those two labels, but a model can
+     quietly drop a new field, and a pack built before this existed has none. So
+     the card checks, and quietly fetches them once when a key is configured —
+     instead of asking the reader to rebuild the region and hope. */
+  var LABELS_SYSTEM = [
+    'You translate two interface labels into a target language.',
+    '',
+    'Rules:',
+    '1. Return JSON only: {"a":"…","b":"…"}',
+    '2. "a" is the label above a short paragraph telling the reader what to do.',
+    '3. "b" is the label above a paragraph explaining why it matters.',
+    '4. Two or three words each. Same register a phone app uses. No punctuation at the end.'
+  ].join('\n');
+
+  var thirdLabelTried = {};
+
+  function thirdLabels() {
+    var r = REGIONS[state.region];
+    if (!r || !r.pack) return null;
+    var lb = r.pack.labels;
+    return (lb && lb.a && lb.b) ? lb : null;
+  }
+
+  function ensureThirdLabels() {
+    var r = REGIONS[state.region];
+    if (!r || !r.pack || !r.custom) return;
+    if (!itemsOf(state.region).some(function (it) { return it.other && it.other.t; })) return;
+    if (thirdLabels()) return;
+    var lang = String(r.langName || '').trim();
+    if (!lang || thirdLabelTried[lang]) return;
+    var cfg = loadApi();
+    if (!cfg || !cfg.key) return;
+    thirdLabelTried[lang] = true;
+    apiCall(LABELS_SYSTEM, 'Target language: ' + lang)
+      .then(function (text) {
+        var json = parseModelJSON(text);
+        if (!json || !json.a || !json.b) return;
+        var inst = loadInstalled();
+        var p = inst[r.pack.id];
+        if (!p) return;
+        p.labels = { a: cut(json.a, 20), b: cut(json.b, 20) };
+        saveInstalled(inst);
+        buildRegions();
+        renderCard();
+      })
+      .catch(function () { /* English labels remain, nothing breaks */ });
+  }
+
   function otherPartHTML(item) {
     if (!item || !item.other || !item.other.t) return '';
     var r = REGIONS[state.region] || {};
@@ -1126,6 +1178,7 @@
 
     var picked = itemFor(state.y, state.m, state.day);
     var item = picked.item;
+    if (item && item.other && item.other.t) ensureThirdLabels();
     var tag = pickLangText(item.tag.zh, item.tag.en);
     var scope = item.scope ? pickLangText(item.scope.zh, item.scope.en) : '';
 
@@ -3695,8 +3748,13 @@
         heading = esc(packStr(b.h) || head[1]);
         body = esc(packStr(b.key) || b.en);
       } else if (state.lang === 'both') {
-        heading = esc(head[0] + ' / ' + head[1]);
-        body = esc(b.zh) + '<span class="about-en">' + esc(b.en) + '</span>';
+        /* 双语时先出现的那个跟着地区走：中国大陆（以及自己造的中文地区）中文在前，
+           其余地区英文在前。后面的那一门压在灰一档的字重里。 */
+        var zhFirst = firstLang() === 'zh';
+        heading = esc(zhFirst ? head[0] + ' / ' + head[1] : head[1] + ' / ' + head[0]);
+        body = zhFirst
+          ? esc(b.zh) + '<span class="about-en">' + esc(b.en) + '</span>'
+          : esc(b.en) + '<span class="about-en">' + esc(b.zh) + '</span>';
       } else {
         var zh = state.lang === 'zh';
         heading = esc(zh ? head[0] : head[1]);
