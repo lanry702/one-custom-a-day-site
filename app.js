@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d32';
+  var BUILD = '20261126d33';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -81,7 +81,9 @@
       REGIONS[id] = {
         flag: p.flag, zh: p.zh, en: p.en, bundled: false, pack: p,
         kind: p.kind === 'region' ? 'region' : 'country',
-        code: p.code || '',
+        /* 代号是自动生成的，没有让用户手填的入口，所以每次都按名字重算：
+           早期存的 "Ho" 就是这样变成 "HK" 的，不用重造地区。 */
+        code: p.custom ? autoCode(p.en, p.zh) : (p.code || ''),
         // anything you built yourself says so on the card, every day
         draft: !!p.draft,
         langName: p.langName || '',
@@ -529,6 +531,16 @@
   /* Region code for the small plate next to a name. Core ids are already the
      code (cn, jp …); a region you build yourself carries its own code, because
      "U_1A2B" is not something anyone wants to read. */
+  /* 造地区时自动生成的那个代号。「Hong Kong」原来被截成 HO，因为只取了前两个字母；
+     现在多词的取每个词的首字母（Hong Kong -> HK），单词的取前两个（Chongqing -> CH）。 */
+  function autoCode(en, zh) {
+    var words = String(en || '').replace(/[^A-Za-z\u0400-\u04FF\s-]/g, ' ').split(/[\s-]+/).filter(Boolean);
+    if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    if (words.length === 1 && words[0].length >= 2) return words[0].slice(0, 2).toUpperCase();
+    var cjk = String(zh || '').replace(/[^A-Za-z\u0400-\u04FF]/g, '');
+    return (cjk.slice(0, 2) || 'MY').toUpperCase();
+  }
+
   function code(id) {
     var r = REGIONS[id];
     if (r && r.code) return String(r.code).toUpperCase();
@@ -2213,7 +2225,7 @@
       var old = inst[k];
       if (old && old.custom && old.zh === cfg.zh) delete inst[k];
     });
-    var initials = String(cfg.other || cfg.zh).replace(/[^A-Za-z\u0400-\u04FF]/g, '').slice(0, 2);
+    var initials = autoCode(cfg.other, cfg.zh);
     inst[id] = {
       id: id,
       flag: '',
