@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d23';
+  var BUILD = '20261126d24';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -3611,8 +3611,8 @@
       zh: '\u53ea\u5199\u300c\u4ec0\u4e48\u573a\u5408\u300d\uff0c\u4e0d\u5199\u300c\u54ea\u56fd\u4eba\u300d\uff1a\u56fd\u5bb6\u7528\u300c\u56fd\u4e0e\u56fd\u300d\uff0c\u5730\u533a\uff08\u5982\u4e2d\u4e1c\uff08\u6d77\u6e7e\uff09\uff09\u7528\u300c\u5730\u533a\u4e0e\u5730\u533a\u300d\u3002',
       en: 'Settings, not nationalities \u2014 countries compare with countries, regions with regions.' },
     { key: 'aboutData', h: 'aboutDataH',
-      zh: '\u5185\u5bb9\u4eba\u5de5\u7b56\u5c55\uff1b\u519c\u5386\u4e0e\u4f0a\u65af\u5170\u5386\u65e5\u671f\u6309\u5386\u6cd5\u63a8\u7b97\uff0c\u6807\u300c\u63a8\u7b97\u300d\u3002\u5df2\u8bfb\u3001\u5730\u533a\u5305\u3001\u4ee5\u53ca\u4f60\u81ea\u5df1\u586b\u7684 API key \u90fd\u53ea\u5b58\u5728\u8fd9\u53f0\u6d4f\u89c8\u5668\u91cc\uff0c\u6ca1\u6709\u8d26\u53f7\uff0c\u6ca1\u6709\u670d\u52a1\u5668\u3002',
-      en: 'Hand-curated. Lunar and Islamic dates are calculated and marked \u201cest.\u201d. Read marks, packs and any API key you enter stay in this browser \u2014 no account, no server.' },
+      zh: '\u53ea\u6536\u5f53\u5730\u4f1a\u8fc7\u7684\u65e5\u5b50\uff0c\u4e0d\u662f\u5168\u4e16\u754c\u7684\u8282\u65e5\u8868\uff1b\u5185\u5bb9\u4eba\u5de5\u7b56\u5c55\uff1b\u519c\u5386\u4e0e\u4f0a\u65af\u5170\u5386\u65e5\u671f\u6309\u5386\u6cd5\u63a8\u7b97\uff0c\u6807\u300c\u63a8\u7b97\u300d\u3002\u5df2\u8bfb\u3001\u5730\u533a\u5305\u3001\u4ee5\u53ca\u4f60\u81ea\u5df1\u586b\u7684 API key \u90fd\u53ea\u5b58\u5728\u8fd9\u53f0\u6d4f\u89c8\u5668\u91cc\uff0c\u6ca1\u6709\u8d26\u53f7\uff0c\u6ca1\u6709\u670d\u52a1\u5668\u3002',
+      en: 'Only days this place actually observes \u2014 not a list of the world\u2019s festivals. Hand-curated. Lunar and Islamic dates are calculated and marked \u201cest.\u201d. Read marks, packs and any API key you enter stay in this browser \u2014 no account, no server.' },
     { key: 'aboutRegions', h: 'aboutRegionsH',
       zh: '\u6838\u5fc3\u5730\u533a\u5df2\u5185\u7f6e\uff1b\u5176\u4f59\u5728\u9876\u90e8\u300c\u5730\u533a\u300d\u83dc\u5355\u91cc\u4e0b\u8f7d\uff0c\u88c5\u5b8c\u79bb\u7ebf\u53ef\u7528\u3002\u627e\u4e0d\u5230\u7684\u5730\u65b9\u53ef\u4ee5\u81ea\u5df1\u9020\u3002',
       en: 'Core regions are built in; the rest download from the region menu and work offline. A place that is missing can be built.' },
