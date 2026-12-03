@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d26';
+  var BUILD = '20261126d27';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -905,19 +905,13 @@
      movable feast, season) —the flag lives on the entry that needs it. */
   function isApprox(ev) { return ev.approx === true || !ev.md; }
 
-  /* 汉语地区的判断：内置的只有中国大陆，但你造的地区（重庆、台北、香港……）
-     语言名里写着汉字，那就是以中文为主的地方，双语时中文在前。 */
-  function speaksChinese(r) {
-    if (!r) return false;
-    if (r.firstLang === 'zh') return true;
-    var lang = String(r.langName || '');
-    return /[\u4e00-\u9fff]/.test(lang) || /chinese|mandarin|\u666e\u901a\u8bdd/i.test(lang);
-  }
-
+  /* 双语顺序只有一条规则：内置地区按它自己声明的（中国大陆中文在前，其余英文在前）；
+     你自己造的地区一律英文在前——语言名里是不是汉字，不去猜。 */
   function firstLang() {
     var r = REGIONS[state.region];
     if (!r) return 'en';
-    return speaksChinese(r) ? 'zh' : (r.firstLang || 'en');
+    if (!r.bundled) return 'en';
+    return r.firstLang || 'en';
   }
 
   /* 双语模式的语言顺序由地区决定：中国大陆中文在前，其他地区英文在前。 */
@@ -932,8 +926,10 @@
     var zhPart = zhObj && zhObj.t
       ? partHTML(zhObj, { flag: esc(zhFlag), whatToDo: L.zh.a, why: L.zh.b }, true)
       : '';
+    /* English, labelled English. This slot used to borrow the region's own
+       language name, so a Chongqing pack printed 重庆话 over English text. */
     var enPart = enObj && enObj.t
-      ? partHTML(enObj, { flag: esc(otherLangName()), whatToDo: L.en.a, why: L.en.b }, true)
+      ? partHTML(enObj, { flag: 'English', whatToDo: L.en.a, why: L.en.b }, true)
       : '';
     if (!zhPart) return enPart;
     if (!enPart) return zhPart;
@@ -1058,12 +1054,16 @@
      other two. `other` is that optional third layer. */
   function otherPartHTML(item) {
     if (!item || !item.other || !item.other.t) return '';
-    var flag = (REGIONS[state.region] && REGIONS[state.region].langName) || '';
-    return '<hr class="lang-split">' +
-      (flag ? '<p class="split-flag" dir="auto">' + esc(flag) + '</p>' : '') +
+    var r = REGIONS[state.region] || {};
+    var flag = r.langName || '';
+    /* The two labels belong to the third language too. If the draft did not bring
+       them (older packs), English labels are the fallback, but never English over
+       a layer that could have been labelled properly. */
+    var lb = (r.pack && r.pack.labels) || {};
+    return (flag ? '<p class="split-flag" dir="auto">' + esc(flag) + '</p>' : '') +
       '<h3 class="card-title" dir="auto">' + esc(item.other.t) + '</h3>' +
-      blockHTML(STR.en.whatToDo, item.other.d, 'other-do') +
-      blockHTML(STR.en.why, item.other.w, 'other-why');
+      blockHTML(lb.a || STR.en.whatToDo, item.other.d, 'other-do') +
+      blockHTML(lb.b || STR.en.why, item.other.w, 'other-why');
   }
 
   function renderCard() {
@@ -1149,9 +1149,19 @@
             partHTML(item.en, { flag: esc(otherLangName()), whatToDo: L.en.a, why: L.en.b }, true);
         }
       } else {
-        body = orderedPart(item.zh, item.en);
+        /* 三层的时候顺序固定：本地方言/当地语言 → English → 中文。
+           自己造地区的意义就在这一层，把它压在最下面等于让人翻两屏才看到。 */
+        var seq = [];
+        var otherPart = otherPartHTML(item);
+        if (otherPart) seq.push(otherPart);
+        if (item.en && item.en.t) {
+          seq.push(partHTML(item.en, { flag: 'English', whatToDo: L.en.a, why: L.en.b }, true));
+        }
+        if (item.zh && item.zh.t) {
+          seq.push(partHTML(item.zh, { flag: '中文', whatToDo: L.zh.a, why: L.zh.b }, true));
+        }
+        body = seq.join('<hr class="lang-split">');
       }
-      body += otherPartHTML(item);
     } else if (state.lang === 'en') {
       // an old draft may have no English at all — show what there is
       body = item.en && item.en.t
@@ -1777,6 +1787,7 @@
   /* The same editorial rules the 217 curated entries were written under, in the
      only form a model respects: numbered and stated as output requirements. */
   var draftEvents = [];
+  var draftLabels = null;
   var draftBusy = false;
 
   var MAKE_SYSTEM = [
@@ -1793,8 +1804,10 @@
     '8. Never invent festival dates, laws, or historical facts.',
     '9. English and Chinese are always present and must say the same thing. The third field ("other") is a bonus layer in the language the user asked for: fill it only if that language is neither English nor Chinese; otherwise omit it.',
     '',
+    '10. Also return the two section labels ("what to do" and "why it matters") in the third language, under "labels", so the third layer is not signposted in English.',
+    '',
     'Return JSON only, no prose, exactly this shape:',
-    '{"items":[{"emoji":"<one emoji>","tag":{"zh":"<2-4 chars>","en":"<1-2 words>"},"scope":{"zh":"…","en":"…"},"zh":{"t":"…","d":"…","w":"…"},"en":{"t":"…","d":"…","w":"…"},"other":{"t":"…","d":"…","w":"…"}}]}'
+    '{"labels":{"a":"<what to do, in the third language>","b":"<why it matters, in the third language>"},"items":[{"emoji":"<one emoji>","tag":{"zh":"<2-4 chars>","en":"<1-2 words>"},"scope":{"zh":"…","en":"…"},"zh":{"t":"…","d":"…","w":"…"},"en":{"t":"…","d":"…","w":"…"},"other":{"t":"…","d":"…","w":"…"}}]}'
   ].join('\n');
 
   /* Festivals for a place you built yourself. Fixed civil dates only: a lunar or
@@ -2098,6 +2111,7 @@
       draft: true,
       firstLang: 'en',
       items: draftItems.slice(0, cfg.count),
+      labels: draftLabels,
       events: draftEvents.slice(0, 12)
     };
     if (!saveInstalled(inst)) { setMakeStatus(tu('quotaFull')); return; }
@@ -2115,6 +2129,7 @@
     renderCard();
     draftItems = [];
     draftEvents = [];
+    draftLabels = null;
     draftCfg = null;
     renderEventDraft();
     closeMake();
@@ -2254,6 +2269,9 @@
     draftCfg = cfg;
     draftView = 'en';
     draftItems = [];
+    if (json.labels && typeof json.labels === 'object') {
+      draftLabels = { a: cut(json.labels.a, 20), b: cut(json.labels.b, 20) };
+    }
     json.items.forEach(function (raw) {
       var it = normalizeItem(raw);
       if (it) draftItems.push(it);
