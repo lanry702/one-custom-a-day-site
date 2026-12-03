@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d25';
+  var BUILD = '20261126d26';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -72,6 +72,12 @@
         }
         p.migrated = true;
       }
+      /* Whether English is actually missing is a fact about the items, not a flag
+         worth trusting: an old pack that was migrated once kept saying
+         "No English (old format)" long after it had English again. */
+      var hasEn = (p.items || []).some(function (it) {
+        return it && it.en && String(it.en.t || '').trim();
+      });
       REGIONS[id] = {
         flag: p.flag, zh: p.zh, en: p.en, bundled: false, pack: p,
         kind: p.kind === 'region' ? 'region' : 'country',
@@ -79,7 +85,7 @@
         // anything you built yourself says so on the card, every day
         draft: !!p.draft,
         langName: p.langName || '',
-        missingEnglish: !!p.missingEnglish,
+        missingEnglish: !hasEn,
         firstLang: p.firstLang === 'zh' ? 'zh' : 'en'
       };
     });
@@ -899,9 +905,19 @@
      movable feast, season) —the flag lives on the entry that needs it. */
   function isApprox(ev) { return ev.approx === true || !ev.md; }
 
+  /* 汉语地区的判断：内置的只有中国大陆，但你造的地区（重庆、台北、香港……）
+     语言名里写着汉字，那就是以中文为主的地方，双语时中文在前。 */
+  function speaksChinese(r) {
+    if (!r) return false;
+    if (r.firstLang === 'zh') return true;
+    var lang = String(r.langName || '');
+    return /[\u4e00-\u9fff]/.test(lang) || /chinese|mandarin|\u666e\u901a\u8bdd/i.test(lang);
+  }
+
   function firstLang() {
     var r = REGIONS[state.region];
-    return (r && r.firstLang) || 'en';
+    if (!r) return 'en';
+    return speaksChinese(r) ? 'zh' : (r.firstLang || 'en');
   }
 
   /* 双语模式的语言顺序由地区决定：中国大陆中文在前，其他地区英文在前。 */
