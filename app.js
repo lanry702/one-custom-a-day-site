@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d30';
+  var BUILD = '20261126d31';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -782,11 +782,10 @@
       ? (packStr('addRegions') || 'Add regions')
       : (state.lang === 'en' ? 'Add regions' : '添加地区包');
     $('regionSelect').innerHTML = regionList().map(function (id) {
-      var r = REGIONS[id];
-      // ⬇ means "this one comes from a pack you downloaded"; a region you built
-      // is simply yours, so it needs no marker
+      // no marker after a downloaded pack: the list is a list of places, not a
+      // download manager — where the content came from belongs in the dialog
       return '<option value="' + id + '"' + (id === state.region ? ' selected' : '') + '>' +
-        esc(code(id)) + ' ' + esc(regionLabel(id)) + (r.bundled || r.draft ? '' : ' ⬇') + '</option>';
+        esc(code(id)) + ' ' + esc(regionLabel(id)) + '</option>';
     }).join('') + '<option value="__add__">＋ ' + esc(addLabel) + '</option>';
     syncMenu($('regionSelect'));
   }
