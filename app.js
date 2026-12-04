@@ -11,7 +11,7 @@
   /* Shown in the About dialog and logged once on boot: without it there is no
      way to tell "the fix does not work" from "the browser is running last
      night's file". Bump it with every release. */
-  var BUILD = '20261126d33';
+  var BUILD = '20261126d34';
 
   var DATA = window.CULTURE_DATA;
   var EVENTS = window.CULTURE_EVENTS || {};
@@ -1389,6 +1389,10 @@
     savePrefs();
     orderCache.key = '';
     renderStatic(); // the wordmark order depends on the region, not just the language
+    // the styled dropdown shows the place name in its own button: without this
+    // the header keeps naming the region you just left while the page shows the
+    // new one — the native select is right, the visible button was stale
+    renderSelect();
     renderDeckSelect();
     renderCalendar();
     renderMonthEvents();
