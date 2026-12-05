@@ -164,40 +164,40 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
 ## 6. 真实用户反馈与相应改进 / Real user feedback and improvements
 
 > 方式：把链接（`https://lanry702.github.io/`）发给对方，不解释任何东西，让他自己点 5–10 分钟；我在旁边只记录**他在哪里停、说了什么**。
-> 6 位测试者均为本人同学或家人，口头同意匿名引用，此处不含真名。
-> How: the link was sent with no explanation, they used it for 5–10 minutes on their own, and only hesitations and remarks were recorded. Six testers, all friends or family, each agreed to be quoted anonymously.
+> 6 位测试者均为本人同学或家人；下面是对测试过程的**匿名转述**，身份已做模糊处理，不含真名。
+> How: the link was sent with no explanation, they used it for 5–10 minutes on their own, and only hesitations and remarks were recorded. Six testers, all friends or family; what follows are anonymised paraphrases with identifying details blurred, and no real names appear.
 
-### 1. 武汉大学 · 历史学 · 大三 / History, third year
+### 1. 一位历史系的同学 / A history student
 
 - **反馈 / Feedback：** 「挺有意思的。」他随后在「自己造一个地区」里输入了**重庆**，生成的内容相当地方化，不是套话。
 - **我的判断 / My read：** 造地区原本是为国家、语区设计的，没想到它能接住**城市**这种颗粒度。这说明「地区」这个词的边界应该放宽，而不是写死成国家列表。
 - **改进 / Improvement：** 保留这一用法，并把输入框标签从「地区名」的暗示扩展到「地区名（中文）」+ 当地名，不限制输入国家。另写进 README §2 当作一种正常用法。
 
-### 2. CUHK-Shenzhen · 物理学 · 大四 / Physics, fourth year
+### 2. 一位物理系的同学 / A physics student
 
 - **反馈 / Feedback：** 「切换语言和地区的时候有点卡。」同时他发现了**德国地区没有圣诞节**；其他人没有报告卡顿。
 - **我的判断 / My read：** 两件事分开看。卡顿只有他一人遇到，我按同一设备宽度复测了切换路径（语言切换有 120ms 交叉淡出，地区切换会重建 30 个日期格），在我这里耗时都在 16ms 级，怀疑是他那台机器的浏览器扩展或省电模式，**记录为待复现，不假装已修**。圣诞节是**真的数据空缺**——不是少了一条讲究，是当天根本没进数据。
 - **改进 / Improvement：** 补了德国、西班牙、巴西、日本的 12-25，以及地区包里的西班牙与肯尼亚；每条都配了只属于该节日的一条做法和当地语言那一层（构建 d19）。
 
-### 3. CUHK-Shenzhen · 经济学 / Economics
+### 3. 一位经济系的同学 / An economics student
 
 - **反馈 / Feedback：** 「欸怎么英国没有感恩节？」
 - **我的判断 / My read：** 这不是 bug——感恩节是北美的事，英国本来没有。但**读者的预期**是真实的：一个日历很容易被当成「全世界的节日表」。问题在界面上没有说清「只收当地会过的日子」。
 - **改进 / Improvement：** 在「关于 → 数据」里补了一句边界说明；不往英国塞感恩节。
 
-### 4. CUHK-Shenzhen · 应用心理学 · 大三（印尼）/ Applied Psychology, third year (Indonesian)
+### 4. 一位印尼同学 / An Indonesian student
 
 - **反馈 / Feedback：** 「语言太 formal 了」；另外觉得有些表述像是在说「中国的 custom 如何如何」。
 - **我的判断 / My read：** 两条都成立。第一条是我的提示词问题：只写了「保持平静语气」，模型在印尼语里直接写成公文腔（`diharapkan`、`hendaknya`）。第二条是这套内容最容易失手的地方——一旦写成「中国（人）怎样」，读者就被推到了「外人」的位置上。
 - **改进 / Improvement：** ①语言包与内容翻译的提示词加了**语域规则**，并按语言点名要躲开的公文腔（印尼语/德语/法语/西班牙语/日语/韩语/泰语）；②把 26 条命令式标题（「别用食指指人」）改成陈述句（「指人用整只手」），让卡片描述场合而不是给出训诫。已装好的旧语言包不会自动更新，需重新生成一次——这一点在 §7 里写明了。
 
-### 5. CUHK-Shenzhen · 应用心理学 · 大三（金融方向，与上一位同场）/ same session
+### 5. 同一场一起看的另一位同学 / Another student in the same session
 
 - **反馈 / Feedback：** 两人一起看时说：「有意思，但**中国的这些点，显得跟自己很没礼貌似的**。」具体争到的一条是「坐车要把后排留给老人家」。
 - **我的判断 / My read：** 这是最严重的一类反馈：内容没错，**写法让读者觉得自己在被纠正**。原因在「为什么」那一栏——原文写「比让副驾更得体」，等于告诉读者「你以前的做法不得体」。
 - **改进 / Improvement：** 重写该条：「右后座靠路边、下车最安全，是乘车礼仪里的『上座』；副驾通常是同行者或帮忙付车费的人坐的。」英文那条原本只有一个残句 `Easiest to get in and out of.`，也补成完整两句。这类「为什么像在说教」的条目，从此按「场合为什么存在」写，不按「你该怎么做」写。
 
-### 6. 家父（非技术用户）/ My father, not a technical user
+### 6. 家里一位非技术用户的长辈 / An older relative, not a technical user
 
 - **反馈 / Feedback：** 觉得双语很好、也有意思；但教他怎么填 API key、怎么「造一个地区」之后，**就没有下文了**。
 - **我的判断 / My read：** 不是他不想用，是**这一步的门槛已经超过「试一试」的耐心**。自带 key 是给愿意折腾的人的，不该是使用这个产品的前提。
