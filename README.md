@@ -164,8 +164,8 @@ This is the easiest thing to get wrong here, so it lives in the structure rather
 ## 6. 真实用户反馈与相应改进 / Real user feedback and improvements
 
 > 方式：把链接（`https://lanry702.github.io/`）发给对方，不解释任何东西，让他自己点 5–10 分钟；我在旁边只记录**他在哪里停、说了什么**。
-> 6 位测试者均为本人同学或家人；下面是对测试过程的**匿名转述**，身份已做模糊处理，不含真名。
-> How: the link was sent with no explanation, they used it for 5–10 minutes on their own, and only hesitations and remarks were recorded. Six testers, all friends or family; what follows are anonymised paraphrases with identifying details blurred, and no real names appear.
+> 6 位测试者均为本人同学或家人，**均已征得本人同意匿名引用**；下列记录为匿名转述，身份已做模糊处理，不含真名。
+> How: the link was sent with no explanation, they used it for 5–10 minutes on their own, and only hesitations and remarks were recorded. Six testers, all friends or family, **each of whom agreed to be quoted anonymously**; what follows are anonymised paraphrases with identifying details blurred, and no real names appear.
 
 ### 1. 一位历史系的同学 / A history student
 
